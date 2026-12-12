@@ -1,0 +1,875 @@
+{
+ "subject": "law",
+ "questions": [
+  {
+   "id": "law-001",
+   "topic": "legal-reasoning",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does the doctrine of stare decisis require in common-law systems?",
+   "choices": [
+    "Courts follow the earlier decisions of higher courts in the same hierarchy on the same point of law",
+    "Each case is decided purely on its own facts without reference to earlier decisions",
+    "The legislature must approve every judicial decision before it takes effect",
+    "Judges must follow academic textbooks over earlier judgments"
+   ],
+   "answer": 0,
+   "explanation": "Stare decisis ('stand by things decided') makes precedent binding down the court hierarchy, giving the law consistency and predictability. Legislative approval and textbooks play no such role; academic writing is at most persuasive."
+  },
+  {
+   "id": "law-002",
+   "topic": "legal-reasoning",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which part of a common-law judgment is binding on later courts?",
+   "choices": [
+    "Obiter dicta",
+    "The ratio decidendi",
+    "The dissenting judgment",
+    "The headnote written by the law reporter"
+   ],
+   "answer": 1,
+   "explanation": "The ratio decidendi is the legal reasoning necessary to reach the decision, and only it binds. Obiter dicta (remarks in passing) and dissents can be persuasive but never bind, and the headnote is just the reporter's summary."
+  },
+  {
+   "id": "law-003",
+   "topic": "legal-reasoning",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In common-law criminal trials, what standard must the prosecution meet to secure a conviction?",
+   "choices": [
+    "Proof on the balance of probabilities",
+    "A prima facie case",
+    "Proof beyond reasonable doubt",
+    "Reasonable suspicion"
+   ],
+   "answer": 2,
+   "explanation": "Criminal guilt must be proved beyond reasonable doubt because liberty is at stake. The balance of probabilities is the civil standard; a prima facie case is only enough to require an answer, and reasonable suspicion justifies arrest, not conviction."
+  },
+  {
+   "id": "law-004",
+   "topic": "legal-reasoning",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In legal problem-solving, what does the IRAC method stand for?",
+   "choices": [
+    "Inquiry, Reasoning, Argument, Case",
+    "Issue, Remedy, Authority, Claim",
+    "Interpretation, Rule, Analysis, Citation",
+    "Issue, Rule, Application, Conclusion"
+   ],
+   "answer": 3,
+   "explanation": "IRAC structures an answer: identify the legal Issue, state the governing Rule, Apply the rule to the facts, then reach a Conclusion. The application step is where most marks are won or lost."
+  },
+  {
+   "id": "law-005",
+   "topic": "legal-reasoning",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In English law, which approach to statutory interpretation asks what defect in the previous law the statute was passed to remedy?",
+   "choices": [
+    "The mischief rule",
+    "The literal rule",
+    "The golden rule",
+    "The ejusdem generis rule"
+   ],
+   "answer": 0,
+   "explanation": "The mischief rule (from Heydon's Case, 1584) looks at the problem Parliament meant to fix. The literal rule applies the plain words, the golden rule departs from them only to avoid absurdity, and ejusdem generis is a linguistic aid for reading lists."
+  },
+  {
+   "id": "law-006",
+   "topic": "legal-reasoning",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In a typical civil-law (Romano-Germanic) system, what is the primary source of law?",
+   "choices": [
+    "Binding judicial precedent",
+    "Comprehensive codes enacted by the legislature",
+    "Customary practice recorded by local courts",
+    "Opinions of the attorney general"
+   ],
+   "answer": 1,
+   "explanation": "Civil-law systems (e.g., France, Germany) are built around legislative codes; judges apply the code, and case law is formally not binding in the common-law sense, though it is influential. Binding precedent is the hallmark of common-law systems."
+  },
+  {
+   "id": "law-007",
+   "topic": "legal-reasoning",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What does the ejusdem generis rule of interpretation mean? Give a short example.",
+   "answer": "General words that follow a list of specific items are read as limited to things of the same kind as the listed items. Example: in 'cats, dogs, rabbits and other animals', 'other animals' would likely be read as other domestic pets, not lions or cattle.",
+   "explanation": "Ejusdem generis ('of the same kind') narrows general words such as 'and other animals' after a specific list. Do not confuse it with expressio unius est exclusio alterius (express mention of one thing excludes others) or noscitur a sociis (a word is known by the company it keeps)."
+  },
+  {
+   "id": "law-008",
+   "topic": "legal-reasoning",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In common-law civil litigation, who generally bears the burden of proof?",
+   "choices": [
+    "The defendant, who must disprove the claim beyond reasonable doubt",
+    "The judge, who must investigate the facts independently",
+    "The claimant (plaintiff), who must prove the case on the balance of probabilities",
+    "Both parties equally, with the jury deciding who argued better"
+   ],
+   "answer": 2,
+   "explanation": "The general rule is 'he who asserts must prove': the claimant carries the burden, to the civil standard (more likely than not). The judge in an adversarial system does not investigate, unlike the more inquisitorial civil-law tradition."
+  },
+  {
+   "id": "law-009",
+   "topic": "legal-reasoning",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What is the difference between binding and persuasive precedent? Give one example of a persuasive source.",
+   "answer": "A binding precedent must be followed by a lower court in the same hierarchy (if the material facts are similar). A persuasive precedent may be considered but need not be followed. Examples of persuasive sources: decisions of lower courts, courts of other common-law countries, obiter dicta, dissenting judgments, and (in English law) Privy Council decisions.",
+   "explanation": "Whether a precedent binds depends on the court's position in the hierarchy and on the ratio, not on how convincing it is. Persuasive authority can still be very influential, e.g. foreign decisions often shape new areas of law."
+  },
+  {
+   "id": "law-010",
+   "topic": "legal-reasoning",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A by-law states: 'No vehicles in the park.' A veterans' group installs a decommissioned, non-working tank as a war memorial in the park. Using different approaches to statutory interpretation, explain whether the by-law is breached.",
+   "answer": "Issue: is a non-working memorial tank a 'vehicle' under the by-law? Literal approach: a tank is ordinarily a vehicle, so it is arguably caught. Golden rule: if banning a static memorial would be absurd, the court may modify the literal meaning. Mischief/purposive approach: the rule's purpose is likely safety, noise and preventing traffic in the park; an immobile memorial creates none of those harms, so it is probably not caught. Conclusion: under a purposive reading the by-law is likely not breached, while a strict literal reading could find a breach; the outcome depends on which approach the court adopts.",
+   "explanation": "This is the classic Hart-Fuller example: it shows that words have a clear core and an uncertain 'penumbra', and that the purpose of a rule often decides hard cases. Good answers name the approach, apply it to the facts and reach a reasoned conclusion."
+  },
+  {
+   "id": "law-011",
+   "topic": "legal-reasoning",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A lower court in a common-law system is bound by a higher court's earlier decision that it thinks is outdated. The facts before it differ in a legally significant way. What is the proper way for the lower court to avoid the precedent?",
+   "choices": [
+    "Overrule the earlier decision",
+    "Ignore it because it is outdated",
+    "Declare the precedent unconstitutional",
+    "Distinguish the earlier case on its material facts"
+   ],
+   "answer": 3,
+   "explanation": "Distinguishing lets a court decline to follow a precedent whose material facts differ. Only a higher (or sometimes the same-level) court can overrule, and a lower court cannot disregard binding authority simply because it dislikes or doubts it."
+  },
+  {
+   "id": "law-012",
+   "topic": "contracts",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What did Carlill v Carbolic Smoke Ball Co (1893) establish in English contract law?",
+   "choices": [
+    "An advertisement can be a unilateral offer that is accepted by performing its conditions",
+    "Advertisements are always mere invitations to treat",
+    "Acceptance must always be communicated in writing to the offeror",
+    "Consideration must be equal in value to the promise"
+   ],
+   "answer": 0,
+   "explanation": "The company promised 100 pounds to anyone who used the smoke ball and still caught flu, and deposited money to show sincerity. The court held this was a unilateral offer to the world, accepted by performance without notice of acceptance. Most adverts are invitations to treat, but not this one."
+  },
+  {
+   "id": "law-013",
+   "topic": "contracts",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In English law, goods displayed in a shop with a price tag are normally treated as:",
+   "choices": [
+    "A binding offer to sell at that price",
+    "An invitation to treat",
+    "An acceptance of the customer's offer",
+    "A unilateral contract"
+   ],
+   "answer": 1,
+   "explanation": "Under Pharmaceutical Society v Boots (1953) and Fisher v Bell (1961), a display invites customers to make offers; the customer offers at the till and the shop accepts. So the shop is not bound to sell at a mispriced tag."
+  },
+  {
+   "id": "law-014",
+   "topic": "contracts",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In common-law systems, which set of elements is generally required to form a valid contract?",
+   "choices": [
+    "A written document signed by both parties and witnessed",
+    "Offer, acceptance and registration with a court",
+    "Offer, acceptance, consideration and intention to create legal relations",
+    "Mutual affection, a written offer and payment in money"
+   ],
+   "answer": 2,
+   "explanation": "Most contracts need no writing at all: oral contracts are valid unless a statute requires a particular form (e.g., many land transactions). Capacity and legality are also needed, but the core formation elements are offer, acceptance, consideration and intention."
+  },
+  {
+   "id": "law-015",
+   "topic": "contracts",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Under the English common-law postal rule, when is an acceptance sent by post effective, and when does the rule not apply?",
+   "answer": "Acceptance is complete when the letter is properly posted (Adams v Lindsell, 1818), even if it is delayed or lost. The rule does not apply where the offer excludes it (e.g., requires actual notice in writing), where using the post was unreasonable, or to instantaneous communications, where acceptance is effective when received.",
+   "explanation": "Adams v Lindsell (1818) established that postal acceptance is complete on posting, even if the letter is delayed or lost. The rule can be excluded by the offer's terms and does not apply to instantaneous communications, where acceptance takes effect on receipt."
+  },
+  {
+   "id": "law-016",
+   "topic": "contracts",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A offers to sell her farm to B for 1,000. B replies, 'I'll pay 950.' A refuses. B then says, 'Fine, I accept 1,000.' Under English law (Hyde v Wrench), is there a contract?",
+   "choices": [
+    "Yes, because the original offer stayed open until A withdrew it",
+    "Yes, because B eventually agreed to the full price",
+    "No, because land can never be sold by an exchange of offers",
+    "No, B's counter-offer rejected and destroyed the original offer"
+   ],
+   "answer": 3,
+   "explanation": "A counter-offer operates as a rejection, so the original offer is gone; B's later 'acceptance' is only a new offer that A is free to refuse. A mere request for information, by contrast, does not kill the offer."
+  },
+  {
+   "id": "law-017",
+   "topic": "contracts",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under the common law, X agrees to sell a car worth 10,000 to Y for 1. Is there valid consideration?",
+   "choices": [
+    "Yes, consideration must be sufficient but need not be adequate",
+    "No, consideration must be roughly equal in value",
+    "No, a court will always rewrite an unfair price",
+    "Yes, but only if the contract is made by deed"
+   ],
+   "answer": 0,
+   "explanation": "Courts do not weigh the bargain: anything of some value in the eyes of the law will do (e.g., Chappell v Nestle, chocolate wrappers). A gross undervalue may be evidence of fraud or undue influence, but it does not by itself defeat consideration."
+  },
+  {
+   "id": "law-018",
+   "topic": "contracts",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which of the following is LEAST likely to be an actionable misrepresentation under the common law?",
+   "choices": [
+    "A seller falsely stating that a car has done 20,000 miles when it has done 80,000",
+    "A seller's sales talk that his cafe serves 'the best coffee in town'",
+    "A half-truth that is literally true but creates a misleading impression",
+    "A true statement about a business's profits that becomes false before signing and is not corrected"
+   ],
+   "answer": 1,
+   "explanation": "Misrepresentation requires a false statement of fact (not mere puffery or honest opinion) that induces the contract. Half-truths can be misrepresentations, and so can failing to correct a statement that becomes untrue before the contract (With v O'Flanagan)."
+  },
+  {
+   "id": "law-019",
+   "topic": "contracts",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A mill's crankshaft breaks and the owner hires a carrier to take it for repair. The carrier is not told that the mill cannot run without it. Delivery is negligently delayed and the mill loses profits. Under Hadley v Baxendale, can the owner recover the lost profits?",
+   "choices": [
+    "Yes, because all losses caused by a breach are recoverable",
+    "Yes, because the carrier was negligent",
+    "No, because the loss was not in the reasonable contemplation of both parties when the contract was made",
+    "No, because damages for breach of contract never cover lost profits"
+   ],
+   "answer": 2,
+   "explanation": "Contract damages cover losses arising naturally from the breach or within both parties' reasonable contemplation at the time of contracting. Mills often kept spare shafts, so the stoppage was not foreseeable to the carrier. Lost profits are recoverable when the test is met."
+  },
+  {
+   "id": "law-020",
+   "topic": "contracts",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Which contract falls OUTSIDE the scope of the UN Convention on Contracts for the International Sale of Goods (CISG)?",
+   "choices": [
+    "A sale of machinery between companies located in two different Contracting States",
+    "A sale of raw materials to a foreign manufacturer, both in Contracting States",
+    "A sale between businesses in different Contracting States where the contract says nothing about the CISG",
+    "A tourist buying a camera from a shop abroad for personal use"
+   ],
+   "answer": 3,
+   "explanation": "Article 2(a) CISG excludes goods bought for personal, family or household use (unless the seller neither knew nor ought to have known that). Business-to-business international sales between Contracting States are covered automatically unless the parties opt out (Article 6)."
+  },
+  {
+   "id": "law-021",
+   "topic": "contracts",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "In English contract law, what is the difference between a condition and a warranty?",
+   "answer": "A condition is an essential term going to the root of the contract: its breach lets the innocent party terminate the contract and claim damages. A warranty is a minor or subsidiary term: its breach gives a right to damages only, not termination. Innominate (intermediate) terms depend on how serious the consequences of the breach are (Hong Kong Fir Shipping).",
+   "explanation": "Classifying the term decides the remedy. Courts look at the parties' intention and the importance of the term; labelling a term a 'condition' in the contract is strong but not conclusive evidence."
+  },
+  {
+   "id": "law-022",
+   "topic": "contracts",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "On Monday, Ann offers to sell her bike to Ben for 200 and says the offer is open until Friday. On Wednesday a reliable mutual friend tells Ben that Ann has sold the bike to Cara. On Thursday Ben posts a letter of acceptance. Under English law, is there a contract between Ann and Ben?",
+   "answer": "No. Issue: was the offer still open when Ben accepted? Rule: an offer can be revoked at any time before acceptance, even if the offeror promised to keep it open, unless the offeree gave consideration for that promise (an option). Revocation must be communicated, but it can come through a reliable third party (Dickinson v Dodds). Application: Ben gave nothing for the promise to keep the offer open, and he learned of the sale from a reliable source on Wednesday, so the offer was revoked before Thursday. The postal rule cannot help because there was no live offer to accept. Conclusion: no contract.",
+   "explanation": "Dickinson v Dodds is the key authority. Note the postal rule applies to acceptances, not revocations: a revocation is only effective when communicated."
+  },
+  {
+   "id": "law-023",
+   "topic": "torts",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What principle is Donoghue v Stevenson (1932) best known for?",
+   "choices": [
+    "The 'neighbour principle': a duty of care is owed to persons so closely and directly affected that they ought reasonably to be in contemplation",
+    "Strict liability for dangerous things that escape from land",
+    "A manufacturer is liable only to the person who bought the product under contract",
+    "Occupiers owe no duty to trespassers"
+   ],
+   "answer": 0,
+   "explanation": "Mrs Donoghue drank ginger beer allegedly containing a decomposed snail; she had not bought it, so she had no contract. Lord Atkin held the manufacturer owed her a duty of care anyway, founding the modern tort of negligence. Strict liability for escapes is Rylands v Fletcher."
+  },
+  {
+   "id": "law-024",
+   "topic": "torts",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which list sets out the elements a claimant must establish in negligence?",
+   "choices": [
+    "Intention to harm, an act and damage",
+    "Duty of care, breach of duty, causation and damage that is not too remote",
+    "A contract, breach and loss",
+    "Duty of care, malice and damage"
+   ],
+   "answer": 1,
+   "explanation": "Negligence is about careless, not intentional, conduct, so intention and malice are irrelevant. No contract is needed (Donoghue v Stevenson). Each element must be proved; failure on any one defeats the claim."
+  },
+  {
+   "id": "law-025",
+   "topic": "torts",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In common-law systems, a defamatory statement made in a permanent form, such as writing or a broadcast, is called:",
+   "choices": [
+    "Slander",
+    "Malicious falsehood",
+    "Libel",
+    "Passing off"
+   ],
+   "answer": 2,
+   "explanation": "Libel is defamation in permanent form; slander is transient, usually spoken. Malicious falsehood concerns false statements damaging a business or goods, and passing off protects a trader's goodwill, not personal reputation."
+  },
+  {
+   "id": "law-026",
+   "topic": "torts",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A man goes to a hospital with vomiting; the doctor negligently refuses to examine him and he dies of arsenic poisoning. Evidence shows he would have died even with prompt treatment. Applying Barnett v Chelsea and Kensington Hospital, is the hospital liable in negligence?",
+   "choices": [
+    "Yes, because a duty of care was owed and breached",
+    "Yes, because doctors are strictly liable for patient deaths",
+    "No, because hospitals owe no duty of care to people they have not yet admitted",
+    "No, because the breach was not a factual ('but for') cause of the death"
+   ],
+   "answer": 3,
+   "explanation": "Duty and breach were established, but causation failed: but for the negligence, he would still have died. Proving breach is never enough on its own, and the court accepted that a casualty department owed a duty to those presenting themselves."
+  },
+  {
+   "id": "law-027",
+   "topic": "torts",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What does the rule in Rylands v Fletcher impose, and what must the claimant show?",
+   "answer": "Strict liability (no need to prove fault) on a person who brings onto their land something likely to do mischief if it escapes, for damage caused by its escape. The claimant must show: the defendant brought or accumulated the thing on the land; it was a non-natural (extraordinary) use of land; the thing escaped from the defendant's land; and the escape caused damage of a foreseeable type (Cambridge Water v Eastern Counties Leather).",
+   "explanation": "Fletcher's reservoir water burst into old mine shafts and flooded Rylands' mine. Liability did not depend on fault (hence 'strict'), but it does require an escape from the defendant's land and a non-natural use (Read v Lyons; Transco v Stockport)."
+  },
+  {
+   "id": "law-028",
+   "topic": "torts",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In English law, what is the effect of a finding that the claimant was contributorily negligent?",
+   "choices": [
+    "Damages are reduced in proportion to the claimant's share of responsibility",
+    "The claim fails completely",
+    "The defendant must pay double damages",
+    "Liability shifts entirely to the claimant's insurer"
+   ],
+   "answer": 0,
+   "explanation": "Under the Law Reform (Contributory Negligence) Act 1945, contributory negligence is a partial defence that apportions damages. At old common law it was a complete defence, and a few US jurisdictions still keep that rule. Volenti (consent) is the complete defence."
+  },
+  {
+   "id": "law-029",
+   "topic": "torts",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is private nuisance in common-law tort?",
+   "choices": [
+    "Any act that annoys members of the public",
+    "An unlawful interference with a person's use or enjoyment of land, or some right over it",
+    "Physical contact with another person without consent",
+    "Entering another person's land without permission"
+   ],
+   "answer": 1,
+   "explanation": "Private nuisance protects interests in land, so the claimant usually needs a proprietary interest (Hunter v Canary Wharf). Interference affecting the public at large is public nuisance, unconsented contact is battery, and unauthorised entry is trespass to land."
+  },
+  {
+   "id": "law-030",
+   "topic": "torts",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A ship's crew negligently spills oil into a harbour. Days later, welding sparks ignite oil-soaked debris and a fire destroys a nearby wharf. At the time, experts reasonably believed this oil could not ignite on water. Applying The Wagon Mound (No 1), is the shipowner liable for the fire damage?",
+   "choices": [
+    "Yes, because the fire was a direct consequence of the spill",
+    "Yes, because negligence makes a defendant liable for all resulting harm",
+    "No, because fire damage was not a reasonably foreseeable type of harm",
+    "No, because the welders' actions are a complete defence in every case"
+   ],
+   "answer": 2,
+   "explanation": "The Wagon Mound (No 1) (Privy Council, 1961) rejected the 'direct consequences' test of Re Polemis and held that only damage of a reasonably foreseeable type is recoverable. Fouling of the wharf was foreseeable, but fire was not."
+  },
+  {
+   "id": "law-031",
+   "topic": "torts",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A worker suffers a minor burn on his lip because of his employer's negligence. Due to a pre-existing pre-cancerous condition, the burn triggers cancer and he dies. Under Smith v Leech Brain, what is the employer's liability?",
+   "choices": [
+    "Liable only for the burn, because cancer was not foreseeable",
+    "Not liable at all, because the victim was unusually vulnerable",
+    "Liable only if the employer knew of the pre-existing condition",
+    "Liable for the death, because the defendant must take the victim as found (the 'eggshell skull' rule)"
+   ],
+   "answer": 3,
+   "explanation": "Once a foreseeable type of injury (a burn) occurs, the defendant is liable for its full extent even if the victim's vulnerability makes it far worse. The eggshell skull rule works alongside the Wagon Mound foreseeability test, which concerns the type of harm, not its extent."
+  },
+  {
+   "id": "law-032",
+   "topic": "torts",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What is vicarious liability, and what is the usual test for when an employer is vicariously liable?",
+   "answer": "Vicarious liability makes one person (typically an employer) liable for a tort committed by another (typically an employee) even though the employer was not personally at fault. The usual test: (1) a relationship of employment or one akin to it, and (2) the tort was committed in the course of employment, i.e. closely connected with what the employee was authorised to do.",
+   "explanation": "It is a form of strict liability justified by policy: the employer benefits from the activity, can insure, and is better placed to compensate. Employers are generally not vicariously liable for genuinely independent contractors."
+  },
+  {
+   "id": "law-033",
+   "topic": "torts",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Lena is having her third driving lesson with her friend Sam as supervisor. She panics, mounts the kerb and injures a pedestrian. Lena argues she should be judged as a learner who did her best. Apply English negligence law to decide whether she breached her duty of care.",
+   "answer": "Issue: what standard of care applies to a learner driver? Rule: breach is judged objectively against the reasonable person doing the activity; in Nettleship v Weston (1971) a learner driver was held to the standard of a reasonably competent, qualified driver, regardless of inexperience. Application: Lena owes road users a duty of care; a reasonably competent driver would not mount the kerb and hit a pedestrian, so she fell below the standard even if she did her best. Conclusion: she breached her duty; if causation and damage are shown, she is liable (her insurer would normally pay).",
+   "explanation": "The objective standard protects victims, who cannot know the driver is a learner. Subjective inexperience is not a defence, though the standard is adjusted for children and for professionals, who are judged by the standards of their profession."
+  },
+  {
+   "id": "law-034",
+   "topic": "criminal",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In criminal law, what does 'actus reus' refer to?",
+   "choices": [
+    "The external, physical element of an offence, such as conduct, circumstances and consequences",
+    "The defendant's guilty state of mind",
+    "A defence that excuses the defendant",
+    "The punishment imposed after conviction"
+   ],
+   "answer": 0,
+   "explanation": "Actus reus is the 'guilty act' element; mens rea is the 'guilty mind'. Most serious offences require both, captured in the maxim actus non facit reum nisi mens sit rea."
+  },
+  {
+   "id": "law-035",
+   "topic": "criminal",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Under the presumption of innocence in common-law criminal trials, who bears the burden of proving guilt?",
+   "choices": [
+    "The defendant",
+    "The prosecution",
+    "The judge",
+    "The victim"
+   ],
+   "answer": 1,
+   "explanation": "Woolmington v DPP (1935) called this the 'golden thread' of English criminal law: the prosecution must prove guilt beyond reasonable doubt. Statutes can place limited reverse burdens on defendants for particular defences, but the general rule stands."
+  },
+  {
+   "id": "law-036",
+   "topic": "criminal",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What is a strict liability offence?",
+   "choices": [
+    "An offence that always carries a severe mandatory sentence",
+    "An offence that can only be committed intentionally",
+    "An offence for which no mens rea needs to be proved as to at least one element of the actus reus",
+    "An offence tried only in the highest criminal court"
+   ],
+   "answer": 2,
+   "explanation": "Strict liability offences are typically regulatory, such as many traffic, food safety and licensing offences. The prosecution need not prove intention or recklessness for the strict element, which is why such offences usually carry lighter penalties."
+  },
+  {
+   "id": "law-037",
+   "topic": "criminal",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In English law, a person is generally not criminally liable for a failure to act. In which situation does a duty to act arise?",
+   "choices": [
+    "Where a stranger walks past someone drowning in a shallow pool",
+    "Where a bystander sees a fight on the street",
+    "Where a passer-by notices an unattended bag in a station",
+    "Where the defendant accidentally created a dangerous situation and becomes aware of it"
+   ],
+   "answer": 3,
+   "explanation": "R v Miller (1983): a squatter who accidentally set fire to a mattress and walked away without trying to limit the fire was liable for arson, because he had created the danger. English law imposes no general duty to rescue strangers, unlike some civil-law countries such as France that criminalise failing to assist a person in danger."
+  },
+  {
+   "id": "law-038",
+   "topic": "criminal",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What is an inchoate offence? Name three classic examples.",
+   "answer": "An inchoate ('incomplete') offence criminalises conduct directed towards committing a crime, even if the crime itself is never completed. Classic examples: attempt, conspiracy, and incitement (in England now replaced by encouraging or assisting crime under the Serious Crime Act 2007).",
+   "explanation": "Inchoate ('incomplete') offences punish steps towards a crime even if the crime is never committed: attempt, conspiracy and incitement. By contrast, offences such as theft or murder are substantive offences requiring the full actus reus."
+  },
+  {
+   "id": "law-039",
+   "topic": "criminal",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A driver accidentally stops his car on a police officer's foot. When told to move, he deliberately leaves the engine off for a while. Under Fagan v Metropolitan Police Commissioner, is he guilty of assaulting the officer?",
+   "choices": [
+    "Yes, because the actus reus was a continuing act and mens rea arose while it continued",
+    "No, because the actus reus and mens rea did not begin at the same moment",
+    "No, because a failure to act can never be an assault",
+    "Yes, because assault is a strict liability offence"
+   ],
+   "answer": 0,
+   "explanation": "Actus reus and mens rea must coincide, but courts treat some acts as continuing. The car resting on the foot was an ongoing act, and once Fagan formed the intent the two elements coincided. Assault is not strict liability; it requires intention or recklessness."
+  },
+  {
+   "id": "law-040",
+   "topic": "criminal",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In English law, how is the reasonableness of force used in self-defence assessed?",
+   "choices": [
+    "Only whether the defendant was actually under attack, regardless of belief",
+    "Whether the force was reasonable in the circumstances as the defendant honestly believed them to be",
+    "Whether the defendant first tried every possible means of retreat",
+    "Whether the force was exactly equal to the force threatened"
+   ],
+   "answer": 1,
+   "explanation": "The defendant is judged on the facts as he honestly (even if mistakenly) believed them, but the degree of force is judged objectively. Failure to retreat is a factor, not a bar, and the law does not require precise proportionality measured with precision in the heat of the moment."
+  },
+  {
+   "id": "law-041",
+   "topic": "criminal",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "D sets fire to a house at night to claim the insurance, knowing V is asleep upstairs. D does not want V to die but V does. In English law (R v Woollin), how may the jury find that D intended to kill?",
+   "choices": [
+    "Only if D's purpose was to kill V",
+    "If death was merely a possible result of starting the fire",
+    "If death or serious injury was a virtual certainty from D's actions and D appreciated that this was so",
+    "Automatically, because arson is a strict liability offence"
+   ],
+   "answer": 2,
+   "explanation": "Woollin sets out oblique (indirect) intention: the jury may find intention where the result was a virtual certainty and the defendant realised it. Foresight of a mere possibility is at most recklessness, which is not enough for murder."
+  },
+  {
+   "id": "law-042",
+   "topic": "criminal",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "D is threatened with death unless he kills V. Terrified, D kills V. In English law, can D rely on the defence of duress?",
+   "choices": [
+    "Yes, because the threat was of death",
+    "Yes, but only if D first reported the threat to the police",
+    "No, because duress is only a defence to strict liability offences",
+    "No, duress is not a defence to murder"
+   ],
+   "answer": 3,
+   "explanation": "R v Howe (1987) held that duress is unavailable for murder (and R v Gotts for attempted murder), as the law will not let D choose his own life over an innocent's. Duress can be a defence to many other offences."
+  },
+  {
+   "id": "law-043",
+   "topic": "criminal",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "Distinguish intention from recklessness as forms of mens rea, using English law.",
+   "answer": "Intention means the defendant aims to bring about the result (direct intention), or the result is a virtual certainty and the defendant appreciates this (oblique intention, R v Woollin). Recklessness means the defendant is aware of a risk that the result will occur or a circumstance exists, and it is unreasonable in the circumstances to take that risk (R v G, 2003).",
+   "explanation": "Recklessness in English law is subjective since R v G: the defendant must actually foresee the risk. Some offences (e.g., murder) require intention, while others (e.g., criminal damage) can be committed recklessly."
+  },
+  {
+   "id": "law-044",
+   "topic": "criminal",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "D puts his hand into V's coat pocket intending to steal a wallet, but the pocket is empty. Is D guilty of any offence in English law?",
+   "answer": "Yes, attempted theft. Under the Criminal Attempts Act 1981 s.1, a person is guilty of attempt if, with intent to commit an offence, he does an act that is more than merely preparatory to its commission. Putting a hand in the pocket is more than merely preparatory, and D intended to steal. Section 1(2) provides that a person may be guilty of attempt even though the facts make commission of the offence impossible, so the empty pocket is no defence (confirmed in R v Shivpuri, 1986).",
+   "explanation": "Factual impossibility does not prevent liability for attempt in English law. The key questions are intent and whether the act went beyond mere preparation."
+  },
+  {
+   "id": "law-045",
+   "topic": "constitutional-admin",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which thinker is most closely associated with the doctrine of the separation of powers in 'The Spirit of the Laws' (1748)?",
+   "choices": [
+    "Montesquieu",
+    "Thomas Hobbes",
+    "Jeremy Bentham",
+    "Karl Marx"
+   ],
+   "answer": 0,
+   "explanation": "Montesquieu argued that liberty is safest when legislative, executive and judicial powers are held by different bodies. Hobbes defended an undivided sovereign, and Bentham is known for utilitarianism and legal positivism."
+  },
+  {
+   "id": "law-046",
+   "topic": "constitutional-admin",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which statement best captures the core idea of the rule of law?",
+   "choices": [
+    "The ruler's commands are law simply because the ruler issues them",
+    "Government and officials are bound by and accountable under the same law as everyone else",
+    "Courts may ignore laws they consider unwise",
+    "Laws apply only to citizens, not to the government"
+   ],
+   "answer": 1,
+   "explanation": "Classic accounts (e.g., A.V. Dicey) stress that no one is above the law, that the law is applied equally, and that power must have a legal basis. Rule by decree is 'rule by law', not the rule of law."
+  },
+  {
+   "id": "law-047",
+   "topic": "constitutional-admin",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What is a federal system of government?",
+   "choices": [
+    "A system in which all power is held by the central government",
+    "A loose alliance of fully sovereign states that can leave at will",
+    "A system in which power is constitutionally divided between a central government and regional governments",
+    "A system in which the central government delegates power that it can freely take back"
+   ],
+   "answer": 2,
+   "explanation": "In a federation (e.g., the US, Germany, Australia) each level has its own constitutionally protected powers. A unitary state concentrates power centrally; a confederation is a looser union of sovereign states; and revocable delegation is devolution, as in the UK."
+  },
+  {
+   "id": "law-048",
+   "topic": "constitutional-admin",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In English administrative law, Lord Diplock in the GCHQ case (CCSU v Minister for the Civil Service, 1985) set out grounds of judicial review. Which of the following is NOT one of them?",
+   "choices": [
+    "Illegality",
+    "Irrationality",
+    "Procedural impropriety",
+    "The court disagrees with the merits of the policy"
+   ],
+   "answer": 3,
+   "explanation": "Judicial review examines how a decision was made (lawfulness, rationality, fair procedure), not whether it was the best choice. Merits review would put judges in the executive's place, offending separation of powers."
+  },
+  {
+   "id": "law-049",
+   "topic": "constitutional-admin",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What does 'Wednesbury unreasonableness' mean in judicial review?",
+   "answer": "A decision so unreasonable that no reasonable authority could ever have come to it (Associated Provincial Picture Houses v Wednesbury Corporation, 1948). Lord Diplock in GCHQ restated it as 'irrationality': a decision so outrageous in its defiance of logic or accepted moral standards that no sensible person could have arrived at it.",
+   "explanation": "From Associated Provincial Picture Houses v Wednesbury Corp (1948), it is a deliberately high threshold. Mere disagreement is not enough; bias falls under procedural impropriety; and there is no general common-law duty to give reasons."
+  },
+  {
+   "id": "law-050",
+   "topic": "constitutional-admin",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Name and explain the two main rules of natural justice.",
+   "answer": "(1) Audi alteram partem ('hear the other side'): a person affected by a decision must be given notice of the case against them and a fair opportunity to respond. (2) Nemo iudex in causa sua ('no one should be a judge in their own cause'): the decision-maker must be free from actual or apparent bias.",
+   "explanation": "Audi alteram partem means 'hear the other side': notice of the case and a chance to respond. The rule against bias is the other main limb of natural justice, nemo iudex in causa sua."
+  },
+  {
+   "id": "law-051",
+   "topic": "constitutional-admin",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under the European Convention on Human Rights, which right is absolute, meaning it can never be lawfully restricted or derogated from?",
+   "choices": [
+    "The prohibition of torture and inhuman or degrading treatment (Article 3)",
+    "Freedom of expression (Article 10)",
+    "Right to respect for private and family life (Article 8)",
+    "Freedom of assembly and association (Article 11)"
+   ],
+   "answer": 0,
+   "explanation": "Article 3 admits no exceptions, even in wartime emergencies. Articles 8, 10 and 11 are qualified rights: they can be limited if the restriction is prescribed by law, pursues a legitimate aim and is necessary in a democratic society."
+  },
+  {
+   "id": "law-052",
+   "topic": "constitutional-admin",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which US Supreme Court case established the power of courts to strike down legislation that conflicts with the Constitution?",
+   "choices": [
+    "Brown v Board of Education (1954)",
+    "Marbury v Madison (1803)",
+    "McCulloch v Maryland (1819)",
+    "Miranda v Arizona (1966)"
+   ],
+   "answer": 1,
+   "explanation": "In Marbury, Chief Justice Marshall held that it is 'emphatically the province' of the judiciary to say what the law is, so an unconstitutional statute is void. Brown ended school segregation, McCulloch concerned implied federal powers, and Miranda concerned police warnings."
+  },
+  {
+   "id": "law-053",
+   "topic": "constitutional-admin",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A statute lets a minister refer milk-pricing complaints to a committee. The minister refuses to refer a complaint mainly because the findings might embarrass the government. In English law (Padfield v Minister of Agriculture), on which ground is the refusal most likely to be quashed?",
+   "choices": [
+    "Procedural impropriety, because the minister failed to hold a hearing",
+    "No ground, because ministerial discretion cannot be reviewed",
+    "Illegality, because the discretion was used to frustrate the purpose of the statute",
+    "Breach of contract between the minister and the complainants"
+   ],
+   "answer": 2,
+   "explanation": "In Padfield (1968) the House of Lords held that a statutory discretion must be used to promote the policy and objects of the Act; using it for an improper purpose is unlawful. Discretion is never unfettered, and no hearing issue or contract was involved."
+  },
+  {
+   "id": "law-054",
+   "topic": "constitutional-admin",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Explain the difference between parliamentary sovereignty and constitutional supremacy.",
+   "answer": "Under parliamentary sovereignty (classically the UK), Parliament can make or unmake any law, no Parliament can bind its successors, and courts cannot strike down an Act of Parliament. Under constitutional supremacy (e.g., the US, Germany, India), a written constitution is the highest law; legislation inconsistent with it can be declared invalid by courts, and the constitution can only be amended through special procedures.",
+   "explanation": "The difference determines what courts can do with a statute. In the UK, courts may at most issue a declaration of incompatibility under the Human Rights Act 1998, which does not invalidate the Act."
+  },
+  {
+   "id": "law-055",
+   "topic": "constitutional-admin",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A town licensing board refuses Maya's application to open a cafe. It never told her of objections or let her respond, and the board chairman is the brother of the owner of a rival cafe next door. On what grounds could Maya seek judicial review in a common-law system such as England?",
+   "answer": "Ground: procedural impropriety (breach of natural justice), on two limbs. (1) Right to a fair hearing (audi alteram partem): she was not told of the objections or given a chance to respond, which fairness normally requires for a licence decision affecting her livelihood. (2) Rule against bias (nemo iudex in causa sua): the chairman's close family link to a direct competitor would lead a fair-minded and informed observer to conclude there was a real possibility of bias (Porter v Magill), so he should have stepped aside. Conclusion: the court is likely to quash the decision and require the board to reconsider it fairly; it will not grant the licence itself.",
+   "explanation": "Judicial review remedies usually send the matter back to the decision-maker rather than substituting the court's view. Apparent bias is enough: Maya need not prove the chairman was actually biased."
+  },
+  {
+   "id": "law-056",
+   "topic": "international",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Under Article 38(1) of the Statute of the International Court of Justice, which source is described as a 'subsidiary means for the determination of rules of law'?",
+   "choices": [
+    "International conventions (treaties)",
+    "International custom",
+    "General principles of law recognised by civilized nations",
+    "Judicial decisions and the teachings of the most highly qualified publicists"
+   ],
+   "answer": 3,
+   "explanation": "Article 38(1) lists treaties, custom and general principles as primary sources, and judicial decisions and scholarly writings as subsidiary means of identifying the law. Under Article 59, ICJ decisions bind only the parties to the case, so there is no formal stare decisis."
+  },
+  {
+   "id": "law-057",
+   "topic": "international",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What two elements must be shown to establish a rule of customary international law? Explain each.",
+   "answer": "(1) State practice: general, widespread and consistent practice of states (including especially affected states), not necessarily unanimous. (2) Opinio juris sive necessitatis: the states act that way because they believe it is legally required, not merely out of habit, courtesy or convenience (North Sea Continental Shelf cases, 1969).",
+   "explanation": "Custom requires both objective practice and the subjective belief that the practice is legally required (North Sea Continental Shelf cases, 1969). Unanimity is not needed, and General Assembly resolutions are generally not binding, though they can be evidence of opinio juris."
+  },
+  {
+   "id": "law-058",
+   "topic": "international",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Together with the Universal Declaration of Human Rights, which two 1966 treaties form the 'International Bill of Human Rights'?",
+   "choices": [
+    "The ICCPR and the ICESCR",
+    "The Geneva Conventions and the Rome Statute",
+    "The European Convention on Human Rights and the American Convention on Human Rights",
+    "The Genocide Convention and the Refugee Convention"
+   ],
+   "answer": 0,
+   "explanation": "The International Covenant on Civil and Political Rights and the International Covenant on Economic, Social and Cultural Rights turned the non-binding UDHR (1948) into binding treaty obligations. The ECHR and American Convention are regional, and the Genocide (1948) and Refugee (1951) Conventions predate 1966."
+  },
+  {
+   "id": "law-059",
+   "topic": "international",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What is jus cogens, and what happens under the Vienna Convention on the Law of Treaties to a treaty that conflicts with it?",
+   "answer": "Jus cogens (peremptory norms) are norms accepted and recognised by the international community of states as a whole from which no derogation is permitted, e.g. the prohibitions of genocide, torture, slavery and aggression. A treaty that conflicts with a peremptory norm when concluded is void (VCLT Article 53); if a new peremptory norm emerges, an existing conflicting treaty becomes void and terminates (Article 64).",
+   "explanation": "Jus cogens norms, such as the prohibitions of genocide, torture and slavery, permit no derogation, so a conflicting treaty is void. Under Article 64, a new peremptory norm also makes an existing conflicting treaty void and it terminates."
+  },
+  {
+   "id": "law-060",
+   "topic": "international",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Article 2(4) of the UN Charter prohibits the threat or use of force. Which exception is expressly provided in the Charter?",
+   "choices": [
+    "Unilateral humanitarian intervention",
+    "Self-defence against an armed attack under Article 51",
+    "Force used to collect unpaid state debts",
+    "Force to restore a deposed friendly government"
+   ],
+   "answer": 1,
+   "explanation": "The Charter's express exceptions are individual or collective self-defence (Article 51) and force authorised by the Security Council under Chapter VII. Unilateral humanitarian intervention is highly contested and not mentioned in the Charter."
+  },
+  {
+   "id": "law-061",
+   "topic": "international",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Who may be parties to contentious cases before the International Court of Justice?",
+   "choices": [
+    "Individuals whose human rights have been violated",
+    "Multinational corporations",
+    "Only states",
+    "Non-governmental organisations"
+   ],
+   "answer": 2,
+   "explanation": "Article 34(1) of the ICJ Statute limits contentious cases to states, and jurisdiction depends on their consent (e.g., special agreement, treaty clauses or optional clause declarations). Some UN organs and agencies may request advisory opinions, but they are not parties."
+  },
+  {
+   "id": "law-062",
+   "topic": "international",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does the principle of 'complementarity' mean for the International Criminal Court?",
+   "choices": [
+    "The ICC has priority over all national courts for any crime",
+    "The ICC can only hear cases referred by the ICJ",
+    "The ICC complements the UN by trying states rather than individuals",
+    "The ICC can act only when national courts are unwilling or unable genuinely to investigate or prosecute"
+   ],
+   "answer": 3,
+   "explanation": "Under the Rome Statute (Article 17), national jurisdictions have the first responsibility; the ICC is a court of last resort. It tries individuals, not states, for genocide, crimes against humanity, war crimes and aggression."
+  },
+  {
+   "id": "law-063",
+   "topic": "international",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "State A signs a multilateral treaty but has not ratified it. Before deciding, it takes steps that would make the treaty's main goal impossible to achieve. Under the Vienna Convention on the Law of Treaties, what is A's position?",
+   "choices": [
+    "A is not bound by the treaty's terms but must refrain from acts that would defeat its object and purpose until it makes clear it will not become a party",
+    "A is fully bound by every provision from the moment of signature",
+    "A has no obligations at all until ratification",
+    "A must ratify the treaty within one year of signing"
+   ],
+   "answer": 0,
+   "explanation": "Where ratification is required, signature does not by itself bind a state to the treaty, but Article 18 VCLT imposes an interim good-faith duty not to defeat its object and purpose. Once in force for a party, the treaty must be performed in good faith (pacta sunt servanda, Article 26). There is no fixed ratification deadline."
+  },
+  {
+   "id": "law-064",
+   "topic": "international",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "When a new rule of customary international law was emerging, State B consistently and openly objected to it. The rule later becomes established, and it is not a jus cogens norm. Is State B bound by it?",
+   "choices": [
+    "Yes, because customary law binds all states without exception",
+    "No, under the persistent objector doctrine B is not bound, provided it objected consistently from the rule's formation",
+    "No, because any state can opt out of custom at any time, even after the rule forms",
+    "Yes, unless B obtains approval from the Security Council"
+   ],
+   "answer": 1,
+   "explanation": "The persistent objector doctrine (referred to in the Anglo-Norwegian Fisheries case, 1951) lets a state escape a customary rule only if it objected clearly and consistently during the rule's formation. Late objection does not work, and the doctrine does not apply to jus cogens norms."
+  },
+  {
+   "id": "law-065",
+   "topic": "international",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What is the difference between the International Court of Justice (ICJ) and the International Criminal Court (ICC)?",
+   "answer": "The ICJ is the principal judicial organ of the UN; it settles legal disputes between states (with their consent) and gives advisory opinions. The ICC is an independent court created by the Rome Statute (1998); it prosecutes individuals for genocide, crimes against humanity, war crimes and aggression. Both sit in The Hague.",
+   "explanation": "A quick test: ICJ = states vs states, civil-style disputes; ICC = criminal trials of individuals. The ICC is not a UN organ, and many states, including several major powers, are not parties to the Rome Statute."
+  },
+  {
+   "id": "law-066",
+   "topic": "international",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "State Y's army launches a large cross-border attack on State X, seizing a border town. State X responds by driving Y's forces out and then bombing Y's capital city to force a change of government. Assess the lawfulness of X's actions under the UN Charter and customary law.",
+   "answer": "Issue: did X act in lawful self-defence? Rule: Article 2(4) prohibits force, but Article 51 preserves the right of self-defence 'if an armed attack occurs', until the Security Council takes necessary measures; measures must be reported to the Council. Customary law (Caroline incident; Nicaragua v USA, 1986) also requires necessity and proportionality. Application: Y's large-scale invasion is clearly an armed attack, so X may use necessary and proportionate force to repel it; expelling Y's forces is likely lawful. Bombing Y's capital to force a change of government goes beyond repelling the attack and is punitive or aimed at regime change, so it likely fails necessity and proportionality and violates Article 2(4). X must also report to the Security Council. Conclusion: the first response is lawful self-defence; the bombing campaign is likely unlawful.",
+   "explanation": "Self-defence is not a licence for unlimited retaliation: force must be aimed at halting and repelling the attack. Separately, the attacks on the capital must comply with international humanitarian law (distinction, proportionality)."
+  }
+ ]
+}

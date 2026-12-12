@@ -1,0 +1,26 @@
+{
+  "name": "studyhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "On-demand study hub: law, IFRS accounting, programming, IT and networking. Question banks, weak-spot review and live questions. Static export on GitHub Pages.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "validate": "for s in law accounting programming it networking; do node data/validate.mjs $s > /dev/null || { node data/validate.mjs $s; exit 1; }; done && echo 'question banks OK'"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

@@ -1,0 +1,887 @@
+{
+ "subject": "programming",
+ "questions": [
+  {
+   "id": "prog-001",
+   "topic": "fundamentals",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does this print?\n```python\nprint(7 // 2, 7 % 2, -7 // 2)\n```",
+   "choices": [
+    "3 1 -3",
+    "3 1 -4",
+    "3.5 1 -3.5",
+    "3 1 -3.5"
+   ],
+   "answer": 1,
+   "explanation": "`//` is floor division: it rounds toward negative infinity, so `-7 // 2` is `-4`, not `-3`. `7 % 2` is the remainder, `1`."
+  },
+  {
+   "id": "prog-002",
+   "topic": "fundamentals",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does this print?\n```python\na = [1]\nb = [1]\nprint(a == b, a is b)\n```",
+   "choices": [
+    "True True",
+    "False False",
+    "False True",
+    "True False"
+   ],
+   "answer": 3,
+   "explanation": "`==` compares values (both lists contain `1`), while `is` checks identity. Two separate list literals are two different objects."
+  },
+  {
+   "id": "prog-003",
+   "topic": "fundamentals",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In a recursive function, what is the main job of the base case?",
+   "choices": [
+    "To stop the recursion by returning without making another recursive call",
+    "To make the function run faster by caching results",
+    "To declare the variables the recursive calls will share",
+    "To call the function again with a smaller input"
+   ],
+   "answer": 0,
+   "explanation": "Without a base case the function keeps calling itself until the stack overflows (in Python: `RecursionError`). Shrinking the input is the recursive case's job."
+  },
+  {
+   "id": "prog-004",
+   "topic": "fundamentals",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does this print?\n```python\ndef f(x, lst=[]):\n    lst.append(x)\n    return lst\n\nf(1)\nprint(f(2))\n```",
+   "choices": [
+    "[2]",
+    "[1]",
+    "[1, 2]",
+    "TypeError"
+   ],
+   "answer": 2,
+   "explanation": "Default values are evaluated once, when the function is defined. Every call that omits `lst` shares the same list. Use `lst=None` and create the list inside the function instead."
+  },
+  {
+   "id": "prog-005",
+   "topic": "fundamentals",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does this print?\n```python\na = [1, 2]\nb = a\nb = b + [3]\nprint(a, b)\n```",
+   "choices": [
+    "[1, 2, 3] [1, 2, 3]",
+    "[1, 2] [1, 2, 3]",
+    "[1, 2] [1, 2]",
+    "[1, 2, 3] [1, 2]"
+   ],
+   "answer": 1,
+   "explanation": "`b + [3]` builds a new list and rebinds `b` to it, so `a` is untouched. (`b += [3]` would mutate the shared list in place and change `a` too.)"
+  },
+  {
+   "id": "prog-006",
+   "topic": "fundamentals",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Why does `0.1 + 0.2 == 0.3` evaluate to `False` in Python (and most languages)?",
+   "choices": [
+    "Python rounds floats to one decimal place before comparing",
+    "0.1 and 0.2 cannot be represented exactly in binary floating point, so the sum is 0.30000000000000004",
+    "`==` compares object identity for floats",
+    "Floating-point addition is not commutative"
+   ],
+   "answer": 1,
+   "explanation": "IEEE 754 doubles store binary fractions, and 0.1 has no finite binary form. Compare floats with a tolerance, e.g. `math.isclose(a, b)`, or use `decimal.Decimal` for money."
+  },
+  {
+   "id": "prog-007",
+   "topic": "fundamentals",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does this print?\n```python\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])\n```",
+   "choices": [
+    "[0, 1, 2]",
+    "[0, 0, 0]",
+    "[2, 2, 2]",
+    "NameError"
+   ],
+   "answer": 2,
+   "explanation": "Closures capture the variable `i`, not its value at creation time (late binding). When the lambdas run, `i` is 2. Fix: `lambda i=i: i`."
+  },
+  {
+   "id": "prog-008",
+   "topic": "fundamentals",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "What happens when `f()` is called?\n```python\nx = 10\n\ndef f():\n    print(x)\n    x = 5\n\nf()\n```",
+   "choices": [
+    "It prints 10",
+    "It prints 5",
+    "It raises SyntaxError at definition time",
+    "It raises UnboundLocalError"
+   ],
+   "answer": 3,
+   "explanation": "Because `x` is assigned somewhere in `f`, Python treats `x` as local for the whole function body. The `print(x)` runs before the local is assigned, so you get `UnboundLocalError`. Use `global x` if you really mean the global."
+  },
+  {
+   "id": "prog-009",
+   "topic": "fundamentals",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What is the difference between static typing and dynamic typing? Give one language of each.",
+   "answer": "In static typing, types are checked at compile time and variables have fixed types (e.g. Java, Rust, TypeScript). In dynamic typing, types belong to values and are checked at runtime, so a variable can hold different types over time (e.g. Python, JavaScript).",
+   "explanation": "Static typing catches type errors before the program runs; dynamic typing is more flexible but those errors surface only when the code executes. Don't confuse this with strong vs weak typing (whether implicit conversions happen)."
+  },
+  {
+   "id": "prog-010",
+   "topic": "fundamentals",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What do these two lines print, and why?\n```python\nprint(0 or \"\" or [] or \"x\")\nprint(1 and 0 and 2)\n```",
+   "answer": "`x` then `0`. `or` returns the first truthy operand (or the last one if none are truthy); `and` returns the first falsy operand (or the last one if all are truthy).",
+   "explanation": "Python's boolean operators short-circuit and return one of the operands, not necessarily `True`/`False`. `0`, `\"\"` and `[]` are all falsy, so `or` reaches `\"x\"`; `and` stops at `0`."
+  },
+  {
+   "id": "prog-011",
+   "topic": "fundamentals",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Python is often described as \"pass by object reference\" (call by sharing). Explain what happens in each case:\n```python\ndef g(lst):\n    lst.append(99)\n\ndef h(lst):\n    lst = [99]\n\na = [1]\ng(a)\nh(a)\nprint(a)\n```",
+   "answer": "It prints `[1, 99]`. The parameter receives a reference to the same object. `g` mutates that shared object, so the caller sees the change. `h` only rebinds its local name `lst` to a new list, which does not affect the caller's `a`.",
+   "explanation": "Mutation through a parameter is visible to the caller; reassignment of the parameter is not. This is neither pure pass-by-value nor C++-style pass-by-reference."
+  },
+  {
+   "id": "prog-012",
+   "topic": "data-structures",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "An editor's \"undo\" feature needs to reverse the most recent action first. Which data structure fits best?",
+   "choices": [
+    "Stack",
+    "Queue",
+    "Hash table",
+    "Binary search tree"
+   ],
+   "answer": 0,
+   "explanation": "Undo is last-in, first-out (LIFO): push each action, pop the most recent one. A queue is FIFO, which would undo the oldest action first."
+  },
+  {
+   "id": "prog-013",
+   "topic": "data-structures",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What is the average-case time complexity of looking up a key in a well-implemented hash table?",
+   "choices": [
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(1)"
+   ],
+   "answer": 3,
+   "explanation": "A good hash function spreads keys across buckets, so lookup is constant time on average. Worst case (everything collides) degrades to O(n)."
+  },
+  {
+   "id": "prog-014",
+   "topic": "data-structures",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which operation is O(1) on a singly linked list where you only keep a pointer to the head?",
+   "choices": [
+    "Accessing the element at index k",
+    "Inserting a new node at the end",
+    "Deleting the last node",
+    "Inserting a new node at the front"
+   ],
+   "answer": 3,
+   "explanation": "Front insertion just rewires the head pointer. Reaching index k or the tail requires walking the list, which is O(n)."
+  },
+  {
+   "id": "prog-015",
+   "topic": "data-structures",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "You insert 5, 3, 8, 1, 4 (in that order) into an empty binary search tree. What is the pre-order traversal?",
+   "choices": [
+    "5 3 1 4 8",
+    "1 3 4 5 8",
+    "1 4 3 8 5",
+    "5 3 8 1 4"
+   ],
+   "answer": 0,
+   "explanation": "The tree is 5 with left child 3 (children 1 and 4) and right child 8. Pre-order visits node, then left subtree, then right subtree. `1 3 4 5 8` is the in-order traversal; `1 4 3 8 5` is post-order."
+  },
+  {
+   "id": "prog-016",
+   "topic": "data-structures",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A binary heap is stored in a 0-indexed array. At which indices are the children of the node at index 3?",
+   "choices": [
+    "6 and 7",
+    "4 and 5",
+    "1 and 2",
+    "7 and 8"
+   ],
+   "answer": 3,
+   "explanation": "For 0-indexed heaps the children of index i are at `2i + 1` and `2i + 2`, and the parent is at `(i - 1) // 2`."
+  },
+  {
+   "id": "prog-017",
+   "topic": "data-structures",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In Python, why is `collections.deque` preferred over a list for a FIFO queue?",
+   "choices": [
+    "Lists cannot hold more than 2^16 elements",
+    "`deque` is sorted automatically",
+    "`list.pop(0)` is O(n) because every remaining element shifts, while `deque.popleft()` is O(1)",
+    "Lists do not support appending at the end"
+   ],
+   "answer": 2,
+   "explanation": "Python lists are dynamic arrays. Removing from the front shifts all other elements. A deque supports O(1) appends and pops at both ends."
+  },
+  {
+   "id": "prog-018",
+   "topic": "data-structures",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "What is the maximum number of nodes in a binary tree of height 3 (where a single root node has height 0)?",
+   "choices": [
+    "8",
+    "7",
+    "16",
+    "15"
+   ],
+   "answer": 3,
+   "explanation": "Level d holds at most 2^d nodes. Levels 0-3 give 1 + 2 + 4 + 8 = 15, i.e. 2^(h+1) - 1."
+  },
+  {
+   "id": "prog-019",
+   "topic": "data-structures",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "For a graph with V vertices and E edges, which statement about adjacency matrices vs adjacency lists is correct?",
+   "choices": [
+    "A list uses O(V^2) space but checks edge (u, v) in O(1)",
+    "A matrix uses O(V^2) space but checks whether edge (u, v) exists in O(1)",
+    "A matrix uses O(V + E) space, so it is better for sparse graphs",
+    "Both use O(E) space and O(1) edge checks"
+   ],
+   "answer": 1,
+   "explanation": "Matrices trade space for constant-time edge checks and suit dense graphs. Adjacency lists use O(V + E) space, which is better for sparse graphs, but an edge check costs O(degree(u))."
+  },
+  {
+   "id": "prog-020",
+   "topic": "data-structures",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "Compare arrays and linked lists: give one advantage of each.",
+   "answer": "Arrays: O(1) random access by index and better cache locality, since elements are contiguous. Linked lists: O(1) insertion/deletion at a known node (e.g. the head) without shifting elements, and they grow without reallocation.",
+   "explanation": "Pick arrays when you index a lot; pick linked lists when you splice nodes in and out a lot. In practice dynamic arrays win most of the time because of CPU caches."
+  },
+  {
+   "id": "prog-021",
+   "topic": "data-structures",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Two keys hash to the same bucket in a hash table. Name and briefly describe two common ways to handle this collision.",
+   "answer": "1) Separate chaining: each bucket holds a list (or tree) of entries, and colliding keys go into the same bucket's list. 2) Open addressing: if the bucket is taken, probe other slots (linear probing, quadratic probing, double hashing) until a free one is found.",
+   "explanation": "Either way, performance depends on the load factor; tables resize (rehash) when it gets too high to keep operations O(1) on average."
+  },
+  {
+   "id": "prog-022",
+   "topic": "data-structures",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Inserting n elements into a heap one by one costs O(n log n). Why does bottom-up heapify (Floyd's build-heap) take only O(n)?",
+   "answer": "Bottom-up heapify calls sift-down on each non-leaf node, starting from the last one. Sift-down cost is proportional to a node's height, and most nodes are near the bottom: about n/2 leaves cost 0, n/4 nodes cost 1, n/8 cost 2, and so on. The sum n * sum(h / 2^(h+1)) converges to O(n).",
+   "explanation": "The O(n log n) bound assumes every node pays the full tree height, but only the few nodes near the root do. That's why `heapq.heapify` is linear."
+  },
+  {
+   "id": "prog-023",
+   "topic": "algorithms",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which of these grows the slowest as n gets large?",
+   "choices": [
+    "O(log n)",
+    "O(sqrt n)",
+    "O(n)",
+    "O(n log n)"
+   ],
+   "answer": 0,
+   "explanation": "Ordering from slowest to fastest growth: log n < sqrt n < n < n log n < n^2 < 2^n < n!."
+  },
+  {
+   "id": "prog-024",
+   "topic": "algorithms",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Binary search on an array of n elements runs in O(log n). What does it require?",
+   "choices": [
+    "The array must contain no duplicates",
+    "The array must be sorted",
+    "The array length must be a power of two",
+    "The array must be stored as a linked list"
+   ],
+   "answer": 1,
+   "explanation": "Binary search halves the search range each step by comparing with the middle element, which only works if the data is sorted. It needs random access, so linked lists are a bad fit."
+  },
+  {
+   "id": "prog-025",
+   "topic": "algorithms",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is the time complexity of this code?\n```python\nfor i in range(n):\n    j = 1\n    while j < n:\n        j *= 2\n```",
+   "choices": [
+    "O(n^2)",
+    "O(n)",
+    "O(n log n)",
+    "O(log n)"
+   ],
+   "answer": 2,
+   "explanation": "The outer loop runs n times. The inner loop doubles `j`, so it runs about log2(n) times. Total: n * log n."
+  },
+  {
+   "id": "prog-026",
+   "topic": "algorithms",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which of these sorting algorithms is stable in its standard form?",
+   "choices": [
+    "Quicksort",
+    "Heapsort",
+    "Selection sort",
+    "Merge sort"
+   ],
+   "answer": 3,
+   "explanation": "A stable sort keeps equal elements in their original relative order. Merge sort is stable when ties take from the left half first. Standard quicksort, heapsort and selection sort can reorder equal keys."
+  },
+  {
+   "id": "prog-027",
+   "topic": "algorithms",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "On an unweighted graph, which traversal finds the shortest path (fewest edges) from a source to every reachable vertex?",
+   "choices": [
+    "Depth-first search",
+    "In-order traversal",
+    "Breadth-first search",
+    "Topological sort"
+   ],
+   "answer": 2,
+   "explanation": "BFS explores vertices in layers of increasing distance, so the first time it reaches a vertex is via a shortest path. DFS can reach a vertex through a long detour first."
+  },
+  {
+   "id": "prog-028",
+   "topic": "algorithms",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Greedy coin change (always take the largest coin that fits) with coins {1, 3, 4} and amount 6. How many coins does greedy use, and is it optimal?",
+   "choices": [
+    "3 coins (4 + 1 + 1); not optimal, because 3 + 3 uses 2",
+    "2 coins (3 + 3); optimal",
+    "2 coins (4 + 2); optimal",
+    "3 coins (3 + 1 + 1 + 1); not optimal"
+   ],
+   "answer": 0,
+   "explanation": "Greedy takes 4 first, then is stuck with 1 + 1. Greedy only works for \"canonical\" coin systems; in general coin change needs dynamic programming."
+  },
+  {
+   "id": "prog-029",
+   "topic": "algorithms",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Quicksort always picks the first element as the pivot. Which input triggers its O(n^2) worst case?",
+   "choices": [
+    "An already sorted array",
+    "A randomly shuffled array",
+    "An array where all elements are distinct",
+    "An array whose length is a power of two"
+   ],
+   "answer": 0,
+   "explanation": "With sorted input the first element is the minimum, so each partition splits off just one element: n + (n-1) + ... = O(n^2). Random or median-of-three pivots avoid this in practice."
+  },
+  {
+   "id": "prog-030",
+   "topic": "algorithms",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Using the Master Theorem, solve T(n) = 3T(n/2) + O(n).",
+   "choices": [
+    "O(n log n)",
+    "O(n^(log2 3)), about O(n^1.585)",
+    "O(n^2)",
+    "O(n)"
+   ],
+   "answer": 1,
+   "explanation": "a = 3, b = 2, f(n) = n. Since n^(log_b a) = n^1.585 grows faster than f(n), case 1 applies: T(n) = Θ(n^(log2 3)). This is the recurrence for Karatsuba multiplication."
+  },
+  {
+   "id": "prog-031",
+   "topic": "algorithms",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "The naive recursive Fibonacci `fib(n) = fib(n-1) + fib(n-2)` is exponential. Explain why, and describe memoization vs tabulation as fixes.",
+   "answer": "Naive recursion recomputes the same subproblems over and over; the call tree grows roughly like φ^n (about 1.618^n). Memoization (top-down) keeps the recursion but caches each fib(k) the first time it is computed. Tabulation (bottom-up) fills an array from fib(0) up to fib(n) in a loop. Both are O(n) time; tabulation can drop to O(1) space by keeping only the last two values.",
+   "explanation": "This is the core idea of dynamic programming: overlapping subproblems plus optimal substructure. In Python, `functools.lru_cache` gives memoization for free."
+  },
+  {
+   "id": "prog-032",
+   "topic": "algorithms",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Give the dynamic programming recurrence for the length of the Longest Common Subsequence (LCS) of strings A and B, its time complexity, and the LCS length for A = \"ABCBDAB\", B = \"BDCABA\".",
+   "answer": "Let L[i][j] be the LCS length of A[:i] and B[:j]. L[i][0] = L[0][j] = 0. If A[i-1] == B[j-1], then L[i][j] = L[i-1][j-1] + 1; otherwise L[i][j] = max(L[i-1][j], L[i][j-1]). Time and space are O(m * n). For the given strings the LCS length is 4 (e.g. \"BCBA\").",
+   "explanation": "Each cell depends only on its left, top and top-left neighbours, so you can fill the table row by row. Space can be reduced to O(min(m, n)) if you only need the length."
+  },
+  {
+   "id": "prog-033",
+   "topic": "algorithms",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Why can Dijkstra's algorithm give wrong answers when a graph has negative edge weights, and what should you use instead?",
+   "answer": "Dijkstra finalizes a vertex once it is popped from the priority queue, assuming no later path can be shorter. A negative edge discovered later can make a shorter path to an already-finalized vertex, so the result can be wrong. Use Bellman-Ford (O(V * E)), which also detects negative cycles.",
+   "explanation": "Dijkstra's greedy choice is correct only when all edge weights are non-negative. If a negative cycle is reachable, shortest paths are undefined, and Bellman-Ford reports it."
+  },
+  {
+   "id": "prog-034",
+   "topic": "oop",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does encapsulation mean in object-oriented programming?",
+   "choices": [
+    "Bundling data with the methods that operate on it and hiding internal state behind a public interface",
+    "A class inheriting fields and methods from a parent class",
+    "Calling the same method name on different types and getting type-specific behaviour",
+    "Splitting a program into many small files"
+   ],
+   "answer": 0,
+   "explanation": "Encapsulation lets an object protect its invariants: outside code goes through methods instead of touching internal fields directly. The other options describe inheritance, polymorphism and modularization."
+  },
+  {
+   "id": "prog-035",
+   "topic": "oop",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which SOLID principle says \"a class should have only one reason to change\"?",
+   "choices": [
+    "Open/Closed Principle",
+    "Liskov Substitution Principle",
+    "Single Responsibility Principle",
+    "Interface Segregation Principle"
+   ],
+   "answer": 2,
+   "explanation": "SRP: each class should own one responsibility. A class that formats reports AND sends emails changes for two unrelated reasons, so split it."
+  },
+  {
+   "id": "prog-036",
+   "topic": "oop",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does this print?\n```python\nclass Animal:\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nclass Cat(Animal):\n    pass\n\nprint([a.speak() for a in (Dog(), Cat())])\n```",
+   "choices": [
+    "['Woof', 'Woof']",
+    "['...', '...']",
+    "AttributeError",
+    "['Woof', '...']"
+   ],
+   "answer": 3,
+   "explanation": "`Dog` overrides `speak`; `Cat` doesn't, so it inherits `Animal.speak`. The method is chosen by each object's actual type at runtime (polymorphism)."
+  },
+  {
+   "id": "prog-037",
+   "topic": "oop",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A `Square` class extends `Rectangle`. Setting a square's width also changes its height, so code that does `r.set_width(5); r.set_height(4); assert r.area() == 20` fails when given a `Square`. Which principle is violated?",
+   "choices": [
+    "Liskov Substitution Principle",
+    "Single Responsibility Principle",
+    "Dependency Inversion Principle",
+    "Open/Closed Principle"
+   ],
+   "answer": 0,
+   "explanation": "LSP says a subtype must be usable anywhere its base type is expected without breaking correctness. Square breaks Rectangle's contract that width and height vary independently."
+  },
+  {
+   "id": "prog-038",
+   "topic": "oop",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "\"Favor composition over inheritance\" most directly means:",
+   "choices": [
+    "Build behaviour by having objects hold other objects (has-a) instead of extending classes (is-a)",
+    "Never use inheritance under any circumstances",
+    "Put all of an application's code into one large class",
+    "Use multiple inheritance instead of single inheritance"
+   ],
+   "answer": 0,
+   "explanation": "Composition gives looser coupling and lets you swap parts at runtime. Deep inheritance trees are rigid, and changes in a base class ripple through every subclass. Inheritance is still fine for true is-a relationships."
+  },
+  {
+   "id": "prog-039",
+   "topic": "oop",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A weather station must notify any number of display widgets whenever new data arrives, and widgets can subscribe or unsubscribe at runtime. Which design pattern fits?",
+   "choices": [
+    "Singleton",
+    "Adapter",
+    "Factory Method",
+    "Observer"
+   ],
+   "answer": 3,
+   "explanation": "Observer (publish/subscribe) keeps a list of subscribers and notifies them on changes, so the subject doesn't depend on concrete widget classes."
+  },
+  {
+   "id": "prog-040",
+   "topic": "oop",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "What does this print?\n```python\nclass A:\n    def hi(self): return \"A\"\n\nclass B(A):\n    def hi(self): return \"B\" + super().hi()\n\nclass C(A):\n    def hi(self): return \"C\" + super().hi()\n\nclass D(B, C):\n    def hi(self): return \"D\" + super().hi()\n\nprint(D().hi())\n```",
+   "choices": [
+    "DBCA",
+    "DBA",
+    "DBACA",
+    "DCBA"
+   ],
+   "answer": 0,
+   "explanation": "`super()` follows the method resolution order (MRO), not just the direct parent. `D.__mro__` is D, B, C, A, object, so B's `super()` goes to C, and A runs only once."
+  },
+  {
+   "id": "prog-041",
+   "topic": "oop",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "What does this print?\n```python\nclass Bag:\n    items = []\n    def add(self, x):\n        self.items.append(x)\n\na = Bag()\nb = Bag()\na.add(1)\nprint(b.items)\n```",
+   "choices": [
+    "[]",
+    "AttributeError",
+    "[1]",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "`items` is a class attribute, shared by every instance. `self.items.append` mutates that one shared list. Initialize per-instance state in `__init__`: `self.items = []`."
+  },
+  {
+   "id": "prog-042",
+   "topic": "oop",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What is the difference between method overloading and method overriding?",
+   "answer": "Overloading: several methods in the same class share a name but have different parameter lists, and the compiler picks one at compile time (e.g. Java, C#). Overriding: a subclass provides its own implementation of a method inherited from its parent, chosen at runtime based on the object's actual type.",
+   "explanation": "Overriding enables runtime polymorphism. Python has no true overloading; a later `def` with the same name simply replaces the earlier one (use default arguments or `functools.singledispatch` instead)."
+  },
+  {
+   "id": "prog-043",
+   "topic": "oop",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Explain the Open/Closed Principle with a short example.",
+   "answer": "Software entities should be open for extension but closed for modification. Example: instead of an `area()` function with an if/elif chain over shape types (which you must edit for every new shape), define a `Shape` interface with an `area()` method. Adding a `Triangle` means writing a new class, not changing existing tested code.",
+   "explanation": "OCP is usually achieved through polymorphism or composition (strategy objects, plugins), so new behaviour is added by adding code rather than editing it."
+  },
+  {
+   "id": "prog-044",
+   "topic": "oop",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Design question: a checkout must support card, PayPal and bank transfer, with new payment methods added later. Sketch an OOP design using the Strategy pattern.",
+   "answer": "Define a `PaymentStrategy` interface with `pay(amount)`. Implement `CardPayment`, `PayPalPayment` and `BankTransferPayment`, each holding its own config. `Checkout` receives a `PaymentStrategy` (via constructor or setter) and calls `strategy.pay(total)` without knowing the concrete type. A new method is just a new class, optionally chosen by a small factory based on user input.",
+   "explanation": "This follows Open/Closed (extend without editing Checkout) and Dependency Inversion (Checkout depends on an abstraction). It also makes testing easy: inject a fake strategy."
+  },
+  {
+   "id": "prog-045",
+   "topic": "javascript-typescript",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does this log?\n```js\nconsole.log(0 == \"0\", 0 === \"0\");\n```",
+   "choices": [
+    "true true",
+    "true false",
+    "false false",
+    "false true"
+   ],
+   "answer": 1,
+   "explanation": "`==` performs type coercion (the string \"0\" becomes the number 0), so it's `true`. `===` compares without coercion, and a number is never strictly equal to a string."
+  },
+  {
+   "id": "prog-046",
+   "topic": "javascript-typescript",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does this log?\n```js\nconsole.log(a);\nvar a = 5;\n```",
+   "choices": [
+    "5",
+    "ReferenceError",
+    "undefined",
+    "null"
+   ],
+   "answer": 2,
+   "explanation": "`var` declarations are hoisted to the top of their function and initialized to `undefined`; only the assignment stays in place."
+  },
+  {
+   "id": "prog-047",
+   "topic": "javascript-typescript",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does this log?\n```js\ntry {\n  console.log(b);\n  let b = 1;\n} catch (e) {\n  console.log(e.name);\n}\n```",
+   "choices": [
+    "undefined",
+    "ReferenceError",
+    "1",
+    "TypeError"
+   ],
+   "answer": 1,
+   "explanation": "`let` and `const` are hoisted too, but they are not initialized. Accessing them before the declaration hits the temporal dead zone and throws `ReferenceError`."
+  },
+  {
+   "id": "prog-048",
+   "topic": "javascript-typescript",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In what order are the numbers logged?\n```js\nconsole.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);\n```",
+   "choices": [
+    "1 2 3 4",
+    "1 4 2 3",
+    "1 4 3 2",
+    "1 3 4 2"
+   ],
+   "answer": 2,
+   "explanation": "Synchronous code runs first (1, 4). Then the microtask queue (promise callbacks) is drained (3) before the next macrotask (the `setTimeout` callback, 2)."
+  },
+  {
+   "id": "prog-049",
+   "topic": "javascript-typescript",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does this log?\n```js\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}\n```",
+   "choices": [
+    "0 1 2",
+    "undefined undefined undefined",
+    "2 2 2",
+    "3 3 3"
+   ],
+   "answer": 3,
+   "explanation": "`var` is function-scoped, so all three callbacks close over one `i`, which is 3 by the time they run. With `let`, each iteration gets a fresh binding and it logs 0 1 2."
+  },
+  {
+   "id": "prog-050",
+   "topic": "javascript-typescript",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does this log?\n```js\nfunction makeCounter() {\n  let c = 0;\n  return () => ++c;\n}\nconst a = makeCounter();\nconst b = makeCounter();\na();\na();\nconsole.log(a(), b());\n```",
+   "choices": [
+    "3 4",
+    "3 1",
+    "1 1",
+    "2 1"
+   ],
+   "answer": 1,
+   "explanation": "Each `makeCounter()` call creates a new closure with its own `c`. `a` has been called three times (the third returns 3); `b` is on its first call."
+  },
+  {
+   "id": "prog-051",
+   "topic": "javascript-typescript",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "What is logged?\n```js\n\"use strict\";\nconst obj = {\n  name: \"obj\",\n  getName() { return this.name; }\n};\nconst fn = obj.getName;\nconsole.log(obj.getName());\ntry { console.log(fn()); } catch (e) { console.log(e.name); }\n```",
+   "choices": [
+    "obj, then obj",
+    "obj, then TypeError",
+    "obj, then undefined",
+    "undefined, then TypeError"
+   ],
+   "answer": 1,
+   "explanation": "`this` is set by how a function is called. `obj.getName()` binds `this` to `obj`. `fn()` is a plain call, so in strict mode `this` is `undefined`, and reading `.name` throws `TypeError`. Fix with `obj.getName.bind(obj)`."
+  },
+  {
+   "id": "prog-052",
+   "topic": "javascript-typescript",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "In what order are the strings logged?\n```js\nasync function f() {\n  console.log(\"a\");\n  await null;\n  console.log(\"b\");\n}\nconsole.log(\"start\");\nf();\nconsole.log(\"end\");\n```",
+   "choices": [
+    "start end a b",
+    "start a b end",
+    "start a end b",
+    "a start end b"
+   ],
+   "answer": 2,
+   "explanation": "An async function runs synchronously until its first `await`. The rest of the function is scheduled as a microtask, so \"b\" logs after the current synchronous code (\"end\") finishes."
+  },
+  {
+   "id": "prog-053",
+   "topic": "javascript-typescript",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What are the differences between `var`, `let` and `const` in JavaScript?",
+   "answer": "`var` is function-scoped, hoisted and initialized to `undefined`, and can be redeclared. `let` and `const` are block-scoped and sit in the temporal dead zone until their declaration. `let` can be reassigned; `const` cannot be reassigned (but the object it points to can still be mutated).",
+   "explanation": "Modern rule of thumb: use `const` by default, `let` when you need to reassign, and avoid `var`."
+  },
+  {
+   "id": "prog-054",
+   "topic": "javascript-typescript",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What is the difference between `Promise.all` and `Promise.allSettled`?",
+   "answer": "`Promise.all` resolves with an array of values when every promise fulfills, but rejects immediately with the first rejection (fail-fast). `Promise.allSettled` always waits for every promise and resolves with an array of `{status: \"fulfilled\", value}` or `{status: \"rejected\", reason}` objects; it never rejects.",
+   "explanation": "Use `all` when you need every result and any failure is fatal; use `allSettled` when partial success is fine and you want to report each outcome. Both run the promises concurrently."
+  },
+  {
+   "id": "prog-055",
+   "topic": "javascript-typescript",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "In TypeScript, write a generic function `first` that returns the first element of an array, and explain why it is better than typing it with `any`.",
+   "answer": "```ts\nfunction first<T>(arr: T[]): T | undefined {\n  return arr[0];\n}\nconst n = first([1, 2, 3]);   // n: number | undefined\nconst s = first([\"a\"]);      // s: string | undefined\n```\nThe type parameter `T` is inferred from the argument, so the return type stays tied to the input type. With `any`, the result would be `any` and the compiler would stop checking everything downstream.",
+   "explanation": "Generics keep type information flowing through the function. The `| undefined` honestly models an empty array (and is what you get under `noUncheckedIndexedAccess`)."
+  },
+  {
+   "id": "prog-056",
+   "topic": "git-tooling",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which command adds changes in `app.js` to the staging area so they will be included in the next commit?",
+   "choices": [
+    "`git commit app.js`",
+    "`git push app.js`",
+    "`git add app.js`",
+    "`git stage --commit app.js`"
+   ],
+   "answer": 2,
+   "explanation": "`git add` moves changes into the index (staging area). `git commit` then records the staged snapshot, and `git push` uploads commits to a remote."
+  },
+  {
+   "id": "prog-057",
+   "topic": "git-tooling",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "A REST API successfully creates a new resource in response to a POST request. Which HTTP status code is most appropriate?",
+   "choices": [
+    "201 Created",
+    "200 OK",
+    "204 No Content",
+    "302 Found"
+   ],
+   "answer": 0,
+   "explanation": "201 signals that a new resource was created (often with a `Location` header pointing to it). 200 is a generic success; 204 means success with no response body; 302 is a redirect."
+  },
+  {
+   "id": "prog-058",
+   "topic": "git-tooling",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A user is logged in (the server knows who they are) but tries to access an admin-only page they are not allowed to see. Which status code fits?",
+   "choices": [
+    "401 Unauthorized",
+    "404 Not Found",
+    "403 Forbidden",
+    "400 Bad Request"
+   ],
+   "answer": 2,
+   "explanation": "401 means \"not authenticated\" (missing or invalid credentials). 403 means \"authenticated, but not permitted\". Some APIs return 404 to hide that a resource exists, but 403 is the semantic answer."
+  },
+  {
+   "id": "prog-059",
+   "topic": "git-tooling",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does `git reset --soft HEAD~1` do?",
+   "choices": [
+    "Deletes the last commit and discards all its changes",
+    "Creates a new commit that undoes the last commit",
+    "Removes the last commit and unstages its changes, keeping them in the working directory",
+    "Removes the last commit but keeps its changes staged"
+   ],
+   "answer": 3,
+   "explanation": "`--soft` only moves the branch pointer. `--mixed` (the default) also resets the index, so changes become unstaged. `--hard` also wipes the working directory. Creating an undo commit is `git revert`."
+  },
+  {
+   "id": "prog-060",
+   "topic": "git-tooling",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which statement about `git rebase` vs `git merge` is correct?",
+   "choices": [
+    "Merge rewrites history, while rebase always preserves original commit hashes",
+    "Rebase rewrites commits onto a new base, producing linear history, so you should not rebase commits others have already pulled",
+    "Rebase creates a merge commit with two parents",
+    "Merge and rebase produce identical commit hashes"
+   ],
+   "answer": 1,
+   "explanation": "Rebase replays your commits as new commits (new hashes) on top of the target branch. Merge keeps history as-is and adds a merge commit. Rebasing shared commits forces collaborators to reconcile rewritten history."
+  },
+  {
+   "id": "prog-061",
+   "topic": "git-tooling",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A test calls a single function in isolation, with its database dependency replaced by a fake object. What kind of test is this?",
+   "choices": [
+    "An end-to-end test",
+    "A unit test",
+    "An integration test",
+    "A load test"
+   ],
+   "answer": 1,
+   "explanation": "Unit tests check one small unit in isolation, using mocks or stubs for collaborators. Integration tests exercise real components together, e.g. the code plus an actual database."
+  },
+  {
+   "id": "prog-062",
+   "topic": "git-tooling",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "What happens when you compile this Rust code?\n```rust\nfn main() {\n    let s1 = String::from(\"hi\");\n    let s2 = s1;\n    println!(\"{}\", s1);\n}\n```",
+   "choices": [
+    "It prints `hi`",
+    "It prints an empty string",
+    "It compiles but panics at runtime",
+    "Compile error: borrow of moved value `s1`"
+   ],
+   "answer": 3,
+   "explanation": "`String` owns heap data and is not `Copy`, so `let s2 = s1;` moves ownership to `s2` and `s1` becomes invalid. The borrow checker rejects the later use at compile time (E0382). Use `s1.clone()` or borrow with `&s1`."
+  },
+  {
+   "id": "prog-063",
+   "topic": "git-tooling",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Which statement about Rust's borrowing rules is correct?",
+   "choices": [
+    "At any time you can have either one mutable reference or any number of immutable references to a value, but not both",
+    "You can have any number of mutable references as long as they are in the same function",
+    "Immutable references are only allowed after all mutable references are dropped by calling `drop()`",
+    "References may outlive the value they point to if marked `mut`"
+   ],
+   "answer": 0,
+   "explanation": "This aliasing-XOR-mutation rule, plus the rule that references must never outlive their data, lets the compiler prevent data races and dangling pointers at compile time."
+  },
+  {
+   "id": "prog-064",
+   "topic": "git-tooling",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What is a merge conflict in Git and how do you resolve it?",
+   "answer": "A conflict happens when two branches change the same lines of a file (or one edits a file the other deletes) and Git can't combine them automatically. Git marks the file with `<<<<<<<`, `=======` and `>>>>>>>` sections. You edit the file to keep the correct content, remove the markers, `git add` the file, then finish with `git commit` (or `git rebase --continue` during a rebase).",
+   "explanation": "`git status` lists the conflicted files. You can back out entirely with `git merge --abort`."
+  },
+  {
+   "id": "prog-065",
+   "topic": "git-tooling",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "You already pushed a bad commit to a shared `main` branch. Should you use `git revert` or `git reset` to undo it, and why?",
+   "answer": "Use `git revert <commit>`. It creates a new commit that applies the inverse of the bad one, so history is only added to and collaborators can pull normally. `git reset` moves the branch pointer backwards; pushing that requires a force push, which rewrites shared history and breaks other people's clones.",
+   "explanation": "Rule of thumb: reset (or rebase) only for local, unpublished commits; revert for anything already shared."
+  },
+  {
+   "id": "prog-066",
+   "topic": "git-tooling",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A bug appeared somewhere in the last 200 commits. Explain how `git bisect` finds the commit that introduced it, and roughly how many steps it takes.",
+   "answer": "Run `git bisect start`, mark the current commit `git bisect bad` and a known-good older commit `git bisect good <hash>`. Git checks out the midpoint; you test it and mark it good or bad, and Git halves the range each time until it names the first bad commit. That's a binary search: about log2(200), so roughly 8 steps. `git bisect run <script>` automates the testing; finish with `git bisect reset`.",
+   "explanation": "Bisect turns a linear hunt into O(log n) checks. It works best when every commit builds and the bug check is deterministic."
+  }
+ ]
+}

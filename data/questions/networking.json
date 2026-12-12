@@ -1,0 +1,887 @@
+{
+ "subject": "networking",
+ "questions": [
+  {
+   "id": "net-001",
+   "topic": "models",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "At which OSI layer do routers make forwarding decisions based on IP addresses?",
+   "choices": [
+    "Layer 3 (Network)",
+    "Layer 2 (Data Link)",
+    "Layer 4 (Transport)",
+    "Layer 1 (Physical)"
+   ],
+   "answer": 0,
+   "explanation": "Routers operate at the Network layer, using logical (IP) addresses to choose paths between networks. Switches forward on MAC addresses at Layer 2."
+  },
+  {
+   "id": "net-002",
+   "topic": "models",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What is the PDU called at the Transport layer when TCP is used?",
+   "choices": [
+    "Frame",
+    "Segment",
+    "Packet",
+    "Bit"
+   ],
+   "answer": 1,
+   "explanation": "TCP data at Layer 4 is a segment (UDP's is usually called a datagram). Layer 3 = packet, Layer 2 = frame, Layer 1 = bits."
+  },
+  {
+   "id": "net-003",
+   "topic": "models",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which sequence correctly describes the TCP three-way handshake?",
+   "choices": [
+    "SYN, ACK, FIN",
+    "ACK, SYN, SYN-ACK",
+    "SYN, SYN-ACK, ACK",
+    "SYN, SYN, ACK-FIN"
+   ],
+   "answer": 2,
+   "explanation": "The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK. Sequence numbers are synchronized in the process."
+  },
+  {
+   "id": "net-004",
+   "topic": "models",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which TCP/IP model layer maps to OSI layers 5, 6 and 7?",
+   "choices": [
+    "Transport",
+    "Internet",
+    "Network Access",
+    "Application"
+   ],
+   "answer": 3,
+   "explanation": "The 4-layer TCP/IP model folds Session, Presentation and Application into a single Application layer."
+  },
+  {
+   "id": "net-005",
+   "topic": "models",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A live video-conferencing app tolerates occasional loss but not delay from retransmissions. Which transport protocol fits best?",
+   "choices": [
+    "UDP",
+    "TCP",
+    "ICMP",
+    "ARP"
+   ],
+   "answer": 0,
+   "explanation": "UDP is connectionless with no retransmission or ordering, so late data is never waited for. Real-time media (RTP) usually runs over UDP."
+  },
+  {
+   "id": "net-006",
+   "topic": "models",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is the minimum header size of a TCP segment versus a UDP datagram?",
+   "choices": [
+    "TCP 8 bytes, UDP 20 bytes",
+    "TCP 20 bytes, UDP 8 bytes",
+    "TCP 20 bytes, UDP 20 bytes",
+    "TCP 32 bytes, UDP 12 bytes"
+   ],
+   "answer": 1,
+   "explanation": "TCP's header is 20 bytes without options (up to 60). UDP's fixed header is 8 bytes: source port, destination port, length, checksum."
+  },
+  {
+   "id": "net-007",
+   "topic": "models",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What range do well-known (system) port numbers occupy?",
+   "choices": [
+    "1024-49151",
+    "49152-65535",
+    "0-1023",
+    "0-255"
+   ],
+   "answer": 2,
+   "explanation": "IANA ranges: well-known 0-1023, registered 1024-49151, dynamic/ephemeral 49152-65535."
+  },
+  {
+   "id": "net-008",
+   "topic": "models",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A host sends data with TCP window size 0 in its ACKs. What does this mean to the sender?",
+   "choices": [
+    "The connection is being torn down",
+    "The receiver is requesting a retransmission of the last segment",
+    "Congestion was detected and the sender must enter slow start",
+    "The receiver's buffer is full; the sender must pause and send window probes"
+   ],
+   "answer": 3,
+   "explanation": "A zero receive window is TCP flow control: the receiver has no buffer space. The sender stops sending data and periodically probes until the window reopens. Congestion control (slow start) is a separate mechanism."
+  },
+  {
+   "id": "net-009",
+   "topic": "models",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "List the encapsulation steps from application data down to the wire, naming the PDU and the main header/trailer added at each layer.",
+   "answer": "Data (Application) -> Segment/Datagram: TCP/UDP header with ports (Transport) -> Packet: IP header with source/destination IP (Network) -> Frame: Ethernet header with MACs + FCS trailer (Data Link) -> Bits on the medium (Physical).",
+   "explanation": "Each layer wraps the PDU from the layer above. Only the Data Link layer adds a trailer (the FCS/CRC for error detection). The receiver de-encapsulates in reverse."
+  },
+  {
+   "id": "net-010",
+   "topic": "models",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Explain three differences between TCP and UDP.",
+   "answer": "1) TCP is connection-oriented (3-way handshake); UDP is connectionless. 2) TCP guarantees delivery and ordering with sequence numbers, ACKs and retransmission; UDP does not. 3) TCP has flow control (windowing) and congestion control; UDP has none, so it has lower overhead (8-byte vs 20-byte header).",
+   "explanation": "Pick TCP for reliability (HTTP, SSH, SMTP) and UDP for speed or simple request/response (DNS queries, VoIP, streaming, DHCP)."
+  },
+  {
+   "id": "net-011",
+   "topic": "models",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Describe how a TCP connection is gracefully closed and why the side that closes first enters TIME_WAIT.",
+   "answer": "Four-way close: A sends FIN, B ACKs; B sends its own FIN, A ACKs. The active closer then waits in TIME_WAIT (2 x MSL) so its final ACK can be retransmitted if lost and so delayed segments from the old connection expire before the same socket pair is reused.",
+   "explanation": "Each direction is closed independently (TCP is full duplex), which is why there are two FIN/ACK pairs. B's ACK and FIN can be combined into one segment."
+  },
+  {
+   "id": "net-012",
+   "topic": "ip-subnetting",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Host 192.168.10.77/27. What is its network address and broadcast address?",
+   "choices": [
+    "Network 192.168.10.64, broadcast 192.168.10.95",
+    "Network 192.168.10.72, broadcast 192.168.10.79",
+    "Network 192.168.10.32, broadcast 192.168.10.63",
+    "Network 192.168.10.64, broadcast 192.168.10.127"
+   ],
+   "answer": 0,
+   "explanation": "/27 = mask 255.255.255.224, block size 32. Blocks: .0, .32, .64, .96. 77 falls in .64-.95, so network .64, broadcast .95, usable .65-.94."
+  },
+  {
+   "id": "net-013",
+   "topic": "ip-subnetting",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "How many usable host addresses does a /26 IPv4 subnet provide?",
+   "choices": [
+    "64",
+    "62",
+    "30",
+    "126"
+   ],
+   "answer": 1,
+   "explanation": "/26 leaves 6 host bits: 2^6 = 64 addresses, minus network and broadcast = 62 usable."
+  },
+  {
+   "id": "net-014",
+   "topic": "ip-subnetting",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which address is a private (RFC 1918) address?",
+   "choices": [
+    "172.32.1.1",
+    "192.169.0.10",
+    "172.20.5.9",
+    "11.0.0.1"
+   ],
+   "answer": 2,
+   "explanation": "RFC 1918 ranges: 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0-172.31.255.255) and 192.168.0.0/16. 172.32.x.x and 192.169.x.x are public."
+  },
+  {
+   "id": "net-015",
+   "topic": "ip-subnetting",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A single subnet must support 500 hosts. What is the longest prefix (smallest subnet) that works?",
+   "choices": [
+    "/24",
+    "/22",
+    "/25",
+    "/23"
+   ],
+   "answer": 3,
+   "explanation": "/24 gives only 254 hosts. /23 gives 2^9 - 2 = 510 hosts, the smallest that fits. /22 works but wastes addresses."
+  },
+  {
+   "id": "net-016",
+   "topic": "ip-subnetting",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What wildcard mask matches a /22 network in a Cisco ACL or OSPF network statement?",
+   "choices": [
+    "0.0.3.255",
+    "255.255.252.0",
+    "0.0.0.255",
+    "0.0.7.255"
+   ],
+   "answer": 0,
+   "explanation": "Wildcard = inverse of the subnet mask: 255.255.255.255 - 255.255.252.0 = 0.0.3.255. 0.0.7.255 would be a /21."
+  },
+  {
+   "id": "net-017",
+   "topic": "ip-subnetting",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is the correct shortest form of 2001:0db8:0000:0000:0000:ff00:0042:8329?",
+   "choices": [
+    "2001:db8::ff:42:8329",
+    "2001:db8::ff00:42:8329",
+    "2001:db8:0:0::ff00::42:8329",
+    "2001:db8::ff00:0042:8329:0"
+   ],
+   "answer": 1,
+   "explanation": "Drop leading zeros in each hextet (0db8 -> db8, 0042 -> 42, but ff00 keeps its trailing zeros) and replace the longest run of all-zero hextets with :: once only."
+  },
+  {
+   "id": "net-018",
+   "topic": "ip-subnetting",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which IPv6 address type is automatically configured on every IPv6-enabled interface and never routed beyond the local link?",
+   "choices": [
+    "Global unicast (2000::/3)",
+    "Unique local (fc00::/7)",
+    "Link-local (fe80::/10)",
+    "Multicast (ff00::/8)"
+   ],
+   "answer": 2,
+   "explanation": "Every IPv6 interface gets a link-local fe80::/10 address, used for NDP and routing-protocol neighbors. Routers never forward it off the link."
+  },
+  {
+   "id": "net-019",
+   "topic": "ip-subnetting",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Many inside hosts share one public IP address, distinguished by translated source port numbers. What is this called?",
+   "choices": [
+    "Static NAT",
+    "Dynamic NAT with a pool",
+    "NAT64",
+    "PAT (NAT overload)"
+   ],
+   "answer": 3,
+   "explanation": "PAT (Cisco's 'overload') maps many inside local addresses to one inside global address, keeping sessions apart by port. Static NAT is 1:1; dynamic NAT maps to a pool 1:1 per session."
+  },
+  {
+   "id": "net-020",
+   "topic": "ip-subnetting",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Given 172.16.45.200/20, find the subnet mask, network address, broadcast address, usable range and usable host count.",
+   "answer": "Mask 255.255.240.0. Network 172.16.32.0. Broadcast 172.16.47.255. Usable range 172.16.32.1 - 172.16.47.254. 4094 usable hosts.",
+   "explanation": "/20 means the interesting octet is the 3rd with block size 16 (256-240). Multiples of 16: 32, 48. 45 falls in 32-47. Host bits = 12, so 2^12 - 2 = 4094."
+  },
+  {
+   "id": "net-021",
+   "topic": "ip-subnetting",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Using VLSM, carve 192.168.1.0/24 for LANs needing 100, 50 and 25 hosts plus one point-to-point WAN link. Allocate largest first and give each subnet.",
+   "answer": "100 hosts: 192.168.1.0/25 (.1-.126). 50 hosts: 192.168.1.128/26 (.129-.190). 25 hosts: 192.168.1.192/27 (.193-.222). WAN link: 192.168.1.224/30 (.225-.226). Free space remains from 192.168.1.228 onward.",
+   "explanation": "Sort by size and give each the smallest block that fits: 126 >= 100 (/25), 62 >= 50 (/26), 30 >= 25 (/27), 2 for the link (/30, or /31 per RFC 3021). Allocating largest first keeps blocks aligned and avoids overlap."
+  },
+  {
+   "id": "net-022",
+   "topic": "ip-subnetting",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Derive the modified EUI-64 interface ID for MAC 00:1A:2B:3C:4D:5E and the resulting link-local address.",
+   "answer": "Split the MAC and insert FFFE: 001A:2BFF:FE3C:4D5E. Flip the 7th bit (U/L bit) of the first byte: 00 -> 02. Interface ID = 021A:2BFF:FE3C:4D5E, so the link-local address is fe80::21a:2bff:fe3c:4d5e.",
+   "explanation": "Modified EUI-64 = first 24 bits of MAC + FFFE + last 24 bits, with the universal/local bit inverted. Many OSes now prefer random/stable-privacy interface IDs (RFC 7217/8981) instead."
+  },
+  {
+   "id": "net-023",
+   "topic": "routing-switching",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "How does a switch populate its MAC address table?",
+   "choices": [
+    "By recording the source MAC address and ingress port of each received frame",
+    "By recording the destination MAC of each frame",
+    "By sending ARP requests to every port",
+    "By querying the DHCP server's lease table"
+   ],
+   "answer": 0,
+   "explanation": "Switches learn from source MACs. Frames to unknown destination MACs are flooded out all ports in the VLAN except the one they arrived on."
+  },
+  {
+   "id": "net-024",
+   "topic": "routing-switching",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does ARP resolve?",
+   "choices": [
+    "A MAC address to an IPv4 address",
+    "A known IPv4 address to a MAC address",
+    "A hostname to an IP address",
+    "An IPv6 address to a MAC address"
+   ],
+   "answer": 1,
+   "explanation": "ARP broadcasts 'who has IP X?' and the owner replies with its MAC. IPv6 uses Neighbor Discovery instead, and DNS resolves names."
+  },
+  {
+   "id": "net-025",
+   "topic": "routing-switching",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "How large is the 802.1Q tag inserted into an Ethernet frame, and how many bits identify the VLAN?",
+   "choices": [
+    "2 bytes; 10-bit VLAN ID",
+    "4 bytes; 16-bit VLAN ID",
+    "4 bytes; 12-bit VLAN ID",
+    "8 bytes; 12-bit VLAN ID"
+   ],
+   "answer": 2,
+   "explanation": "The 4-byte tag holds TPID 0x8100, 3-bit PCP, 1-bit DEI and a 12-bit VID: 4096 values, with 0 and 4095 reserved, so 1-4094 are usable."
+  },
+  {
+   "id": "net-026",
+   "topic": "routing-switching",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which Cisco default administrative distance is correct?",
+   "choices": [
+    "RIP = 90",
+    "eBGP = 200",
+    "Static route = 0",
+    "OSPF = 110"
+   ],
+   "answer": 3,
+   "explanation": "Cisco defaults: connected 0, static 1, eBGP 20, internal EIGRP 90, OSPF 110, IS-IS 115, RIP 120, external EIGRP 170, iBGP 200."
+  },
+  {
+   "id": "net-027",
+   "topic": "routing-switching",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "In Spanning Tree, how is the root bridge elected?",
+   "choices": [
+    "The switch with the lowest bridge ID (priority, then MAC address)",
+    "The switch with the highest bridge ID",
+    "The switch with the most active ports",
+    "The switch with the fastest uplink"
+   ],
+   "answer": 0,
+   "explanation": "Bridge ID = priority (default 32768 plus the VLAN ID with extended system ID) followed by MAC. Lowest wins; ties on priority go to the lowest MAC."
+  },
+  {
+   "id": "net-028",
+   "topic": "routing-switching",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which routing protocol is a path-vector protocol used between autonomous systems on the internet, running over TCP port 179?",
+   "choices": [
+    "OSPF",
+    "BGP",
+    "RIPv2",
+    "EIGRP"
+   ],
+   "answer": 1,
+   "explanation": "BGP is the inter-AS protocol of the internet. It carries the AS_PATH for loop prevention and policy, and peers over TCP 179."
+  },
+  {
+   "id": "net-029",
+   "topic": "routing-switching",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A router has routes 10.1.0.0/16, 10.1.5.0/24, 10.1.5.0/25, 10.1.5.128/26 and 0.0.0.0/0. Which route forwards a packet to 10.1.5.130?",
+   "choices": [
+    "10.1.5.0/25",
+    "10.1.5.0/24",
+    "10.1.5.128/26",
+    "0.0.0.0/0"
+   ],
+   "answer": 2,
+   "explanation": "Longest prefix match: among routes that contain the address, pick the most specific. 10.1.5.0/25 covers only .0-.127 so it does not match; 10.1.5.128/26 covers .128-.191 and is the longest match."
+  },
+  {
+   "id": "net-030",
+   "topic": "routing-switching",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Two OSPF routers on the same Ethernet segment are stuck in the EXSTART/EXCHANGE state. What is the most likely cause?",
+   "choices": [
+    "Mismatched hello/dead timers",
+    "Different area IDs",
+    "Duplicate router IDs on different areas",
+    "Interface MTU mismatch"
+   ],
+   "answer": 3,
+   "explanation": "Timer, area, subnet or authentication mismatches stop routers before 2-WAY/INIT. Reaching EXSTART then stalling during DBD exchange is the classic MTU-mismatch symptom."
+  },
+  {
+   "id": "net-031",
+   "topic": "routing-switching",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Write the Cisco IOS commands to make GigabitEthernet0/1 an 802.1Q trunk that allows only VLANs 10 and 20, with native VLAN 99.",
+   "answer": "```\ninterface GigabitEthernet0/1\n switchport trunk encapsulation dot1q\n switchport mode trunk\n switchport trunk native vlan 99\n switchport trunk allowed vlan 10,20\n```",
+   "explanation": "`switchport trunk encapsulation dot1q` is only needed (and accepted) on switches that also support ISL. The native VLAN must match on both ends or CDP reports a native VLAN mismatch and traffic leaks between VLANs."
+  },
+  {
+   "id": "net-032",
+   "topic": "routing-switching",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A router learns 192.168.50.0/24 via OSPF and via RIP, and also has a static route to 192.168.50.0/24 with AD 130. Which goes into the routing table and why? What is this static route called?",
+   "answer": "The OSPF route (AD 110) is installed because it has the lowest administrative distance (OSPF 110 < RIP 120 < static 130). The static route with a raised AD is a floating static route: a backup that only enters the table if the OSPF and RIP routes disappear.",
+   "explanation": "AD is compared only between routes to the same prefix learned from different sources; metric is compared within a single protocol. Longest prefix match is applied before AD."
+  },
+  {
+   "id": "net-033",
+   "topic": "routing-switching",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Compare static and dynamic routing: two advantages of each.",
+   "answer": "Static: no protocol overhead (CPU/bandwidth), predictable and secure (no route advertisements to spoof). Dynamic: adapts automatically to topology changes and failures, scales to large networks without manual configuration of every route.",
+   "explanation": "Static routes suit stubs, default routes and small networks. Dynamic protocols (OSPF, EIGRP, BGP) suit networks where links and prefixes change."
+  },
+  {
+   "id": "net-034",
+   "topic": "services",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which DNS record type maps a hostname to an IPv6 address?",
+   "choices": [
+    "AAAA",
+    "A",
+    "PTR",
+    "CNAME"
+   ],
+   "answer": 0,
+   "explanation": "A = IPv4, AAAA = IPv6, PTR = reverse lookup (IP to name), CNAME = alias to another name."
+  },
+  {
+   "id": "net-035",
+   "topic": "services",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What is the correct order of the DHCP lease process?",
+   "choices": [
+    "Request, Offer, Discover, Acknowledge",
+    "Discover, Offer, Request, Acknowledge",
+    "Discover, Request, Offer, Acknowledge",
+    "Offer, Discover, Acknowledge, Request"
+   ],
+   "answer": 1,
+   "explanation": "DORA: client broadcasts Discover, server sends Offer, client broadcasts Request (accepting one offer), server confirms with ACK. DHCP uses UDP 67 (server) and 68 (client)."
+  },
+  {
+   "id": "net-036",
+   "topic": "services",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which port and transport does HTTPS use by default?",
+   "choices": [
+    "TCP 80",
+    "UDP 53",
+    "TCP 443",
+    "TCP 8443"
+   ],
+   "answer": 2,
+   "explanation": "HTTPS defaults to TCP 443 (HTTP/3 uses QUIC over UDP 443). HTTP is TCP 80; 8443 is just a common alternate."
+  },
+  {
+   "id": "net-037",
+   "topic": "services",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which DNS record tells other mail servers where to deliver email for a domain?",
+   "choices": [
+    "SRV",
+    "TXT",
+    "NS",
+    "MX"
+   ],
+   "answer": 3,
+   "explanation": "MX records list mail exchangers with preference values (lower = preferred). TXT holds SPF/DKIM/DMARC policies but doesn't route mail."
+  },
+  {
+   "id": "net-038",
+   "topic": "services",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which pairing of protocol and default port is correct?",
+   "choices": [
+    "IMAP over TLS (IMAPS) - TCP 993",
+    "SNMP traps - UDP 161",
+    "NTP - TCP 123",
+    "SMTP submission - TCP 110"
+   ],
+   "answer": 0,
+   "explanation": "IMAPS = 993 (plain IMAP 143). SNMP agent queries use UDP 161 and traps UDP 162. NTP is UDP 123. Submission is 587 (implicit TLS 465); 110 is POP3."
+  },
+  {
+   "id": "net-039",
+   "topic": "services",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A Windows PC shows the address 169.254.33.10. What most likely happened?",
+   "choices": [
+    "It received a lease from a rogue DHCP server",
+    "It could not reach a DHCP server and self-assigned an APIPA address",
+    "It has a static IP conflict",
+    "Its DNS server is unreachable"
+   ],
+   "answer": 1,
+   "explanation": "169.254.0.0/16 is the link-local (APIPA) range a host picks when DHCP fails. Check the cable/VLAN, the DHCP server and any relay (ip helper-address)."
+  },
+  {
+   "id": "net-040",
+   "topic": "services",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does an NTP stratum value indicate?",
+   "choices": [
+    "The server's clock accuracy in milliseconds",
+    "The NTP protocol version",
+    "How many hops the server is from a reference clock",
+    "The number of clients it serves"
+   ],
+   "answer": 2,
+   "explanation": "Stratum 0 = reference clock (GPS, atomic); stratum 1 is directly attached to it; each hop adds 1. Stratum 16 means unsynchronized."
+  },
+  {
+   "id": "net-041",
+   "topic": "services",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which SNMP version adds per-user authentication and encryption of messages?",
+   "choices": [
+    "SNMPv1",
+    "SNMPv2c",
+    "SNMPv2 with community strings",
+    "SNMPv3"
+   ],
+   "answer": 3,
+   "explanation": "v1 and v2c authenticate with plaintext community strings. SNMPv3's User-based Security Model adds authentication (authNoPriv) and encryption (authPriv)."
+  },
+  {
+   "id": "net-042",
+   "topic": "services",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Describe how a stub resolver gets the IP for www.example.com when nothing is cached, distinguishing recursive and iterative queries.",
+   "answer": "The client sends a recursive query to its configured resolver. The resolver queries iteratively: a root server refers it to the .com TLD servers, the TLD server refers it to example.com's authoritative name servers, and the authoritative server returns the A/AAAA record. The resolver caches the answer (for the TTL) and returns it to the client.",
+   "explanation": "Recursive = 'give me the final answer'; iterative = 'give me the best referral you have'. DNS normally uses UDP 53, falling back to TCP 53 for large responses and zone transfers."
+  },
+  {
+   "id": "net-043",
+   "topic": "services",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Users on VLAN 20 (10.20.0.0/24) get no DHCP leases. The DHCP server is 10.99.0.5 on another subnet; the router SVI for VLAN 20 is up. What is the likely fix and why is it needed?",
+   "answer": "Configure a DHCP relay on the VLAN 20 gateway interface: `interface vlan 20` then `ip helper-address 10.99.0.5`. DHCP Discover messages are broadcasts that routers don't forward, so the relay converts them to unicast toward the server and sets the giaddr field so the server picks the 10.20.0.0/24 scope.",
+   "explanation": "Also verify the server has a scope for 10.20.0.0/24 and that ACLs/firewalls allow UDP 67/68 between relay and server."
+  },
+  {
+   "id": "net-044",
+   "topic": "services",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Summarize what a TLS 1.3 handshake achieves and how it differs from TLS 1.2 in round trips.",
+   "answer": "The client and server agree on a cipher suite, perform an (EC)DHE key exchange, and the server proves its identity with its certificate and a signature, producing shared session keys with forward secrecy. TLS 1.3 completes this in 1 round trip (ClientHello with key share -> ServerHello + encrypted cert/Finished) versus 2 in TLS 1.2, and supports 0-RTT resumption. It also removed RSA key exchange and legacy ciphers.",
+   "explanation": "Forward secrecy means compromising the server's long-term key later doesn't decrypt past sessions, because every session uses ephemeral keys."
+  },
+  {
+   "id": "net-045",
+   "topic": "wireless",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which three channels are non-overlapping in the 2.4 GHz band in North America (20 MHz)?",
+   "choices": [
+    "1, 6, 11",
+    "1, 5, 9",
+    "2, 7, 12",
+    "3, 8, 13"
+   ],
+   "answer": 0,
+   "explanation": "2.4 GHz channels are 5 MHz apart but about 20-22 MHz wide, so only 1, 6 and 11 don't overlap where channels 1-11 are allowed."
+  },
+  {
+   "id": "net-046",
+   "topic": "wireless",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which access method does 802.11 Wi-Fi use?",
+   "choices": [
+    "CSMA/CD",
+    "CSMA/CA",
+    "Token passing",
+    "TDMA only"
+   ],
+   "answer": 1,
+   "explanation": "Radios can't detect collisions while transmitting, so Wi-Fi avoids them: listen, random backoff, and ACK every frame. Ethernet half duplex used CSMA/CD."
+  },
+  {
+   "id": "net-047",
+   "topic": "wireless",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Wi-Fi 6 is the marketing name for which IEEE standard?",
+   "choices": [
+    "802.11ac",
+    "802.11n",
+    "802.11ax",
+    "802.11be"
+   ],
+   "answer": 2,
+   "explanation": "Wi-Fi 4 = 802.11n, Wi-Fi 5 = 802.11ac, Wi-Fi 6/6E = 802.11ax, Wi-Fi 7 = 802.11be."
+  },
+  {
+   "id": "net-048",
+   "topic": "wireless",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does Wi-Fi 6E add compared with Wi-Fi 6?",
+   "choices": [
+    "320 MHz channels",
+    "Support for 2.4 GHz",
+    "WPA2 as the mandatory security mode",
+    "Operation in the 6 GHz band"
+   ],
+   "answer": 3,
+   "explanation": "6E is 802.11ax extended into 6 GHz, opening lots of clean spectrum. 320 MHz channels arrived with Wi-Fi 7. 6 GHz requires WPA3 (or OWE for open networks)."
+  },
+  {
+   "id": "net-049",
+   "topic": "wireless",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "WPA3-Personal replaces the WPA2 pre-shared key handshake with which mechanism to resist offline dictionary attacks?",
+   "choices": [
+    "SAE (Simultaneous Authentication of Equals)",
+    "TKIP",
+    "WPS PIN",
+    "EAP-TLS"
+   ],
+   "answer": 0,
+   "explanation": "SAE (Dragonfly) means a captured handshake can't be brute-forced offline and gives forward secrecy. TKIP is deprecated WPA1 encryption; EAP-TLS is an enterprise (802.1X) method."
+  },
+  {
+   "id": "net-050",
+   "topic": "wireless",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which 802.11 standard operates only in the 5 GHz band?",
+   "choices": [
+    "802.11n",
+    "802.11ac",
+    "802.11g",
+    "802.11ax"
+   ],
+   "answer": 1,
+   "explanation": "802.11ac (Wi-Fi 5) is 5 GHz only. 802.11n and 802.11ax work in 2.4 and 5 GHz (ax also 6 GHz as 6E); 802.11g is 2.4 GHz only."
+  },
+  {
+   "id": "net-051",
+   "topic": "wireless",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which feature is introduced by Wi-Fi 7 (802.11be)?",
+   "choices": [
+    "OFDMA",
+    "Target Wake Time",
+    "Multi-Link Operation (MLO) across bands",
+    "MU-MIMO downlink"
+   ],
+   "answer": 2,
+   "explanation": "Wi-Fi 7 adds MLO, 320 MHz channels and 4096-QAM. OFDMA and TWT came with Wi-Fi 6; downlink MU-MIMO debuted in Wi-Fi 5 (802.11ac Wave 2)."
+  },
+  {
+   "id": "net-052",
+   "topic": "wireless",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Clients far apart on opposite sides of an AP can't hear each other and their frames keep colliding at the AP. Which feature is designed for this?",
+   "choices": [
+    "Band steering",
+    "Increasing the beacon interval",
+    "Switching from WPA2 to WPA3",
+    "RTS/CTS"
+   ],
+   "answer": 3,
+   "explanation": "This is the hidden node problem. With RTS/CTS the AP's CTS is heard by all clients, which then defer for the reserved duration (NAV)."
+  },
+  {
+   "id": "net-053",
+   "topic": "wireless",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Compare the 2.4 GHz, 5 GHz and 6 GHz bands in range, interference and channel availability.",
+   "answer": "2.4 GHz: best range and wall penetration, but only 3 non-overlapping 20 MHz channels and crowded (Bluetooth, microwaves, neighbors). 5 GHz: shorter range, many more channels, supports 40/80/160 MHz; some channels need DFS. 6 GHz: shortest range, up to 1200 MHz of clean spectrum (region-dependent) with many 160/320 MHz channels, Wi-Fi 6E/7 clients only, WPA3 required.",
+   "explanation": "Higher frequency = more bandwidth but more attenuation. Design dense, high-throughput deployments on 5/6 GHz and keep 2.4 GHz for legacy/IoT and coverage."
+  },
+  {
+   "id": "net-054",
+   "topic": "wireless",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A small office's WLAN is slow in the afternoon. A survey shows 2.4 GHz APs on channels 1, 3, 6 and 9 and 5 GHz set to 160 MHz width. What would you change?",
+   "answer": "Move 2.4 GHz APs to only 1, 6 and 11 (overlapping channels like 3 and 9 cause adjacent-channel interference, which is worse than co-channel). Reduce 5 GHz width to 40 or 80 MHz so neighboring APs can use separate channels instead of contending, enable band steering toward 5 GHz, and tune transmit power to cut overlap.",
+   "explanation": "Wide channels look fast on paper but in multi-AP deployments they leave few non-overlapping channels, increasing co-channel contention under CSMA/CA."
+  },
+  {
+   "id": "net-055",
+   "topic": "wireless",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Explain the difference between WPA2/WPA3-Personal and WPA2/WPA3-Enterprise.",
+   "answer": "Personal uses one shared passphrase for everyone (PSK in WPA2, SAE in WPA3). Enterprise uses 802.1X/EAP with a RADIUS server so each user or device authenticates with its own credentials or certificate and gets unique session keys; access can be revoked per user.",
+   "explanation": "Enterprise is the right choice for organizations: no shared secret to leak, per-user accounting and dynamic VLAN assignment. WPA3-Enterprise also offers a 192-bit security mode."
+  },
+  {
+   "id": "net-056",
+   "topic": "network-security",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What distinguishes a stateful firewall from a stateless packet filter?",
+   "choices": [
+    "It tracks connections and automatically allows return traffic for established sessions",
+    "It inspects only source and destination IP addresses",
+    "It works only at Layer 2",
+    "It cannot filter by port number"
+   ],
+   "answer": 0,
+   "explanation": "A stateful firewall keeps a state table of flows, so a reply is allowed because it matches an existing session. Stateless filters judge each packet alone and need explicit rules for return traffic."
+  },
+  {
+   "id": "net-057",
+   "topic": "network-security",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What is a DMZ in network design?",
+   "choices": [
+    "A VLAN reserved for network management",
+    "A screened subnet for public-facing servers, isolated from the internal LAN",
+    "The area between two Wi-Fi access points",
+    "An encrypted tunnel between two sites"
+   ],
+   "answer": 1,
+   "explanation": "Public servers (web, mail, DNS) live in the DMZ so a compromise there doesn't give direct access to the internal network; firewall rules control DMZ-to-LAN traffic tightly."
+  },
+  {
+   "id": "net-058",
+   "topic": "network-security",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In 802.1X port-based authentication, which role does the switch or wireless AP play?",
+   "choices": [
+    "Supplicant",
+    "Authentication server",
+    "Authenticator",
+    "Certificate authority"
+   ],
+   "answer": 2,
+   "explanation": "Supplicant = the client device, authenticator = switch/AP relaying EAP (EAPOL on the LAN side, RADIUS to the server), authentication server = usually RADIUS."
+  },
+  {
+   "id": "net-059",
+   "topic": "network-security",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What happens to traffic that does not match any line of a Cisco ACL?",
+   "choices": [
+    "It is permitted by an implicit permit any",
+    "It is forwarded but logged",
+    "It is sent to the next ACL on the interface",
+    "It is dropped by the implicit deny any at the end"
+   ],
+   "answer": 3,
+   "explanation": "Every Cisco ACL ends with an invisible deny any. An ACL with only deny statements therefore blocks everything; add a permit statement for allowed traffic."
+  },
+  {
+   "id": "net-060",
+   "topic": "network-security",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "An attacker sends forged ARP replies so that hosts map the gateway's IP to the attacker's MAC. Which switch feature mitigates this?",
+   "choices": [
+    "Dynamic ARP Inspection (DAI)",
+    "PortFast",
+    "BPDU guard",
+    "Storm control"
+   ],
+   "answer": 0,
+   "explanation": "DAI validates ARP packets against the DHCP snooping binding table (or ARP ACLs) and drops forged replies. ARP spoofing enables man-in-the-middle attacks."
+  },
+  {
+   "id": "net-061",
+   "topic": "network-security",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which IPsec protocol provides encryption of the payload?",
+   "choices": [
+    "AH (IP protocol 51)",
+    "ESP (IP protocol 50)",
+    "IKE (UDP 500)",
+    "GRE (IP protocol 47)"
+   ],
+   "answer": 1,
+   "explanation": "ESP provides confidentiality plus integrity. AH provides integrity/authentication only and breaks with NAT. IKE (UDP 500, NAT-T on UDP 4500) negotiates keys; GRE is an unencrypted tunnel."
+  },
+  {
+   "id": "net-062",
+   "topic": "network-security",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which statement about WireGuard is correct?",
+   "choices": [
+    "It runs over TCP 443 and negotiates ciphers like TLS",
+    "It requires IKEv2 for key exchange",
+    "It runs over UDP and uses a fixed modern cipher suite such as ChaCha20-Poly1305 and Curve25519",
+    "It only supports site-to-site tunnels, not remote clients"
+   ],
+   "answer": 2,
+   "explanation": "WireGuard deliberately has no cipher negotiation: Noise protocol framework, Curve25519, ChaCha20-Poly1305, BLAKE2s. It is UDP only (51820 is the common default) and works for both site-to-site and remote access."
+  },
+  {
+   "id": "net-063",
+   "topic": "network-security",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A web server is swamped by half-open TCP connections from spoofed source IPs. Which attack is this, and which mitigation addresses it directly?",
+   "choices": [
+    "Smurf attack; disable ICMP on the server",
+    "DNS amplification; rate-limit outbound DNS",
+    "Slowloris; reduce the HTTP keep-alive timeout",
+    "SYN flood; enable SYN cookies or SYN proxying"
+   ],
+   "answer": 3,
+   "explanation": "A SYN flood fills the backlog of half-open connections. SYN cookies encode connection state in the SYN-ACK sequence number so no state is held until the final ACK arrives."
+  },
+  {
+   "id": "net-064",
+   "topic": "network-security",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Write a Cisco extended ACL named WEB-IN that allows any host to reach web server 203.0.113.10 on HTTP and HTTPS only, and say where to apply it.",
+   "answer": "```\nip access-list extended WEB-IN\n permit tcp any host 203.0.113.10 eq 80\n permit tcp any host 203.0.113.10 eq 443\n deny ip any any log\n!\ninterface GigabitEthernet0/0\n ip access-group WEB-IN in\n```\nApply it inbound on the internet-facing interface (extended ACLs go as close to the source as possible).",
+   "explanation": "The explicit `deny ip any any log` is optional (the implicit deny exists) but logs hits. Standard ACLs filter only on source, so they are placed near the destination."
+  },
+  {
+   "id": "net-065",
+   "topic": "network-security",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Explain the difference between IPsec tunnel mode and transport mode, and which one site-to-site VPNs use.",
+   "answer": "Transport mode protects only the payload and keeps the original IP header; it is used host-to-host (e.g. L2TP/IPsec, or GRE over IPsec). Tunnel mode encapsulates the entire original packet inside a new IP header between the gateways, hiding internal addresses. Site-to-site VPNs between gateways use tunnel mode.",
+   "explanation": "In tunnel mode the outer header carries the VPN gateways' public IPs, so private internal subnets can communicate across the internet."
+  },
+  {
+   "id": "net-066",
+   "topic": "network-security",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Name three Layer 2 attacks and the matching Cisco switch mitigation for each.",
+   "answer": "1) MAC flooding (CAM table overflow) -> port security limiting MACs per port. 2) Rogue DHCP server / DHCP starvation -> DHCP snooping (trusted ports) plus rate limiting. 3) ARP spoofing -> Dynamic ARP Inspection. Also: VLAN hopping via switch spoofing/double tagging -> disable DTP (`switchport nonegotiate`), set access ports to `switchport mode access`, and use an unused native VLAN; rogue root bridge -> BPDU guard/root guard.",
+   "explanation": "Most of these rely on the switch trusting whatever a host sends. Mitigations restrict what an access port is allowed to claim."
+  }
+ ]
+}

@@ -1,0 +1,887 @@
+{
+ "subject": "it",
+ "questions": [
+  {
+   "id": "it-001",
+   "topic": "hardware",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which storage protocol was designed specifically for flash storage over PCIe, with many parallel command queues?",
+   "choices": [
+    "AHCI (SATA)",
+    "PATA/IDE",
+    "NVMe",
+    "SCSI over USB"
+   ],
+   "explanation": "NVMe (Non-Volatile Memory Express) talks to SSDs directly over PCIe and supports up to 64K queues. AHCI was designed for spinning disks and has a single 32-command queue, which is why SATA SSDs top out around 550-600 MB/s.",
+   "answer": 2
+  },
+  {
+   "id": "it-002",
+   "topic": "hardware",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Can you install a DDR5 memory module in a motherboard slot designed for DDR4?",
+   "choices": [
+    "No - the modules are keyed differently (notch in a different position) and are electrically incompatible",
+    "Yes, but it will run at DDR4 speeds",
+    "Yes, if you update the BIOS first",
+    "Only on laptops using SO-DIMMs"
+   ],
+   "explanation": "Each DDR generation moves the key notch so the wrong module physically won't fit. Voltages and signalling differ too (DDR5 also moves voltage regulation onto the module), so no BIOS update makes them interchangeable.",
+   "answer": 0
+  },
+  {
+   "id": "it-003",
+   "topic": "hardware",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which RAID level stripes data with distributed parity, needs at least 3 disks, and survives exactly one disk failure?",
+   "choices": [
+    "RAID 0",
+    "RAID 1",
+    "RAID 6",
+    "RAID 5"
+   ],
+   "explanation": "RAID 5 spreads parity across all disks; usable capacity is (n-1) x disk size. RAID 6 uses double parity (min 4 disks, survives 2 failures). RAID 0 has no redundancy, RAID 1 is mirroring.",
+   "answer": 3
+  },
+  {
+   "id": "it-004",
+   "topic": "hardware",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A server has six 4 TB disks in RAID 6. What is the usable capacity?",
+   "choices": [
+    "20 TB",
+    "16 TB",
+    "12 TB",
+    "24 TB"
+   ],
+   "explanation": "RAID 6 loses two disks' worth of capacity to parity: (6 - 2) x 4 TB = 16 TB. 20 TB would be RAID 5, 12 TB is RAID 10/RAID 1-style halving, and 24 TB is raw capacity (RAID 0).",
+   "answer": 1
+  },
+  {
+   "id": "it-005",
+   "topic": "hardware",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Eight 2 TB disks are configured as RAID 10. What is the usable capacity, and how many disk failures is the array GUARANTEED to survive?",
+   "choices": [
+    "8 TB usable; guaranteed to survive any 4 failures",
+    "8 TB usable; guaranteed to survive 1 failure (up to 4 if each failure hits a different mirror pair)",
+    "14 TB usable; guaranteed to survive 1 failure",
+    "12 TB usable; guaranteed to survive 2 failures"
+   ],
+   "explanation": "RAID 10 is a stripe across mirrored pairs, so usable = 8 x 2 TB / 2 = 8 TB. Losing both disks of the same pair kills the array, so only 1 failure is guaranteed; best case is one per pair (4).",
+   "answer": 1
+  },
+  {
+   "id": "it-006",
+   "topic": "hardware",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which statement about UEFI compared with legacy BIOS is correct?",
+   "choices": [
+    "UEFI skips the POST hardware check entirely",
+    "Secure Boot encrypts the system drive",
+    "UEFI only works with HDDs, not SSDs",
+    "UEFI can boot from GPT-partitioned disks, so boot drives larger than 2 TiB are supported"
+   ],
+   "explanation": "Legacy BIOS boots from MBR disks, whose 32-bit sector addressing limits partitions to 2 TiB (with 512-byte sectors). UEFI boots from GPT. UEFI firmware still performs POST; Secure Boot verifies bootloader signatures, it does not encrypt anything.",
+   "answer": 3
+  },
+  {
+   "id": "it-007",
+   "topic": "hardware",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A desktop powers on, fans spin, there is no video output, and the motherboard emits a repeating beep pattern. The user just installed new RAM. What is the most likely cause and first step?",
+   "choices": [
+    "POST failed on memory - reseat the RAM (or test one stick at a time) and look up the board's beep code",
+    "The operating system is corrupted - reinstall Windows",
+    "The monitor cable is faulty - replace the monitor",
+    "The CMOS battery is dead - replace it before anything else"
+   ],
+   "explanation": "Beep codes come from POST, which runs before the OS loads, so the OS can't be the cause. A beep pattern right after a RAM change almost always means a memory fault: unseated, incompatible or bad modules. Check the beep code in the motherboard manual.",
+   "answer": 0
+  },
+  {
+   "id": "it-008",
+   "topic": "hardware",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A company says: \"We don't need backups, our file server uses RAID 1.\" What is the main flaw in this reasoning?",
+   "choices": [
+    "RAID 1 has no redundancy at all",
+    "RAID 1 automatically keeps old file versions, so backups are duplicated work",
+    "RAID protects against disk failure, not against deletion, corruption, ransomware or site loss - changes are mirrored instantly",
+    "RAID 1 only works with SSDs"
+   ],
+   "explanation": "RAID is about availability, not backup. If a user deletes a file or ransomware encrypts it, the mirror faithfully copies the damage to both disks. You still need separate, versioned (ideally offline/offsite) backups.",
+   "answer": 2
+  },
+  {
+   "id": "it-009",
+   "topic": "hardware",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A RAID 5 array has four 3 TB disks. (a) What is the usable capacity? (b) One disk fails - what happens? (c) Why is the rebuild period risky, especially with large disks?",
+   "answer": "(a) (4 - 1) x 3 TB = 9 TB usable.\n(b) The array keeps running in degraded mode: data on the failed disk is reconstructed on the fly from the remaining data plus parity, so everything is still readable, but performance drops and there is no redundancy left.\n(c) Rebuilding must read every sector of all surviving disks. A second disk failure, or an unrecoverable read error (URE) on a surviving disk, during that window can cause data loss. Rebuilds of large disks take many hours and stress drives of the same age/batch. That is why RAID 6 (or RAID 10) is preferred for large disks, and why you still keep backups.",
+   "explanation": "RAID 5 tolerates exactly one failure; the danger is the degraded window until the replacement disk is rebuilt."
+  },
+  {
+   "id": "it-010",
+   "topic": "hardware",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Why do CPUs have L1, L2 and L3 caches? Describe the trade-off between the levels.",
+   "answer": "Main memory (DRAM) is far slower than the CPU core - an access costs on the order of a hundred cycles - so the CPU keeps recently/frequently used data in small, fast SRAM caches close to the core.\n- L1: smallest (tens of KB per core, usually split into instruction and data caches), fastest (a few cycles).\n- L2: larger (hundreds of KB to a few MB per core), slower.\n- L3: largest (many MB), shared between cores, slowest of the caches but still much faster than RAM.\nThe trade-off is size vs. speed vs. cost: bigger caches are slower and more expensive. Caches work because programs have temporal and spatial locality.",
+   "explanation": "Cache hierarchy = small/fast near the core, large/slower further away, all much faster than DRAM."
+  },
+  {
+   "id": "it-011",
+   "topic": "hardware",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "A desktop PC loses its date/time and BIOS settings every time it is unplugged from the wall. What is the likely cause and fix?",
+   "answer": "The CMOS/RTC battery (usually a CR2032 coin cell on the motherboard) is dead. It keeps the real-time clock and firmware settings alive while the PC has no standby power. Replace the battery, then re-enter the correct time and BIOS/UEFI settings (boot order, XMP, etc.).",
+   "explanation": "Settings that survive while plugged in but vanish when unplugged point to the coin-cell battery, not the firmware or the OS."
+  },
+  {
+   "id": "it-012",
+   "topic": "operating-systems",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which statement best describes the difference between a process and a thread?",
+   "choices": [
+    "Each thread has its own separate address space, while processes share memory",
+    "A process can only ever contain one thread",
+    "Threads can only run on a single CPU core, processes can use many",
+    "Threads of the same process share its address space (code, heap, open files) but each thread has its own stack and registers"
+   ],
+   "explanation": "A process is an isolated program instance with its own virtual address space. Threads are execution paths inside it: they share memory (which makes communication cheap but needs synchronisation) and each keeps its own stack, program counter and registers.",
+   "answer": 3
+  },
+  {
+   "id": "it-013",
+   "topic": "operating-systems",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "How does Round Robin CPU scheduling work?",
+   "choices": [
+    "The process with the shortest burst time always runs first",
+    "Each ready process runs for a fixed time quantum; if it hasn't finished it is preempted and moved to the back of the ready queue",
+    "Processes run to completion strictly in arrival order",
+    "The process with the highest priority runs until it blocks, and others wait indefinitely"
+   ],
+   "explanation": "Round Robin is preemptive FCFS with a time slice. It gives good response time for interactive systems; a quantum that is too small adds context-switch overhead, too large and it behaves like FCFS. The other options describe SJF, FCFS and priority scheduling.",
+   "answer": 1
+  },
+  {
+   "id": "it-014",
+   "topic": "operating-systems",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is a page fault?",
+   "choices": [
+    "A hardware defect in a RAM module",
+    "An error that occurs when a file system page becomes corrupted",
+    "An exception raised when a process accesses a virtual page that is not currently mapped to a physical frame, so the OS must handle it (e.g. load the page from disk)",
+    "A crash caused by a process running out of stack space"
+   ],
+   "explanation": "Page faults are normal: the MMU traps, and the kernel maps the page (loading it from swap or a file if needed, or allocating a zeroed page). Only an access to an invalid address results in a segmentation fault / access violation.",
+   "answer": 2
+  },
+  {
+   "id": "it-015",
+   "topic": "operating-systems",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A system uses 4 KiB pages. For the virtual address 0x3A7F, what are the page number and the offset within the page?",
+   "choices": [
+    "Page 0x3, offset 0xA7F",
+    "Page 0x3A, offset 0x7F",
+    "Page 0x3A7, offset 0xF",
+    "Page 0x0, offset 0x3A7F"
+   ],
+   "explanation": "4 KiB = 4096 = 2^12 bytes, so the low 12 bits (3 hex digits) are the offset and the rest is the page number: 0x3A7F -> page 0x3, offset 0xA7F.",
+   "answer": 0
+  },
+  {
+   "id": "it-016",
+   "topic": "operating-systems",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A user can't copy a 6 GB video file to a USB stick that has 32 GB free. The stick is formatted FAT32. Why, and what is the fix?",
+   "choices": [
+    "FAT32 limits single files to 4 GiB minus 1 byte; reformat the stick as exFAT (or NTFS)",
+    "FAT32 can't use more than 4 GB of total space; buy a bigger stick",
+    "The USB port is too slow for large files; use a USB 3.0 port",
+    "Video files must be compressed before copying to removable media"
+   ],
+   "explanation": "FAT32 stores file size in a 32-bit field, so the maximum file size is 4 GiB - 1 byte. exFAT removes that limit and is readable on Windows, macOS and modern Linux; NTFS also works but has weaker macOS write support.",
+   "answer": 0
+  },
+  {
+   "id": "it-017",
+   "topic": "operating-systems",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A server with too little RAM for its workload becomes extremely slow; the disk light is constantly on and CPU usage is low. What is this condition called?",
+   "choices": [
+    "Deadlock - processes are waiting on each other's resources",
+    "Starvation - a low-priority process never gets the CPU",
+    "Thrashing - the system spends most of its time swapping pages in and out instead of doing useful work",
+    "A race condition between two threads"
+   ],
+   "explanation": "When the combined working sets of running processes exceed physical memory, pages are evicted and immediately needed again. The fix is adding RAM, reducing the workload, or tuning memory limits - not a faster CPU.",
+   "answer": 2
+  },
+  {
+   "id": "it-018",
+   "topic": "operating-systems",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Which of the following is NOT one of the four necessary (Coffman) conditions for deadlock?",
+   "choices": [
+    "Mutual exclusion",
+    "Resources can be forcibly taken away (preempted) from the process holding them",
+    "Hold and wait",
+    "Circular wait"
+   ],
+   "explanation": "The four conditions are mutual exclusion, hold and wait, NO preemption, and circular wait. If resources can be preempted, that condition is broken - which is one way of preventing deadlock.",
+   "answer": 1
+  },
+  {
+   "id": "it-019",
+   "topic": "operating-systems",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is the correct order of a typical Linux boot on a UEFI PC?",
+   "choices": [
+    "Bootloader -> UEFI firmware -> init system -> kernel",
+    "Kernel -> UEFI firmware -> bootloader -> systemd",
+    "systemd -> kernel -> bootloader -> UEFI firmware",
+    "UEFI firmware (POST) -> bootloader (e.g. GRUB) -> kernel + initramfs -> init system (systemd, PID 1) -> services/login"
+   ],
+   "explanation": "Firmware initialises hardware and loads the bootloader from the EFI System Partition. The bootloader loads the kernel and initramfs; the initramfs mounts the real root filesystem; then the kernel starts PID 1 (systemd), which starts services and the login manager.",
+   "answer": 3
+  },
+  {
+   "id": "it-020",
+   "topic": "operating-systems",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Three processes arrive at time 0 with CPU bursts P1 = 24 ms, P2 = 3 ms, P3 = 3 ms. Compute the average waiting time for (a) FCFS in order P1, P2, P3 and (b) non-preemptive SJF.",
+   "answer": "(a) FCFS: P1 waits 0, P2 waits 24, P3 waits 27. Average = (0 + 24 + 27) / 3 = 17 ms.\n(b) SJF runs P2, P3, P1: waits are 0, 3, 6. Average = (0 + 3 + 6) / 3 = 3 ms.",
+   "explanation": "Running a long job first makes short jobs wait behind it (the convoy effect). SJF minimises average waiting time but needs burst lengths in advance and can starve long jobs."
+  },
+  {
+   "id": "it-021",
+   "topic": "operating-systems",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What is virtual memory, and what are its main benefits?",
+   "answer": "Virtual memory gives each process its own private, contiguous-looking address space, which the OS and the MMU map onto physical RAM frames (and swap) through page tables.\nBenefits:\n- Isolation/protection: a process can't read or write another process's memory.\n- Programs can use more memory than is physically free (inactive pages go to swap).\n- Simpler programming and loading: every process sees the same layout.\n- Efficient sharing: shared libraries and copy-on-write (e.g. after fork) map the same physical pages into several processes.\n- Demand paging: pages are only loaded when touched.",
+   "explanation": "Key idea: virtual addresses are translated to physical addresses per page, with the OS controlling the mapping."
+  },
+  {
+   "id": "it-022",
+   "topic": "operating-systems",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Explain the difference between user mode and kernel mode, and what a system call is.",
+   "answer": "The CPU runs in different privilege levels. Kernel mode can execute any instruction and access all memory and hardware; user mode (where applications run) is restricted, so a buggy or malicious app can't directly touch hardware or other processes' memory.\nA system call is the controlled entry point from user mode into the kernel: the app asks the OS to do something privileged (open/read a file, allocate memory, create a process, send network data), the CPU switches to kernel mode, the kernel validates and performs the request, then returns to user mode.\nExamples: `open`, `read`, `write`, `fork`/`execve` on Linux; NtCreateFile behind Win32's CreateFile on Windows.",
+   "explanation": "Privilege separation is the basis of OS stability and security; system calls are the only legitimate way across the boundary."
+  },
+  {
+   "id": "it-023",
+   "topic": "linux",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What permissions does `chmod 754 file.sh` set?",
+   "choices": [
+    "`rwxr-x--x`",
+    "`rwxrw-r--`",
+    "`rwxr-xr--`",
+    "`rw-r-xr--`"
+   ],
+   "explanation": "Each digit is owner/group/others, with r=4, w=2, x=1. 7 = rwx, 5 = r-x (4+1), 4 = r--.",
+   "answer": 2
+  },
+  {
+   "id": "it-024",
+   "topic": "linux",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A user's umask is `027`. What permissions will a newly created regular file get (assuming the program requests the usual 666)?",
+   "choices": [
+    "`rw-r-----` (640)",
+    "`rwxr-x---` (750)",
+    "`rw-rw-r--` (664)",
+    "`r--r-x---` (450)"
+   ],
+   "explanation": "The umask removes bits from the requested mode: 666 with 027 masked out = 640 -> rw-r-----. A new directory (requested 777) would get 750 (rwxr-x---). Files don't get execute bits by default because programs request 666 for them.",
+   "answer": 0
+  },
+  {
+   "id": "it-025",
+   "topic": "linux",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does `sudo chown alice:devs report.txt` do?",
+   "choices": [
+    "Gives alice and the devs group full rwx permissions",
+    "Adds alice to the devs group",
+    "Copies report.txt into alice's home directory under the devs folder",
+    "Sets the file's owner to alice and its group to devs"
+   ],
+   "explanation": "`chown user:group file` changes ownership, not permission bits (that's `chmod`). Adding a user to a group is `usermod -aG devs alice`. Use `-R` to apply chown recursively.",
+   "answer": 3
+  },
+  {
+   "id": "it-026",
+   "topic": "linux",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which command lists all processes on the system, from all users, with CPU/memory usage and the full command?",
+   "choices": [
+    "`ps` (with no options)",
+    "`ps aux`",
+    "`jobs`",
+    "`ls /proc/self`"
+   ],
+   "explanation": "`ps aux` (BSD syntax) shows every process with user, %CPU, %MEM and command; `ps -ef` is the System V equivalent. Plain `ps` only shows processes in the current terminal, and `jobs` only lists the current shell's background jobs.",
+   "answer": 1
+  },
+  {
+   "id": "it-027",
+   "topic": "linux",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "You installed nginx and want it to start now AND automatically on every boot. Which single command does both?",
+   "choices": [
+    "`sudo systemctl start nginx`",
+    "`sudo systemctl enable --now nginx`",
+    "`sudo systemctl enable nginx`",
+    "`sudo systemctl restart --boot nginx`"
+   ],
+   "explanation": "`enable` creates the symlinks so the unit starts at boot; `--now` also starts it immediately. `start` alone doesn't survive a reboot, and `enable` alone doesn't start it until the next boot. `--boot` is not a systemctl option.",
+   "answer": 1
+  },
+  {
+   "id": "it-028",
+   "topic": "linux",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "On a systemd system, which command shows the log messages of the `nginx` service, following new lines live?",
+   "choices": [
+    "`journalctl -k nginx -f`",
+    "`systemctl logs nginx`",
+    "`dmesg nginx`",
+    "`journalctl -u nginx -f`"
+   ],
+   "explanation": "`-u` filters by unit, `-f` follows like `tail -f`. Also handy: `-b` (this boot), `--since \"1 hour ago\"`, `-p err`. `-k` shows only kernel messages, `systemctl logs` doesn't exist, and `dmesg` shows the kernel ring buffer.",
+   "answer": 3
+  },
+  {
+   "id": "it-029",
+   "topic": "linux",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "What schedule does this crontab line define?\n```\n*/15 9-17 * * 1-5 /usr/local/bin/backup.sh\n```",
+   "choices": [
+    "Every 15 minutes from 09:00 through 17:45, Monday to Friday",
+    "Every 15 hours between the 9th and 17th of each month",
+    "At 09:15 and 17:15 every weekday",
+    "Every 15 minutes from 09:00 to 17:00 (last run exactly 17:00), Monday to Sunday"
+   ],
+   "explanation": "Fields are minute, hour, day-of-month, month, day-of-week. `*/15` = minutes 0,15,30,45; `9-17` = hours 9 through 17 inclusive, so the last run is 17:45; `1-5` = Monday-Friday (0 or 7 = Sunday).",
+   "answer": 0
+  },
+  {
+   "id": "it-030",
+   "topic": "linux",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "After `chmod 4755 /usr/local/bin/tool`, what does `ls -l` show for the permissions?",
+   "choices": [
+    "`-rwxr-sr-x`",
+    "`-rwxr-xr-t`",
+    "`-rwsr-xr-x`",
+    "`-rwSr-xr-x`"
+   ],
+   "explanation": "The leading 4 is setuid, shown as `s` in the owner execute position. 2 (setgid) would give `-rwxr-sr-x`, 1 (sticky) gives `-rwxr-xr-t`. A capital `S` means setuid is set but the owner execute bit is not (e.g. 4644 -> `-rwSr--r--`).",
+   "answer": 2
+  },
+  {
+   "id": "it-031",
+   "topic": "linux",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "How do you install the package `htop` on (a) Debian/Ubuntu, (b) Fedora/RHEL, (c) Arch Linux (and Arch-based distros like CachyOS)? How do you fully update the system on each?",
+   "answer": "(a) Debian/Ubuntu (apt):\n```\nsudo apt update\nsudo apt install htop\n# upgrade all installed packages\nsudo apt update && sudo apt upgrade\n```\n(b) Fedora/RHEL (dnf):\n```\nsudo dnf install htop\nsudo dnf upgrade\n```\n(c) Arch (pacman):\n```\nsudo pacman -S htop\nsudo pacman -Syu\n```",
+   "explanation": "`apt update` only refreshes the package index; `apt upgrade` installs updates. On Arch, always do a full `-Syu` rather than a partial upgrade (`-Sy` + install), which can break dependencies. On RHEL 8+, `yum` is an alias for dnf."
+  },
+  {
+   "id": "it-032",
+   "topic": "linux",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Running `./deploy.sh` returns `bash: ./deploy.sh: Permission denied`. `ls -l` shows:\n```\n-rw-r--r-- 1 bob bob 812 Dec 12 10:00 deploy.sh\n```\nYou are logged in as bob. Explain the problem and give two ways to fix it.",
+   "answer": "The file has no execute bit for anyone (`rw-r--r--` = 644), so the kernel refuses to execute it directly.\nFix 1: add execute permission for the owner, then run it:\n```\nchmod u+x deploy.sh   # or: chmod 744 deploy.sh\n./deploy.sh\n```\nFix 2: run it through the interpreter, which only needs read permission:\n```\nbash deploy.sh\n```\nIf it still fails after chmod, check whether the filesystem is mounted `noexec` (`findmnt -T .` shows the mount options) and that the shebang line (e.g. `#!/usr/bin/env bash`) is valid. No `sudo` is needed - bob already owns the file.",
+   "explanation": "Permission denied on execution with an `rw-` owner field means a missing x bit, not an ownership problem."
+  },
+  {
+   "id": "it-033",
+   "topic": "linux",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Something is already listening on port 8080, so your app can't start. How do you find which process it is and stop it cleanly?",
+   "answer": "Find the listener (sudo is needed to see other users' process names):\n```\nsudo ss -ltnp 'sport = :8080'\n# or\nsudo lsof -i :8080\n```\n`ss` flags: `-l` listening, `-t` TCP, `-n` numeric, `-p` show process. The output shows something like `users:((\"node\",pid=4321,fd=20))`.\nStop it gracefully with SIGTERM first:\n```\nkill 4321\n```\nOnly if it ignores SIGTERM, force it: `kill -9 4321` (SIGKILL, no cleanup). If it's a systemd service, use `sudo systemctl stop <unit>` instead, otherwise it may be restarted automatically.",
+   "explanation": "Identify with ss/lsof, prefer SIGTERM (15) over SIGKILL (9), and stop services through their service manager."
+  },
+  {
+   "id": "it-034",
+   "topic": "security",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Ransomware encrypts a company's file server so staff can't open their files. Assume no data was copied out. Which part of the CIA triad is primarily violated?",
+   "choices": [
+    "Confidentiality",
+    "Integrity only",
+    "Non-repudiation",
+    "Availability"
+   ],
+   "explanation": "The data still exists but authorised users can't access it - an availability failure (the files being modified also touches integrity). If the attackers had exfiltrated the data, confidentiality would be breached too, as in 'double extortion' ransomware. Non-repudiation isn't part of CIA.",
+   "answer": 3
+  },
+  {
+   "id": "it-035",
+   "topic": "security",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which login combination is genuine multi-factor authentication (MFA)?",
+   "choices": [
+    "A password plus a security question",
+    "A password plus a one-time code from an authenticator app on your phone",
+    "Two different passwords",
+    "A PIN plus a password"
+   ],
+   "explanation": "MFA requires factors from different categories: something you know (password), something you have (phone/hardware key), something you are (biometrics). A password plus a security question, two passwords, or a PIN plus a password are all 'something you know'.",
+   "answer": 1
+  },
+  {
+   "id": "it-036",
+   "topic": "security",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is the best way for a web application to store user passwords?",
+   "choices": [
+    "Encrypt them with AES and keep the key in the app's config file",
+    "Hash them with a single round of unsalted SHA-256",
+    "Hash them with a slow, salted password-hashing algorithm such as Argon2id or bcrypt",
+    "Encode them with Base64"
+   ],
+   "explanation": "Passwords should be verified, never decrypted, so use one-way hashing. Fast hashes like SHA-256 let attackers test billions of guesses per second, and no salt allows rainbow tables. Reversible encryption fails as soon as the key leaks. Base64 is just encoding.",
+   "answer": 2
+  },
+  {
+   "id": "it-037",
+   "topic": "security",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Alice wants to send Bob a message that only Bob can read, using asymmetric (public-key) cryptography. Which key does she encrypt with?",
+   "choices": [
+    "Bob's public key",
+    "Bob's private key",
+    "Alice's private key",
+    "Alice's public key"
+   ],
+   "explanation": "Anything encrypted with Bob's public key can only be decrypted with Bob's private key, which only he holds. Signing works the other way round: Alice signs with her private key and anyone verifies with her public key.",
+   "answer": 0
+  },
+  {
+   "id": "it-038",
+   "topic": "security",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A login form builds its query like this:\n```\nquery = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\n```\nAn attacker enters `' OR '1'='1`. What is the correct fix?",
+   "choices": [
+    "Use parameterized queries (prepared statements) so input is always treated as data, never as SQL",
+    "Block the word OR in the input field",
+    "Hide database error messages from users",
+    "Limit the input field's maximum length in the HTML"
+   ],
+   "explanation": "The input closes the string and adds a condition that is always true, so the query returns every user. Prepared statements send the SQL and the values separately, so input can't change the query's structure. Blacklists, hidden errors and client-side limits are easily bypassed.",
+   "answer": 0
+  },
+  {
+   "id": "it-039",
+   "topic": "security",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "An attacker posts a comment containing `<script>` code on a forum. The forum saves it and every visitor who views the thread runs the script in their browser. What attack is this, and what is the main defense?",
+   "choices": [
+    "SQL injection - use prepared statements",
+    "CSRF - add anti-CSRF tokens",
+    "Stored XSS - escape/encode output based on context (plus a Content Security Policy)",
+    "Clickjacking - send the X-Frame-Options header"
+   ],
+   "explanation": "Cross-site scripting runs attacker JavaScript in other users' browsers, where it can steal session data or perform actions as them. 'Stored' means it is saved on the server. HTML-escaping user content when rendering is the core fix, and CSP limits the damage.",
+   "answer": 2
+  },
+  {
+   "id": "it-040",
+   "topic": "security",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "What does the 3-2-1 backup rule recommend?",
+   "choices": [
+    "3 backups per day, kept for 2 weeks, tested 1 time per year",
+    "3 copies of your data, on 2 different types of media, with 1 copy offsite",
+    "3 disks in RAID, 2 spare drives, 1 cloud account",
+    "3 administrators, 2 passwords, 1 backup server"
+   ],
+   "explanation": "Three copies (production + two backups), two kinds of storage so a single failure mode can't take them all, and one offsite so fire, theft or a flood doesn't. Modern variants add an offline/immutable copy (3-2-1-1-0) to resist ransomware.",
+   "answer": 1
+  },
+  {
+   "id": "it-041",
+   "topic": "security",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A developer needs to read production application logs to debug an incident. Following the principle of least privilege, what access should they get?",
+   "choices": [
+    "Full root/administrator access to the production servers",
+    "The shared admin account password so they don't need a new account",
+    "Write access to the production database so they can fix data directly",
+    "Read-only access to the relevant log location, ideally time-limited"
+   ],
+   "explanation": "Least privilege means granting only the permissions needed for the task, for only as long as needed, under the person's own account so actions are auditable. Root access or shared credentials make mistakes and compromises far more damaging.",
+   "answer": 3
+  },
+  {
+   "id": "it-042",
+   "topic": "security",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "What is the difference between hashing and encryption? Give one typical use of each.",
+   "answer": "Encryption is two-way: data is transformed with a key and can be decrypted back to the original by someone with the right key. Use it to protect data you need to read again, e.g. HTTPS traffic, encrypted disks, stored API secrets.\nHashing is one-way: a function maps input of any size to a fixed-size digest; you can't reverse it, and a tiny change in input completely changes the hash. Use it to verify integrity (file checksums like SHA-256) and to store passwords (with a slow, salted algorithm such as Argon2id or bcrypt).",
+   "explanation": "Rule of thumb: need the original back -> encryption; need to check/compare without storing the original -> hashing. Encoding (Base64) is neither - it provides no security."
+  },
+  {
+   "id": "it-043",
+   "topic": "security",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Compare symmetric and asymmetric encryption, and explain why TLS (HTTPS) uses both.",
+   "answer": "Symmetric (e.g. AES, ChaCha20): one shared secret key encrypts and decrypts. Very fast, good for bulk data, but both sides must somehow agree on the key securely.\nAsymmetric (e.g. RSA, ECC): a key pair - a public key anyone can have and a private key kept secret. Solves key distribution and enables digital signatures, but is far slower.\nTLS is hybrid: asymmetric crypto authenticates the server (certificate signature) and is used in a key exchange (ephemeral Diffie-Hellman in TLS 1.3) to agree on a shared session key; then all the actual traffic is encrypted with fast symmetric encryption using that key.",
+   "explanation": "Asymmetric for identity and key agreement, symmetric for speed."
+  },
+  {
+   "id": "it-044",
+   "topic": "security",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "You receive this email: From `IT Support <helpdesk@micros0ft-support.co>`. Subject: \"URGENT: your mailbox will be deleted in 2 hours\". It asks you to click a link and log in to \"verify your account\". List the red flags and what you should do.",
+   "answer": "Red flags:\n- Look-alike sender domain (`micros0ft` with a zero, and not your organisation's domain).\n- Urgency and threats (\"deleted in 2 hours\") to rush you.\n- A link asking for your credentials - legitimate IT rarely asks you to log in through an email link.\n- Generic greeting; hovering the link would likely show an unrelated URL.\nWhat to do:\n- Don't click the link, open attachments, or reply.\n- Report it through your official channel (report-phishing button or the security team).\n- If in doubt, verify by contacting IT via a known number or by typing the real portal address yourself.\n- If you already entered your password: change it immediately from the real site, make sure MFA is on, and tell the security team so they can check for suspicious sign-ins.",
+   "explanation": "Phishing relies on impersonation plus urgency; verify through an independent channel, never through the message itself."
+  },
+  {
+   "id": "it-045",
+   "topic": "databases",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which statement about a primary key in a relational table is correct?",
+   "choices": [
+    "It must always be an auto-incrementing integer",
+    "A table can have several primary keys",
+    "It uniquely identifies each row and cannot contain NULL values",
+    "It is a column that references a row in another table"
+   ],
+   "explanation": "A primary key is unique and NOT NULL, and a table has exactly one (though it may span several columns - a composite key). It doesn't have to be an auto-increment integer; UUIDs or natural keys also work. A column referencing another table is a foreign key.",
+   "answer": 2
+  },
+  {
+   "id": "it-046",
+   "topic": "databases",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does a LEFT JOIN of table A to table B return?",
+   "choices": [
+    "Every row from A, with matching B columns where a match exists and NULLs where it doesn't",
+    "Only rows that have a match in both tables",
+    "Every row from B, with NULLs for unmatched A columns",
+    "Every combination of rows from A and B"
+   ],
+   "explanation": "LEFT (OUTER) JOIN keeps all rows of the left table. Only matching rows is an INNER JOIN, all of B is a RIGHT JOIN, and every combination is a CROSS JOIN (Cartesian product).",
+   "answer": 0
+  },
+  {
+   "id": "it-047",
+   "topic": "databases",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Given these tables:\n```\nemployees(id, name, dept_id)\n1 Ana   10\n2 Budi  20\n3 Citra NULL\n4 Dewi  10\n\ndepartments(id, name)\n10 IT\n20 HR\n30 Finance\n```\nHow many rows does this query return?\n```\nSELECT e.name, d.name\nFROM employees e\nINNER JOIN departments d ON e.dept_id = d.id;\n```",
+   "choices": [
+    "4",
+    "2",
+    "12",
+    "3"
+   ],
+   "explanation": "INNER JOIN only keeps rows with a match: Ana-IT, Budi-HR, Dewi-IT. Citra's NULL dept_id matches nothing (NULL = anything is never true), and Finance has no employees. 12 would be a CROSS JOIN (4 x 3).",
+   "answer": 3
+  },
+  {
+   "id": "it-048",
+   "topic": "databases",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Given `orders(customer, amount)` with rows (ana, 100), (ana, 50), (budi, 30), (citra, 200), (budi, 40), (dewi, 20), what does this query return?\n```\nSELECT customer, SUM(amount) AS total\nFROM orders\nGROUP BY customer\nHAVING SUM(amount) > 60\nORDER BY total DESC;\n```",
+   "choices": [
+    "citra 200, ana 100",
+    "citra 200, ana 150, budi 70",
+    "citra 200, ana 150, budi 70, dewi 20",
+    "ana 150, budi 70, citra 200"
+   ],
+   "explanation": "Totals per customer: ana 150, budi 70, citra 200, dewi 20. HAVING filters groups after aggregation, removing dewi (20). Sorted descending: citra 200, ana 150, budi 70. (WHERE amount > 60 would instead filter individual rows before grouping.)",
+   "answer": 1
+  },
+  {
+   "id": "it-049",
+   "topic": "databases",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Table `order_items(order_id, product_id, quantity, product_name)` has primary key (order_id, product_id). `product_name` depends only on `product_id`. Which normal form does this violate?",
+   "choices": [
+    "First normal form (1NF) - it contains repeating groups",
+    "Second normal form (2NF) - a non-key column depends on only part of the composite key",
+    "Third normal form (3NF) only - it has a transitive dependency",
+    "None - the table is fully normalized"
+   ],
+   "explanation": "2NF requires every non-key attribute to depend on the whole primary key. product_name is a partial dependency on product_id, so it belongs in a separate products table, otherwise renaming a product means updating many rows.",
+   "answer": 1
+  },
+  {
+   "id": "it-050",
+   "topic": "databases",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A bank transfer debits account A and credits account B inside one transaction. The server crashes after the debit but before the credit. After restart, the debit has been rolled back. Which ACID property guaranteed this?",
+   "choices": [
+    "Consistency",
+    "Isolation",
+    "Durability",
+    "Atomicity"
+   ],
+   "explanation": "Atomicity: a transaction is all-or-nothing. Consistency means constraints hold before and after, isolation means concurrent transactions don't see each other's partial work, and durability means committed changes survive crashes.",
+   "answer": 3
+  },
+  {
+   "id": "it-051",
+   "topic": "databases",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is the main trade-off of adding an index to a column?",
+   "choices": [
+    "Faster lookups/joins/sorts on that column, but slower INSERT/UPDATE/DELETE and extra storage",
+    "Faster writes, but slower reads",
+    "It enforces that the column can never contain NULL",
+    "No downside - every column should be indexed"
+   ],
+   "explanation": "An index (usually a B-tree) lets the database find rows without a full table scan, but it must be updated on every write and takes disk space. Index the columns you filter, join and sort on; a UNIQUE index enforces uniqueness, not NOT NULL.",
+   "answer": 0
+  },
+  {
+   "id": "it-052",
+   "topic": "databases",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "MongoDB is an example of which type of database?",
+   "choices": [
+    "Key-value store",
+    "Relational (SQL) database",
+    "Document store - it stores JSON-like documents with flexible schemas",
+    "Graph database"
+   ],
+   "explanation": "MongoDB stores BSON documents grouped into collections. Redis is a classic key-value store, PostgreSQL and MySQL are relational, and Neo4j is a graph database.",
+   "answer": 2
+  },
+  {
+   "id": "it-053",
+   "topic": "databases",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Tables: `customers(id, name)` and `orders(id, customer_id)`. Write a query that returns the names of customers who have never placed an order.",
+   "answer": "Option 1 - LEFT JOIN and keep the unmatched rows:\n```\nSELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;\n```\nOption 2 - NOT EXISTS:\n```\nSELECT c.name\nFROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o WHERE o.customer_id = c.id\n);\n```",
+   "explanation": "Customers without orders get NULLs in every orders column after a LEFT JOIN. Avoid `NOT IN (SELECT customer_id FROM orders)` if customer_id can be NULL: a single NULL makes NOT IN return no rows."
+  },
+  {
+   "id": "it-054",
+   "topic": "databases",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Briefly define 1NF, 2NF and 3NF, and give an example of a 3NF violation.",
+   "answer": "1NF: every column holds atomic values (no lists like \"red,blue\" in one cell, no repeating groups) and rows are uniquely identifiable.\n2NF: 1NF + every non-key column depends on the WHOLE primary key (no partial dependency on part of a composite key).\n3NF: 2NF + no transitive dependencies: non-key columns depend only on the key, not on other non-key columns.\nExample 3NF violation: `employees(emp_id, name, dept_id, dept_name)`. dept_name depends on dept_id, which depends on emp_id. Fix: move dept_name into `departments(dept_id, dept_name)`.",
+   "explanation": "Classic summary: every non-key attribute depends on \"the key, the whole key, and nothing but the key\"."
+  },
+  {
+   "id": "it-055",
+   "topic": "databases",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Table `users(id, email)` has 5 rows: (1, 'a@x.com'), (2, 'b@x.com'), (3, NULL), (4, 'a@x.com'), (5, NULL). What does this return?\n```\nSELECT COUNT(*), COUNT(email), COUNT(DISTINCT email) FROM users;\n```",
+   "answer": "`5, 3, 2`\n- `COUNT(*)` counts rows: 5.\n- `COUNT(email)` counts non-NULL values: 3.\n- `COUNT(DISTINCT email)` counts distinct non-NULL values ('a@x.com', 'b@x.com'): 2.",
+   "explanation": "Aggregate functions on a column ignore NULLs; only COUNT(*) counts rows regardless of content."
+  },
+  {
+   "id": "it-056",
+   "topic": "cloud-virtualization",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "A company uses Microsoft 365 / Gmail for email - the provider runs everything and users just log in. Which cloud service model is this?",
+   "choices": [
+    "IaaS (Infrastructure as a Service)",
+    "PaaS (Platform as a Service)",
+    "On-premises hosting",
+    "SaaS (Software as a Service)"
+   ],
+   "explanation": "SaaS delivers a finished application. PaaS gives developers a platform to deploy their own code (e.g. Heroku, Google App Engine), and IaaS gives raw VMs, storage and networks (e.g. AWS EC2).",
+   "answer": 3
+  },
+  {
+   "id": "it-057",
+   "topic": "cloud-virtualization",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which of these is a Type 2 (hosted) hypervisor?",
+   "choices": [
+    "VMware ESXi",
+    "Oracle VirtualBox",
+    "Xen",
+    "Microsoft Hyper-V"
+   ],
+   "explanation": "Type 2 hypervisors run as an application on top of a normal OS (VirtualBox, VMware Workstation). Type 1 (bare-metal) hypervisors run directly on the hardware: ESXi, Xen, Hyper-V (Windows itself runs in a partition on top of it) and KVM, which turns the Linux kernel into one.",
+   "answer": 1
+  },
+  {
+   "id": "it-058",
+   "topic": "cloud-virtualization",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What is the key architectural difference between containers and virtual machines?",
+   "choices": [
+    "Containers each include their own kernel, VMs share the host kernel",
+    "Containers require a Type 1 hypervisor",
+    "Containers share the host's kernel and isolate processes; each VM runs its own full guest OS kernel on a hypervisor",
+    "VMs start faster and use less memory than containers"
+   ],
+   "explanation": "Containers use kernel features (namespaces, cgroups) for isolation, so they are lightweight and start in milliseconds-seconds, but a Linux container needs a Linux kernel. VMs virtualize hardware, give stronger isolation, and can run any OS, at higher overhead.",
+   "answer": 2
+  },
+  {
+   "id": "it-059",
+   "topic": "cloud-virtualization",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A company runs its app on AWS EC2 virtual machines (IaaS). Under the shared responsibility model, who patches the guest operating system?",
+   "choices": [
+    "The customer",
+    "The cloud provider",
+    "Nobody - IaaS guests are patched automatically",
+    "The hardware manufacturer"
+   ],
+   "explanation": "With IaaS the provider secures the physical data centres, hardware and virtualization layer ('security OF the cloud'); the customer is responsible for the guest OS, applications, data, firewall rules and IAM ('security IN the cloud'). With PaaS/SaaS, more shifts to the provider.",
+   "answer": 0
+  },
+  {
+   "id": "it-060",
+   "topic": "cloud-virtualization",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "What does `docker run -d -p 8080:80 nginx` do?",
+   "choices": [
+    "Runs an nginx container in the background and maps host port 8080 to container port 80",
+    "Runs nginx in the foreground and maps container port 8080 to host port 80",
+    "Downloads nginx but doesn't start it",
+    "Runs nginx with 8080 MB of RAM and 80% CPU"
+   ],
+   "explanation": "`-d` = detached (background), `-p HOST:CONTAINER` publishes a port, so http://localhost:8080 reaches nginx listening on port 80 inside the container. Docker pulls the image automatically if it isn't present.",
+   "answer": 0
+  },
+  {
+   "id": "it-061",
+   "topic": "cloud-virtualization",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Your web app is overloaded. You add three more identical app servers behind a load balancer. What type of scaling is this?",
+   "choices": [
+    "Vertical scaling (scaling up)",
+    "Failover clustering",
+    "Horizontal scaling (scaling out)",
+    "Load shedding"
+   ],
+   "explanation": "Horizontal scaling adds more machines; vertical scaling makes one machine bigger (more CPU/RAM). Failover clustering is about availability (a standby takes over), and load shedding means deliberately rejecting excess requests. Horizontal scaling has no single-machine ceiling and improves availability, but the app should be stateless (sessions stored elsewhere).",
+   "answer": 2
+  },
+  {
+   "id": "it-062",
+   "topic": "cloud-virtualization",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Why do Node.js Dockerfiles usually look like this instead of copying all files first?\n```\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\n```",
+   "choices": [
+    "`npm ci` can't run if source files are present",
+    "Docker caches each layer; if only source code changes, the cached `npm ci` layer is reused, making rebuilds much faster",
+    "It makes the final image smaller by deleting node_modules",
+    "Docker requires package.json to be the first file copied"
+   ],
+   "explanation": "A layer's cache is invalidated when its inputs change, and every later layer is rebuilt. Copying only the dependency manifests first means dependencies are reinstalled only when package*.json changes, not on every code edit.",
+   "answer": 1
+  },
+  {
+   "id": "it-063",
+   "topic": "cloud-virtualization",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "You run PostgreSQL in Docker with no volume options. Later you run `docker rm -f db` and recreate the container. All your data is gone. Which approach would have kept it?",
+   "choices": [
+    "Use `docker stop` instead of `docker rm` from now on, and never remove containers",
+    "Add `--restart always` to the run command",
+    "Increase the container's memory limit with `-m`",
+    "Store the data in a named volume mounted at the image's data directory with `-v pgdata:<data-dir>`"
+   ],
+   "explanation": "A container's writable layer is deleted with the container. Named volumes (or bind mounts) live outside the container lifecycle, so a new container can reuse the data. Check the image docs for the path: the official postgres image uses `/var/lib/postgresql/data` up to PostgreSQL 17, while 18+ images expect the volume at `/var/lib/postgresql`. Stopping instead of removing only postpones the problem, and restart policies don't persist data.",
+   "answer": 3
+  },
+  {
+   "id": "it-064",
+   "topic": "cloud-virtualization",
+   "level": 1,
+   "type": "reveal",
+   "prompt": "Explain IaaS, PaaS and SaaS with one example each, and what you manage in each model.",
+   "answer": "IaaS (Infrastructure as a Service): you rent virtual machines, storage and networks. You manage the OS, runtime, apps and data. Example: AWS EC2, Google Compute Engine, Azure VMs.\nPaaS (Platform as a Service): you deploy your code; the provider manages servers, OS and runtime. You manage your application and data. Example: Heroku, Google App Engine, Azure App Service.\nSaaS (Software as a Service): a finished application used over the internet. You manage only your data/users and settings. Example: Gmail, Microsoft 365, Salesforce.",
+   "explanation": "Moving IaaS -> PaaS -> SaaS, you control less and the provider manages more."
+  },
+  {
+   "id": "it-065",
+   "topic": "cloud-virtualization",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "What is the difference between a Docker image and a container? List the basic commands to build an image, run it, list containers, view logs and stop it.",
+   "answer": "An image is a read-only template (layered filesystem + metadata such as the default command), built from a Dockerfile. A container is a running (or stopped) instance of an image with its own writable layer, processes and network. One image can run many containers.\n```\ndocker build -t myapp:1.0 .        # build image from ./Dockerfile\ndocker run -d --name web -p 8080:3000 myapp:1.0\ndocker ps                          # running containers (-a = include stopped)\ndocker logs -f web                 # follow logs\ndocker stop web                    # graceful stop (SIGTERM, then SIGKILL)\ndocker rm web                      # remove the stopped container\n```",
+   "explanation": "Image = class, container = object (instance). Containers are disposable; persistent data goes in volumes."
+  },
+  {
+   "id": "it-066",
+   "topic": "cloud-virtualization",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "An online shop runs on one VM with the app and database together. During sales it slows down and sometimes crashes. Outline a cloud architecture that scales and survives a server failure.",
+   "answer": "1. Separate the database from the app: use a managed database (e.g. RDS/Cloud SQL) with a standby replica in another availability zone; add read replicas if reads dominate.\n2. Make the app servers stateless: move sessions to Redis or signed tokens, and uploads to object storage (S3), so any server can handle any request.\n3. Put the app servers behind a load balancer with health checks, spread across at least two availability zones.\n4. Use an auto-scaling group that adds/removes instances based on CPU, request count or latency, with a minimum of 2 instances.\n5. Add caching and a CDN for static assets to cut load.\n6. Monitor and alert (metrics, logs), and load-test before the sale.",
+   "explanation": "Key ideas: no single point of failure, stateless horizontal scaling, and scaling the database separately from the app tier."
+  }
+ ]
+}

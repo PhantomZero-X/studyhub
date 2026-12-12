@@ -1,0 +1,887 @@
+{
+ "subject": "accounting",
+ "questions": [
+  {
+   "id": "acc-001",
+   "topic": "foundations",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which of the following is NOT one of the elements of financial statements defined in the IASB Conceptual Framework (2018)?",
+   "choices": [
+    "Cash flows",
+    "Equity",
+    "Expenses",
+    "Liabilities"
+   ],
+   "answer": 0,
+   "explanation": "The Conceptual Framework defines five elements: assets, liabilities, equity, income and expenses. Cash flows are reported in the statement of cash flows but are not a defined element."
+  },
+  {
+   "id": "acc-002",
+   "topic": "foundations",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which pair are the two FUNDAMENTAL qualitative characteristics of useful financial information under the Conceptual Framework?",
+   "choices": [
+    "Comparability and verifiability",
+    "Relevance and faithful representation",
+    "Timeliness and understandability",
+    "Prudence and consistency"
+   ],
+   "answer": 1,
+   "explanation": "Relevance and faithful representation are fundamental. Comparability, verifiability, timeliness and understandability are enhancing characteristics; prudence supports neutrality."
+  },
+  {
+   "id": "acc-003",
+   "topic": "foundations",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In double-entry bookkeeping, a DEBIT entry increases which of these accounts?",
+   "choices": [
+    "Revenue",
+    "Share capital",
+    "Inventory",
+    "Trade payables"
+   ],
+   "answer": 2,
+   "explanation": "Debits increase assets and expenses; credits increase liabilities, equity and income. Inventory is an asset."
+  },
+  {
+   "id": "acc-004",
+   "topic": "foundations",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "An entity buys equipment for 5,000 on credit. Which journal entry records the purchase?",
+   "choices": [
+    "Dr Trade payables 5,000; Cr Equipment 5,000",
+    "Dr Equipment 5,000; Cr Cash 5,000",
+    "Dr Repairs expense 5,000; Cr Trade payables 5,000",
+    "Dr Equipment 5,000; Cr Trade payables 5,000"
+   ],
+   "answer": 3,
+   "explanation": "The asset (equipment) increases, so it is debited; the obligation to the supplier (a liability) increases, so payables are credited. No cash moves yet."
+  },
+  {
+   "id": "acc-005",
+   "topic": "foundations",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "December rent of 1,000 was not paid until January. Under the accrual basis, what entry is needed at the 31 December year end?",
+   "choices": [
+    "Dr Rent expense 1,000; Cr Accrued liabilities 1,000",
+    "No entry until the rent is paid in January",
+    "Dr Prepayments 1,000; Cr Cash 1,000",
+    "Dr Accrued liabilities 1,000; Cr Rent expense 1,000"
+   ],
+   "answer": 0,
+   "explanation": "Accrual accounting records the expense in the period it is incurred, not when cash is paid, so December's rent is accrued as an expense and a liability."
+  },
+  {
+   "id": "acc-006",
+   "topic": "foundations",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Management has decided to liquidate the entity shortly after the reporting date and has no realistic alternative. Under IAS 1, how should the financial statements be prepared?",
+   "choices": [
+    "On a going concern basis, with the liquidation disclosed only in the notes",
+    "Not on a going concern basis; the basis actually used must be disclosed",
+    "On a going concern basis, because the decision was made after the reporting date",
+    "On the cash basis, with no disclosure required"
+   ],
+   "answer": 1,
+   "explanation": "IAS 1 requires the going concern basis unless management intends to liquidate or cease trading or has no realistic alternative. If not prepared on that basis, the entity discloses that fact and the basis used."
+  },
+  {
+   "id": "acc-007",
+   "topic": "foundations",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "A trial balance balances (total debits = total credits). Name the types of error it will NOT reveal.",
+   "answer": "Errors of omission (transaction left out entirely), commission (right type of account, wrong account), principle (wrong class of account, e.g. capital vs revenue), original entry (wrong amount used on both sides), complete reversal (debit and credit swapped), and compensating errors (two errors that cancel out).",
+   "explanation": "All of these keep debits equal to credits, so the trial balance still agrees. Only one-sided or unequal entries (e.g. a single-sided posting or a transposition on one side) make it fail to balance."
+  },
+  {
+   "id": "acc-008",
+   "topic": "foundations",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which of the following is an ENHANCING qualitative characteristic under the Conceptual Framework?",
+   "choices": [
+    "Materiality",
+    "Prudence",
+    "Verifiability",
+    "Substance over form"
+   ],
+   "answer": 2,
+   "explanation": "The enhancing characteristics are comparability, verifiability, timeliness and understandability. Materiality is an entity-specific aspect of relevance, and prudence supports neutrality."
+  },
+  {
+   "id": "acc-009",
+   "topic": "foundations",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which expression is the basic accounting equation?",
+   "choices": [
+    "Assets = Liabilities − Equity",
+    "Equity = Assets + Liabilities",
+    "Assets + Liabilities = Income − Expenses",
+    "Assets = Liabilities + Equity"
+   ],
+   "answer": 3,
+   "explanation": "Equity is the residual interest in assets after deducting all liabilities, so Assets − Liabilities = Equity, i.e. A = L + E."
+  },
+  {
+   "id": "acc-010",
+   "topic": "foundations",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "On 1 October 20X1 an entity pays 12,000 for 12 months of insurance cover. Its year end is 31 December 20X1. Give the expense for 20X1, the prepayment at year end, and the journal entries.",
+   "answer": "Expense 3,000; prepayment (current asset) 9,000. On payment: Dr Prepaid insurance 12,000 / Cr Cash 12,000. At year end: Dr Insurance expense 3,000 / Cr Prepaid insurance 3,000.",
+   "explanation": "Cover used in 20X1 = 3 months (Oct–Dec): 12,000 × 3/12 = 3,000. The remaining 9 months, 12,000 × 9/12 = 9,000, is a future benefit carried as a prepayment."
+  },
+  {
+   "id": "acc-011",
+   "topic": "foundations",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "How does the Conceptual Framework (2018) define an ASSET and an ECONOMIC RESOURCE?",
+   "answer": "An asset is a present economic resource controlled by the entity as a result of past events. An economic resource is a right that has the potential to produce economic benefits.",
+   "explanation": "The 2018 Framework dropped the old 'expected future economic benefits' and 'probable' wording: the asset is the right itself, which only needs the potential to produce benefits."
+  },
+  {
+   "id": "acc-012",
+   "topic": "statements",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Under IAS 1, which of the following is NOT part of a complete set of financial statements?",
+   "choices": [
+    "Directors' report / management commentary",
+    "Statement of cash flows",
+    "Statement of changes in equity",
+    "Notes, including material accounting policy information"
+   ],
+   "answer": 0,
+   "explanation": "IAS 1 lists the statement of financial position, statement of profit or loss and OCI, statement of changes in equity, statement of cash flows, notes and comparative information. Management commentary falls outside the financial statements."
+  },
+  {
+   "id": "acc-013",
+   "topic": "statements",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under IAS 7 (before IFRS 18's amendments take effect), how may a non-financial entity classify INTEREST PAID in its statement of cash flows?",
+   "choices": [
+    "As operating activities only",
+    "As operating or financing activities",
+    "As investing or financing activities",
+    "As financing activities only"
+   ],
+   "answer": 1,
+   "explanation": "IAS 7 allows interest paid to be classified as operating or financing, applied consistently. IFRS 18's amendments to IAS 7 (periods beginning on or after 1 January 2027) remove this choice for most entities and require financing."
+  },
+  {
+   "id": "acc-014",
+   "topic": "statements",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Using the indirect method, how is an INCREASE in trade receivables during the year treated when reconciling profit to cash from operating activities?",
+   "choices": [
+    "Added to profit",
+    "Shown under investing activities",
+    "Deducted from profit",
+    "Ignored, because it is a non-cash item"
+   ],
+   "answer": 2,
+   "explanation": "Higher receivables mean some revenue in profit has not been collected in cash yet, so the increase is deducted."
+  },
+  {
+   "id": "acc-015",
+   "topic": "statements",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Indirect method: profit before tax 50,000; depreciation 12,000; gain on sale of equipment 3,000; inventories increased by 4,000; trade receivables decreased by 2,500; trade payables increased by 1,500; income tax paid 9,000. There is no interest. Calculate cash generated from operations and net cash from operating activities.",
+   "answer": "Cash generated from operations = 59,000; net cash from operating activities = 50,000.",
+   "explanation": "50,000 + 12,000 − 3,000 − 4,000 + 2,500 + 1,500 = 59,000. Then deduct tax paid: 59,000 − 9,000 = 50,000. The gain is deducted because the sale proceeds go under investing activities."
+  },
+  {
+   "id": "acc-016",
+   "topic": "statements",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "An entity revises the useful life of a machine from 10 to 6 years because of new information. Under IAS 8, how is this accounted for?",
+   "choices": [
+    "Retrospectively, restating comparatives",
+    "As correction of a prior period error",
+    "As a change in accounting policy with retrospective application",
+    "Prospectively, as a change in accounting estimate"
+   ],
+   "answer": 3,
+   "explanation": "A change in useful life is a change in accounting estimate. Its effect is recognised prospectively, in the current and future periods, with no restatement."
+  },
+  {
+   "id": "acc-017",
+   "topic": "statements",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "An entity discovers a material error in the prior year's financial statements. Under IAS 8, what is the general requirement?",
+   "choices": [
+    "Correct it retrospectively by restating the comparative amounts (or opening balances) unless impracticable",
+    "Correct it in current-year profit or loss with no restatement",
+    "Correct it prospectively from the date of discovery",
+    "Disclose it in the notes only, without adjusting any amounts"
+   ],
+   "answer": 0,
+   "explanation": "Material prior period errors are corrected retrospectively. Comparatives for the prior period(s) are restated, or opening balances for the earliest period presented if the error happened earlier."
+  },
+  {
+   "id": "acc-018",
+   "topic": "statements",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which of these events after the reporting period is an ADJUSTING event under IAS 10?",
+   "choices": [
+    "A fire destroys a warehouse two weeks after year end",
+    "A major customer goes bankrupt after year end, owing a balance that existed at the reporting date",
+    "The entity issues new shares after year end",
+    "An equity dividend is declared after year end"
+   ],
+   "answer": 1,
+   "explanation": "An adjusting event gives evidence of conditions that existed at the reporting date. The customer's bankruptcy usually confirms the receivable was already impaired. The other options are non-adjusting events."
+  },
+  {
+   "id": "acc-019",
+   "topic": "statements",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "An entity declares an equity dividend after the reporting period but before the financial statements are authorised for issue. How is it treated under IAS 10?",
+   "answer": "It is NOT recognised as a liability at the reporting date, because no obligation existed then. It is disclosed in the notes.",
+   "explanation": "The dividend is a non-adjusting event: the obligation arises only when it is declared, which happens after the reporting date."
+  },
+  {
+   "id": "acc-020",
+   "topic": "statements",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Classify each change under IAS 8 and state the accounting: (a) switching the inventory cost formula from FIFO to weighted average; (b) switching depreciation from straight-line to reducing balance because the pattern of benefits has changed.",
+   "answer": "(a) Change in accounting policy: apply retrospectively, restating comparatives, unless impracticable (or a transitional provision applies). (b) Change in accounting estimate: apply prospectively.",
+   "explanation": "The cost formula is a measurement basis chosen by policy. IAS 16 states explicitly that a change in depreciation method is a change in accounting estimate."
+  },
+  {
+   "id": "acc-021",
+   "topic": "statements",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "IFRS 18 'Presentation and Disclosure in Financial Statements', which replaces IAS 1, is effective for annual reporting periods beginning on or after which date?",
+   "choices": [
+    "1 January 2025",
+    "1 January 2026",
+    "1 January 2027",
+    "1 January 2029"
+   ],
+   "answer": 2,
+   "explanation": "IFRS 18 applies to annual periods beginning on or after 1 January 2027 (earlier application permitted). It adds defined subtotals such as operating profit."
+  },
+  {
+   "id": "acc-022",
+   "topic": "statements",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Direct method: opening trade receivables were 20,000, revenue (all on credit) was 150,000, and closing trade receivables were 26,000. Ignoring impairment, what is the cash received from customers?",
+   "choices": [
+    "156,000",
+    "150,000",
+    "126,000",
+    "144,000"
+   ],
+   "answer": 3,
+   "explanation": "Cash received = opening receivables + credit sales − closing receivables = 20,000 + 150,000 − 26,000 = 144,000."
+  },
+  {
+   "id": "acc-023",
+   "topic": "revenue",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "In the IFRS 15 five-step model, what is STEP 3?",
+   "choices": [
+    "Determine the transaction price",
+    "Identify the performance obligations",
+    "Allocate the transaction price to the performance obligations",
+    "Recognise revenue when a performance obligation is satisfied"
+   ],
+   "answer": 0,
+   "explanation": "The steps are: (1) identify the contract, (2) identify the performance obligations, (3) determine the transaction price, (4) allocate it, (5) recognise revenue when (or as) each obligation is satisfied."
+  },
+  {
+   "id": "acc-024",
+   "topic": "revenue",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Under IFRS 15, when does an entity recognise revenue?",
+   "choices": [
+    "When cash is received from the customer",
+    "When (or as) it satisfies a performance obligation by transferring control of a good or service to the customer",
+    "When the contract is signed",
+    "When an invoice is issued"
+   ],
+   "answer": 1,
+   "explanation": "IFRS 15 is a control-based model. Cash receipt, signing and invoicing do not trigger revenue by themselves."
+  },
+  {
+   "id": "acc-025",
+   "topic": "revenue",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "An entity sells equipment with a standard warranty that only guarantees the product works as specified. It also sells an optional extended warranty separately. Under IFRS 15, how are they treated?",
+   "choices": [
+    "Both are separate performance obligations with revenue deferred",
+    "Both are provided for under IAS 37",
+    "Standard warranty: assurance-type, provided for under IAS 37. Extended warranty: service-type, a separate performance obligation",
+    "Standard warranty is a separate performance obligation; extended warranty is an IAS 37 provision"
+   ],
+   "answer": 2,
+   "explanation": "An assurance-type warranty only promises the product meets agreed specifications, so its cost is provided for under IAS 37. A warranty the customer can buy separately is a distinct service, and part of the price is allocated to it."
+  },
+  {
+   "id": "acc-026",
+   "topic": "revenue",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A telecom entity sells a handset plus a 2-year service plan for a total of 1,000. Standalone selling prices are 800 for the handset and 400 for the service. How much of the transaction price is allocated to the handset (nearest unit)?",
+   "choices": [
+    "800",
+    "600",
+    "500",
+    "667"
+   ],
+   "answer": 3,
+   "explanation": "Allocate on relative standalone selling prices: 1,000 × 800 / (800 + 400) = 1,000 × 2/3 = 666.67, about 667. The service gets 333."
+  },
+  {
+   "id": "acc-027",
+   "topic": "revenue",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under IFRS 15, when may variable consideration be included in the transaction price?",
+   "choices": [
+    "Only to the extent it is highly probable that a significant reversal of cumulative revenue recognised will not occur",
+    "Only when the amount is received in cash",
+    "Always in full at the most likely amount, with no constraint",
+    "Never; variable amounts are recognised only when the uncertainty is resolved"
+   ],
+   "answer": 0,
+   "explanation": "Variable consideration is estimated using the expected value or most likely amount method. The estimate is then constrained to the amount that is highly probable not to reverse significantly."
+  },
+  {
+   "id": "acc-028",
+   "topic": "revenue",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A contract's consideration depends on performance: 10,000 (probability 20%), 12,000 (50%) or 15,000 (30%). There are several possible outcomes. Which estimation method suits best, and what is the estimate before applying the constraint?",
+   "answer": "The expected value method; estimate = 12,500. The constraint is then applied, so the amount included is limited to what is highly probable not to reverse significantly.",
+   "explanation": "Expected value: (10,000 × 0.2) + (12,000 × 0.5) + (15,000 × 0.3) = 2,000 + 6,000 + 4,500 = 12,500. The most likely amount method suits contracts with only two possible outcomes (e.g. a bonus that is either earned or not)."
+  },
+  {
+   "id": "acc-029",
+   "topic": "revenue",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "A travel website collects 200 from a customer for a hotel room and pays the hotel 170. The website never controls the room; the hotel provides the service. How much revenue does the website recognise?",
+   "choices": [
+    "200",
+    "30",
+    "170",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "The website is an agent because it does not control the service before transfer. An agent recognises revenue for its fee or commission, net: 200 − 170 = 30."
+  },
+  {
+   "id": "acc-030",
+   "topic": "revenue",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Which of these is NOT one of the IFRS 15 criteria for recognising revenue OVER TIME?",
+   "choices": [
+    "The customer simultaneously receives and consumes the benefits as the entity performs",
+    "The entity's performance creates or enhances an asset that the customer controls as it is created",
+    "The customer has paid a non-refundable deposit",
+    "The asset has no alternative use to the entity and it has an enforceable right to payment for performance completed to date"
+   ],
+   "answer": 2,
+   "explanation": "IFRS 15 lists only the three other criteria. If none is met, revenue is recognised at a point in time. A deposit alone does not show that control transfers over time."
+  },
+  {
+   "id": "acc-031",
+   "topic": "revenue",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A construction contract (satisfied over time) has a price of 2,000,000 and estimated total costs of 1,500,000. Costs incurred to date are 600,000. Using the input (cost-to-cost) method, calculate the progress, the revenue and the profit recognised to date.",
+   "answer": "Progress 40%; revenue 800,000; cost of sales 600,000; profit 200,000.",
+   "explanation": "Progress = 600,000 / 1,500,000 = 40%. Revenue = 40% × 2,000,000 = 800,000. Profit = 800,000 − 600,000 = 200,000 (cross-check: total profit 500,000 × 40% = 200,000)."
+  },
+  {
+   "id": "acc-032",
+   "topic": "revenue",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A retailer makes sales of 100,000 and awards loyalty points with a standalone selling price of 5,000 (the goods' standalone selling price is 100,000). How much revenue is deferred for the points at the date of sale (nearest unit)?",
+   "choices": [
+    "5,000",
+    "4,545",
+    "0",
+    "4,762"
+   ],
+   "answer": 3,
+   "explanation": "The points are a separate performance obligation (a material right). Allocated: 100,000 × 5,000 / 105,000 = 4,761.90, about 4,762, deferred as a contract liability. The goods get 95,238."
+  },
+  {
+   "id": "acc-033",
+   "topic": "revenue",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "An entity sells 100 units at 50 each, with a right of return. It expects 5 units back and each unit cost 30. Under IFRS 15, what are the revenue, the refund liability, the asset for goods expected to be returned, and the cost of sales?",
+   "answer": "Revenue 4,750; refund liability 250; asset (right to recover returned goods) 150; cost of sales 2,850.",
+   "explanation": "Revenue covers only the units not expected back: 95 × 50 = 4,750. Refund liability = 5 × 50 = 250. Asset = 5 × 30 = 150. Cost of sales = 95 × 30 = 2,850."
+  },
+  {
+   "id": "acc-034",
+   "topic": "assets",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Which inventory cost formula is PROHIBITED under IAS 2?",
+   "choices": [
+    "LIFO (last-in, first-out)",
+    "FIFO (first-in, first-out)",
+    "Weighted average cost",
+    "Specific identification (for items that are not ordinarily interchangeable)"
+   ],
+   "answer": 0,
+   "explanation": "IAS 2 permits FIFO and weighted average for interchangeable items, and requires specific identification for items that are not ordinarily interchangeable. LIFO is not allowed."
+  },
+  {
+   "id": "acc-035",
+   "topic": "assets",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "An inventory item cost 500. It is expected to sell for 560 after further work costing 40, and selling costs will be 50. At what amount is it carried under IAS 2?",
+   "choices": [
+    "500",
+    "470",
+    "560",
+    "520"
+   ],
+   "answer": 1,
+   "explanation": "NRV = 560 − 40 − 50 = 470. Inventory is carried at the lower of cost (500) and NRV (470), so 470, with a write-down of 30 to profit or loss."
+  },
+  {
+   "id": "acc-036",
+   "topic": "assets",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Under IAS 16, which of these costs is INCLUDED in the cost of an item of property, plant and equipment?",
+   "choices": [
+    "Staff training costs",
+    "General administrative overheads",
+    "Site preparation costs",
+    "Advertising the new product the machine will make"
+   ],
+   "answer": 2,
+   "explanation": "Directly attributable costs of bringing the asset to working condition, such as site preparation, delivery and installation, are capitalised. Training, admin overheads and advertising are expensed."
+  },
+  {
+   "id": "acc-037",
+   "topic": "assets",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A machine costing 100,000 with a residual value of 10,000 and a useful life of 5 years is available for use on 1 April 20X1. Using straight-line depreciation with a 31 December year end, what is the depreciation charge for 20X1?",
+   "choices": [
+    "18,000",
+    "15,000",
+    "20,000",
+    "13,500"
+   ],
+   "answer": 3,
+   "explanation": "Annual depreciation = (100,000 − 10,000) / 5 = 18,000. Depreciation starts when the asset is available for use, so 9 months: 18,000 × 9/12 = 13,500."
+  },
+  {
+   "id": "acc-038",
+   "topic": "assets",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "An asset costs 40,000 and is depreciated at 25% a year on the reducing balance (no residual value considered). Calculate the depreciation for years 1 to 3 and the carrying amount at the end of year 3.",
+   "answer": "Year 1: 10,000; Year 2: 7,500; Year 3: 5,625; carrying amount at end of year 3: 16,875.",
+   "explanation": "Y1: 40,000 × 25% = 10,000 (CA 30,000). Y2: 30,000 × 25% = 7,500 (CA 22,500). Y3: 22,500 × 25% = 5,625 (CA 16,875). Check: 40,000 × 0.75³ = 16,875."
+  },
+  {
+   "id": "acc-039",
+   "topic": "assets",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under the IAS 16 revaluation model, where is a revaluation INCREASE normally recognised (no previous revaluation decrease on the asset)?",
+   "choices": [
+    "In other comprehensive income, accumulated in equity as revaluation surplus",
+    "In profit or loss as a gain",
+    "Directly in retained earnings, bypassing OCI",
+    "It is not recognised until the asset is sold"
+   ],
+   "answer": 0,
+   "explanation": "A revaluation increase goes to OCI (revaluation surplus). It goes to profit or loss only to the extent it reverses a decrease on the same asset previously recognised in profit or loss."
+  },
+  {
+   "id": "acc-040",
+   "topic": "assets",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "A building cost 500,000 and has accumulated depreciation of 100,000. It is revalued to fair value of 520,000, with 40 years of remaining useful life. Under IAS 16, what is the revaluation surplus, what is the journal entry (eliminating accumulated depreciation), and what is next year's depreciation?",
+   "answer": "Revaluation surplus 120,000 (through OCI). Entry: Dr Accumulated depreciation 100,000; Dr Building 20,000; Cr Revaluation surplus (OCI) 120,000. Next year's depreciation = 13,000.",
+   "explanation": "Carrying amount = 500,000 − 100,000 = 400,000. Surplus = 520,000 − 400,000 = 120,000. Building moves from 500,000 to 520,000 (Dr 20,000). New depreciation = 520,000 / 40 = 13,000."
+  },
+  {
+   "id": "acc-041",
+   "topic": "assets",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "Under IAS 38, how are research and development costs treated? List the criteria that must ALL be shown before development costs are capitalised.",
+   "answer": "Research costs are always expensed. Development costs are capitalised only when the entity can show all of: (1) technical feasibility of completing the asset; (2) intention to complete and use or sell it; (3) ability to use or sell it; (4) how it will generate probable future economic benefits (e.g. a market exists); (5) adequate technical, financial and other resources to complete it; (6) ability to measure the development expenditure reliably.",
+   "explanation": "If an entity cannot tell the research phase from the development phase, IAS 38 treats the spend as research and expenses it. Costs expensed earlier cannot be capitalised later."
+  },
+  {
+   "id": "acc-042",
+   "topic": "assets",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "An asset has a carrying amount of 900,000. Its fair value less costs of disposal is 780,000 and its value in use is 820,000. What is the impairment loss under IAS 36?",
+   "choices": [
+    "120,000",
+    "80,000",
+    "0",
+    "40,000"
+   ],
+   "answer": 1,
+   "explanation": "Recoverable amount is the higher of FVLCOD (780,000) and VIU (820,000), so 820,000. Impairment = 900,000 − 820,000 = 80,000."
+  },
+  {
+   "id": "acc-043",
+   "topic": "assets",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Under IAS 36, how is the recoverable amount of an asset defined?",
+   "choices": [
+    "The lower of fair value less costs of disposal and value in use",
+    "The asset's original cost less accumulated depreciation",
+    "The higher of fair value less costs of disposal and value in use",
+    "The asset's fair value"
+   ],
+   "answer": 2,
+   "explanation": "An asset is impaired when its carrying amount exceeds its recoverable amount, which is the higher of FVLCOD and VIU."
+  },
+  {
+   "id": "acc-044",
+   "topic": "assets",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "An entity measures its investment property using the IAS 40 fair value model. How are changes in fair value treated?",
+   "choices": [
+    "Recognised in OCI as revaluation surplus, with depreciation continuing",
+    "Recognised in profit or loss, and the property is still depreciated",
+    "Ignored until the property is sold",
+    "Recognised in profit or loss, and the property is not depreciated"
+   ],
+   "answer": 3,
+   "explanation": "Under the fair value model, gains and losses from fair value changes go to profit or loss in the period they arise, and no depreciation is charged. This differs from the IAS 16 revaluation model."
+  },
+  {
+   "id": "acc-045",
+   "topic": "leases-instruments",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "IFRS 16 allows lessees an optional exemption from recognising a right-of-use asset and lease liability for which leases?",
+   "choices": [
+    "Short-term leases (12 months or less, with no purchase option) and leases of low-value assets",
+    "All operating leases",
+    "Leases of land and buildings",
+    "Leases where payments are variable"
+   ],
+   "answer": 0,
+   "explanation": "IFRS 16 removed the lessee operating/finance distinction. The only recognition exemptions are short-term leases and low-value asset leases, whose payments are expensed, usually straight-line."
+  },
+  {
+   "id": "acc-046",
+   "topic": "leases-instruments",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "A lessee leases equipment for 3 years with annual payments of 10,000 in arrears. The discount rate is 8%; the 3-year annuity factor at 8% is 2.577. What is the initial lease liability?",
+   "choices": [
+    "30,000",
+    "25,770",
+    "27,830",
+    "23,860"
+   ],
+   "answer": 1,
+   "explanation": "The lease liability is the present value of the lease payments: 10,000 × 2.577 = 25,770. (27,830 would be the answer for payments in advance: 10,000 + 10,000 × 1.783.)"
+  },
+  {
+   "id": "acc-047",
+   "topic": "leases-instruments",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Continuing the lease above (liability and right-of-use asset 25,770 at the start; 8%; payments of 10,000 at each year end; 3-year term, no residual), calculate for year 1: the interest expense, the closing lease liability, the depreciation of the right-of-use asset, and the total expense in profit or loss.",
+   "answer": "Interest 2,062; closing lease liability 17,832; depreciation 8,590; total year-1 expense 10,652.",
+   "explanation": "Interest = 25,770 × 8% = 2,061.6, about 2,062. Liability = 25,770 + 2,062 − 10,000 = 17,832. Depreciation = 25,770 / 3 = 8,590. Total = 2,062 + 8,590 = 10,652."
+  },
+  {
+   "id": "acc-048",
+   "topic": "leases-instruments",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under IFRS 9, a bond is held in a business model whose objective is to collect contractual cash flows, and those cash flows are solely payments of principal and interest (SPPI). How is it measured (absent a fair value option)?",
+   "choices": [
+    "Fair value through profit or loss",
+    "Fair value through OCI with recycling",
+    "Amortised cost",
+    "Cost less impairment, with no interest income"
+   ],
+   "answer": 2,
+   "explanation": "'Hold to collect' plus SPPI gives amortised cost. 'Hold to collect and sell' plus SPPI gives FVOCI. Anything else is FVTPL."
+  },
+  {
+   "id": "acc-049",
+   "topic": "leases-instruments",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "An entity makes the irrevocable IFRS 9 election to present an equity investment (not held for trading) at FVOCI. What happens to the cumulative fair value gains in OCI when the investment is sold?",
+   "choices": [
+    "They are reclassified to profit or loss on disposal",
+    "They are reversed against the cost of the investment",
+    "They are recognised as dividend income",
+    "They are never reclassified (recycled) to profit or loss; they may be transferred within equity"
+   ],
+   "answer": 3,
+   "explanation": "For equity FVOCI there is no recycling and no impairment in profit or loss. Dividends are generally recognised in profit or loss."
+  },
+  {
+   "id": "acc-050",
+   "topic": "leases-instruments",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under the IFRS 9 general expected credit loss model, the credit risk of a loan has increased SIGNIFICANTLY since initial recognition, but the loan is not credit-impaired. Which stage is it in and what loss allowance is required?",
+   "choices": [
+    "Stage 2: lifetime expected credit losses, with interest revenue on the gross carrying amount",
+    "Stage 1: 12-month expected credit losses",
+    "Stage 3: lifetime expected credit losses, with interest on the net (amortised cost) amount",
+    "No allowance until a default actually occurs"
+   ],
+   "answer": 0,
+   "explanation": "Stage 1 = 12-month ECL; Stage 2 (significant increase in credit risk) = lifetime ECL, with interest on the gross amount; Stage 3 (credit-impaired) = lifetime ECL, with interest on the net amount."
+  },
+  {
+   "id": "acc-051",
+   "topic": "leases-instruments",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "An entity uses a provision matrix (IFRS 9 simplified approach) for trade receivables: current 100,000 at 1%; 1–30 days past due 40,000 at 3%; 31–60 days 20,000 at 10%; over 60 days 10,000 at 40%. Calculate the loss allowance.",
+   "answer": "Loss allowance = 8,200.",
+   "explanation": "100,000 × 1% = 1,000; 40,000 × 3% = 1,200; 20,000 × 10% = 2,000; 10,000 × 40% = 4,000. Total = 8,200. The simplified approach always measures lifetime ECL for trade receivables without a significant financing component."
+  },
+  {
+   "id": "acc-052",
+   "topic": "leases-instruments",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under IAS 32, how does the issuer classify preference shares that MUST be redeemed for cash at a fixed amount on a fixed future date?",
+   "choices": [
+    "As equity, because they are legally shares",
+    "As a financial liability",
+    "As equity, with dividends shown in profit or loss",
+    "Split equally between liability and equity"
+   ],
+   "answer": 1,
+   "explanation": "IAS 32 looks at substance over legal form. A contractual obligation to deliver cash makes the instrument a financial liability, and the related 'dividends' are presented as interest expense."
+  },
+  {
+   "id": "acc-053",
+   "topic": "leases-instruments",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Under IAS 37, a lawsuit against the entity is judged POSSIBLE but not probable to result in an outflow. The likelihood is not remote. How is it treated?",
+   "choices": [
+    "A provision is recognised at the best estimate",
+    "Nothing is recognised or disclosed",
+    "Disclosed as a contingent liability; no provision is recognised",
+    "A provision is recognised at the maximum possible amount"
+   ],
+   "answer": 2,
+   "explanation": "A provision needs a present obligation, a probable outflow and a reliable estimate. A possible outflow is a contingent liability: disclosed unless remote, never recognised."
+  },
+  {
+   "id": "acc-054",
+   "topic": "leases-instruments",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "An asset has a carrying amount of 100,000 and a tax base of 60,000. The tax rate is 25%. Under IAS 12, what deferred tax arises?",
+   "choices": [
+    "Deferred tax asset of 10,000",
+    "Deferred tax liability of 40,000",
+    "Deferred tax liability of 25,000",
+    "Deferred tax liability of 10,000"
+   ],
+   "answer": 3,
+   "explanation": "Carrying amount above tax base for an asset gives a taxable temporary difference of 40,000. DTL = 40,000 × 25% = 10,000."
+  },
+  {
+   "id": "acc-055",
+   "topic": "leases-instruments",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "An entity sold 1,000 units under an assurance-type warranty. It expects 90% to have no defects, 8% minor defects costing 100 per unit to repair, and 2% major defects costing 500 per unit. Under IAS 37, what provision is recognised?",
+   "answer": "Provision = 18,000.",
+   "explanation": "For a large population, IAS 37 uses the expected value: 1,000 × [(0.90 × 0) + (0.08 × 100) + (0.02 × 500)] = 1,000 × (0 + 8 + 10) = 18,000."
+  },
+  {
+   "id": "acc-056",
+   "topic": "analysis",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "How is the CURRENT ratio calculated?",
+   "choices": [
+    "Current assets ÷ current liabilities",
+    "(Current assets − inventory) ÷ current liabilities",
+    "Current liabilities ÷ current assets",
+    "Total assets ÷ total liabilities"
+   ],
+   "answer": 0,
+   "explanation": "The current ratio compares all current assets with current liabilities. The quick (acid-test) ratio excludes inventory."
+  },
+  {
+   "id": "acc-057",
+   "topic": "analysis",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Current assets are 150,000, including inventory of 60,000. Current liabilities are 75,000. What is the quick (acid-test) ratio?",
+   "choices": [
+    "2.0",
+    "1.2",
+    "0.8",
+    "1.5"
+   ],
+   "answer": 1,
+   "explanation": "Quick ratio = (150,000 − 60,000) / 75,000 = 90,000 / 75,000 = 1.2. The current ratio would be 150,000 / 75,000 = 2.0."
+  },
+  {
+   "id": "acc-058",
+   "topic": "analysis",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Trade receivables are 45,000 and annual credit sales are 365,000. Using a 365-day year, what are the trade receivable days?",
+   "choices": [
+    "60 days",
+    "8.1 days",
+    "45 days",
+    "36.5 days"
+   ],
+   "answer": 2,
+   "explanation": "Receivable days = receivables / credit sales × 365 = 45,000 / 365,000 × 365 = 45 days."
+  },
+  {
+   "id": "acc-059",
+   "topic": "analysis",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Inventory is 30,000 and cost of sales for the year is 219,000. Using a 365-day year, what are the inventory holding days?",
+   "choices": [
+    "41 days",
+    "73 days",
+    "7.3 days",
+    "50 days"
+   ],
+   "answer": 3,
+   "explanation": "Inventory days = inventory / cost of sales × 365 = 30,000 / 219,000 × 365 = 50 days (daily cost of sales = 219,000 / 365 = 600; 30,000 / 600 = 50)."
+  },
+  {
+   "id": "acc-060",
+   "topic": "analysis",
+   "level": 3,
+   "type": "mcq",
+   "prompt": "Profit before interest and tax is 120,000. Equity is 600,000 and long-term borrowings are 200,000. What is ROCE, with capital employed = equity + non-current liabilities?",
+   "choices": [
+    "15%",
+    "20%",
+    "12%",
+    "60%"
+   ],
+   "answer": 0,
+   "explanation": "Capital employed = 600,000 + 200,000 = 800,000. ROCE = 120,000 / 800,000 = 15%. (20% would wrongly use equity alone.)"
+  },
+  {
+   "id": "acc-061",
+   "topic": "analysis",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Long-term debt is 200,000 and equity is 600,000. What is gearing measured as debt ÷ (debt + equity)?",
+   "choices": [
+    "33.3%",
+    "25%",
+    "75%",
+    "20%"
+   ],
+   "answer": 1,
+   "explanation": "Gearing = 200,000 / (200,000 + 600,000) = 25%. The debt/equity ratio would be 200,000 / 600,000 = 33.3%."
+  },
+  {
+   "id": "acc-062",
+   "topic": "analysis",
+   "level": 1,
+   "type": "mcq",
+   "prompt": "Revenue is 500,000 and cost of sales is 350,000. What is the gross profit margin?",
+   "choices": [
+    "70%",
+    "42.9%",
+    "30%",
+    "15%"
+   ],
+   "answer": 2,
+   "explanation": "Gross profit = 500,000 − 350,000 = 150,000. Margin = 150,000 / 500,000 = 30%. (42.9% is gross profit / cost of sales, a mark-up.)"
+  },
+  {
+   "id": "acc-063",
+   "topic": "analysis",
+   "level": 2,
+   "type": "reveal",
+   "prompt": "A company's current ratio rose from 1.5 to 2.1 this year, but its quick ratio fell from 0.9 to 0.7. What does this suggest?",
+   "answer": "The rise in the current ratio comes from a build-up of inventory, not better liquidity. Liquid assets (cash and receivables) fell relative to current liabilities. This may mean slow-moving or obsolete stock, overbuying, or falling sales. Check inventory days and cash.",
+   "explanation": "The only difference between the two ratios is inventory, so they moving in opposite directions points straight at inventory. A higher current ratio is not automatically good news."
+  },
+  {
+   "id": "acc-064",
+   "topic": "analysis",
+   "level": 2,
+   "type": "mcq",
+   "prompt": "Profit before interest and tax is 120,000 and the finance cost is 15,000. What is the interest cover?",
+   "choices": [
+    "6.8 times",
+    "0.125 times",
+    "9 times",
+    "8 times"
+   ],
+   "answer": 3,
+   "explanation": "Interest cover = PBIT / interest = 120,000 / 15,000 = 8 times. It shows how comfortably operating profit covers finance costs."
+  },
+  {
+   "id": "acc-065",
+   "topic": "analysis",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Inventory days are 50, receivable days are 45 and payable days are 40. Calculate the cash operating (working capital) cycle and say how the company could shorten it.",
+   "answer": "Cash operating cycle = 55 days. It can be shortened by holding less inventory, collecting from customers faster (e.g. tighter credit control, early-payment discounts), or taking longer to pay suppliers without damaging relationships.",
+   "explanation": "Cycle = inventory days + receivable days − payable days = 50 + 45 − 40 = 55 days."
+  },
+  {
+   "id": "acc-066",
+   "topic": "analysis",
+   "level": 3,
+   "type": "reveal",
+   "prompt": "Revenue is 1,000,000, PBIT is 120,000 and capital employed is 800,000. Break ROCE down into operating margin and asset turnover, and show they reconcile.",
+   "answer": "Operating margin = 12%; asset turnover = 1.25 times; ROCE = 12% × 1.25 = 15%.",
+   "explanation": "Margin = 120,000 / 1,000,000 = 12%. Turnover = 1,000,000 / 800,000 = 1.25. ROCE = 120,000 / 800,000 = 15% = 12% × 1.25. ROCE can improve through better margins or by using assets more efficiently."
+  }
+ ]
+}
