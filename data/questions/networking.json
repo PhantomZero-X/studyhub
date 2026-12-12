@@ -113,9 +113,9 @@
    "type": "mcq",
    "prompt": "A host sends data with TCP window size 0 in its ACKs. What does this mean to the sender?",
    "choices": [
-    "The connection is being torn down",
-    "The receiver is requesting a retransmission of the last segment",
-    "Congestion was detected and the sender must enter slow start",
+    "The connection is being torn down and the sender must send a FIN",
+    "The receiver is requesting a retransmission of the last segment it got",
+    "Congestion was detected on the path and the sender must enter slow start",
     "The receiver's buffer is full; the sender must pause and send window probes"
    ],
    "answer": 3,
@@ -303,9 +303,9 @@
    "prompt": "How does a switch populate its MAC address table?",
    "choices": [
     "By recording the source MAC address and ingress port of each received frame",
-    "By recording the destination MAC of each frame",
-    "By sending ARP requests to every port",
-    "By querying the DHCP server's lease table"
+    "By recording the destination MAC address and egress port of each forwarded frame",
+    "By sending ARP requests out of every port and recording which hosts reply",
+    "By querying the DHCP server's lease table for each client's MAC address"
    ],
    "answer": 0,
    "explanation": "Switches learn from source MACs. Frames to unknown destination MACs are flooded out all ports in the VLAN except the one they arrived on."
@@ -318,7 +318,7 @@
    "prompt": "What does ARP resolve?",
    "choices": [
     "A MAC address to an IPv4 address",
-    "A known IPv4 address to a MAC address",
+    "An IPv4 address to a MAC address",
     "A hostname to an IP address",
     "An IPv6 address to a MAC address"
    ],
@@ -363,9 +363,9 @@
    "prompt": "In Spanning Tree, how is the root bridge elected?",
    "choices": [
     "The switch with the lowest bridge ID (priority, then MAC address)",
-    "The switch with the highest bridge ID",
-    "The switch with the most active ports",
-    "The switch with the fastest uplink"
+    "The switch with the highest bridge ID (priority, then MAC address)",
+    "The switch with the most active ports in the forwarding state",
+    "The switch with the fastest uplink and lowest total path cost"
    ],
    "answer": 0,
    "explanation": "Bridge ID = priority (default 32768 plus the VLAN ID with extended system ID) followed by MAC. Lowest wins; ties on priority go to the lowest MAC."
@@ -510,9 +510,9 @@
    "prompt": "Which pairing of protocol and default port is correct?",
    "choices": [
     "IMAP over TLS (IMAPS) - TCP 993",
-    "SNMP traps - UDP 161",
-    "NTP - TCP 123",
-    "SMTP submission - TCP 110"
+    "SNMP traps (notifications) - UDP 161",
+    "NTP (time synchronisation) - TCP 123",
+    "SMTP mail submission - TCP 110"
    ],
    "answer": 0,
    "explanation": "IMAPS = 993 (plain IMAP 143). SNMP agent queries use UDP 161 and traps UDP 162. NTP is UDP 123. Submission is 587 (implicit TLS 465); 110 is POP3."
@@ -524,10 +524,10 @@
    "type": "mcq",
    "prompt": "A Windows PC shows the address 169.254.33.10. What most likely happened?",
    "choices": [
-    "It received a lease from a rogue DHCP server",
+    "It received a lease from a rogue DHCP server on the local network",
     "It could not reach a DHCP server and self-assigned an APIPA address",
-    "It has a static IP conflict",
-    "Its DNS server is unreachable"
+    "It has a static IP address that conflicts with another host on the LAN",
+    "Its configured DNS server is unreachable, so it fell back to a default"
    ],
    "answer": 1,
    "explanation": "169.254.0.0/16 is the link-local (APIPA) range a host picks when DHCP fails. Check the cable/VLAN, the DHCP server and any relay (ip helper-address)."
@@ -539,10 +539,10 @@
    "type": "mcq",
    "prompt": "What does an NTP stratum value indicate?",
    "choices": [
-    "The server's clock accuracy in milliseconds",
-    "The NTP protocol version",
+    "The server's clock accuracy, measured in milliseconds",
+    "The version of the NTP protocol the server is running",
     "How many hops the server is from a reference clock",
-    "The number of clients it serves"
+    "The number of NTP clients the server is currently serving"
    ],
    "answer": 2,
    "explanation": "Stratum 0 = reference clock (GPS, atomic); stratum 1 is directly attached to it; each hop adds 1. Stratum 16 means unsynchronized."
@@ -657,9 +657,9 @@
    "prompt": "WPA3-Personal replaces the WPA2 pre-shared key handshake with which mechanism to resist offline dictionary attacks?",
    "choices": [
     "SAE (Simultaneous Authentication of Equals)",
-    "TKIP",
-    "WPS PIN",
-    "EAP-TLS"
+    "TKIP (Temporal Key Integrity Protocol)",
+    "WPS (Wi-Fi Protected Setup) PIN pairing",
+    "EAP-TLS (certificate-based 802.1X login)"
    ],
    "answer": 0,
    "explanation": "SAE (Dragonfly) means a captured handshake can't be brute-forced offline and gives forward secrecy. TKIP is deprecated WPA1 encryption; EAP-TLS is an enterprise (802.1X) method."
@@ -686,10 +686,10 @@
    "type": "mcq",
    "prompt": "Which feature is introduced by Wi-Fi 7 (802.11be)?",
    "choices": [
-    "OFDMA",
-    "Target Wake Time",
+    "OFDMA (Orthogonal Frequency-Division Multiple Access)",
+    "Target Wake Time (TWT) power-saving schedules",
     "Multi-Link Operation (MLO) across bands",
-    "MU-MIMO downlink"
+    "Downlink MU-MIMO for multiple clients at once"
    ],
    "answer": 2,
    "explanation": "Wi-Fi 7 adds MLO, 320 MHz channels and 4096-QAM. OFDMA and TWT came with Wi-Fi 6; downlink MU-MIMO debuted in Wi-Fi 5 (802.11ac Wave 2)."
@@ -744,9 +744,9 @@
    "prompt": "What distinguishes a stateful firewall from a stateless packet filter?",
    "choices": [
     "It tracks connections and automatically allows return traffic for established sessions",
-    "It inspects only source and destination IP addresses",
-    "It works only at Layer 2",
-    "It cannot filter by port number"
+    "It inspects only the source and destination IP addresses, ignoring any session state",
+    "It works only at Layer 2, filtering frames by MAC address rather than by IP address",
+    "It cannot filter by port number, so it must allow or block whole hosts at a time"
    ],
    "answer": 0,
    "explanation": "A stateful firewall keeps a state table of flows, so a reply is allowed because it matches an existing session. Stateless filters judge each packet alone and need explicit rules for return traffic."
@@ -758,10 +758,10 @@
    "type": "mcq",
    "prompt": "What is a DMZ in network design?",
    "choices": [
-    "A VLAN reserved for network management",
+    "A dedicated VLAN reserved for out-of-band network management traffic",
     "A screened subnet for public-facing servers, isolated from the internal LAN",
-    "The area between two Wi-Fi access points",
-    "An encrypted tunnel between two sites"
+    "The overlap area between two Wi-Fi access points where clients roam",
+    "An encrypted site-to-site tunnel between two of an organisation's offices"
    ],
    "answer": 1,
    "explanation": "Public servers (web, mail, DNS) live in the DMZ so a compromise there doesn't give direct access to the internal network; firewall rules control DMZ-to-LAN traffic tightly."
@@ -804,9 +804,9 @@
    "prompt": "An attacker sends forged ARP replies so that hosts map the gateway's IP to the attacker's MAC. Which switch feature mitigates this?",
    "choices": [
     "Dynamic ARP Inspection (DAI)",
-    "PortFast",
-    "BPDU guard",
-    "Storm control"
+    "PortFast on access ports",
+    "BPDU guard on edge ports",
+    "Storm control (broadcast limits)"
    ],
    "answer": 0,
    "explanation": "DAI validates ARP packets against the DHCP snooping binding table (or ARP ACLs) and drops forged replies. ARP spoofing enables man-in-the-middle attacks."
@@ -833,10 +833,10 @@
    "type": "mcq",
    "prompt": "Which statement about WireGuard is correct?",
    "choices": [
-    "It runs over TCP 443 and negotiates ciphers like TLS",
-    "It requires IKEv2 for key exchange",
-    "It runs over UDP and uses a fixed modern cipher suite such as ChaCha20-Poly1305 and Curve25519",
-    "It only supports site-to-site tunnels, not remote clients"
+    "It runs over TCP 443 and negotiates its cipher suite with the peer, just like TLS does",
+    "It requires IKEv2 for key exchange, like IPsec, before any tunnel traffic can flow",
+    "It runs over UDP with a fixed modern suite (ChaCha20-Poly1305, Curve25519)",
+    "It only supports site-to-site tunnels between routers, not remote-access clients"
    ],
    "answer": 2,
    "explanation": "WireGuard deliberately has no cipher negotiation: Noise protocol framework, Curve25519, ChaCha20-Poly1305, BLAKE2s. It is UDP only (51820 is the common default) and works for both site-to-site and remote access."

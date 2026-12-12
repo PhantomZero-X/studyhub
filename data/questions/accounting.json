@@ -26,7 +26,7 @@
     "Comparability and verifiability",
     "Relevance and faithful representation",
     "Timeliness and understandability",
-    "Prudence and consistency"
+    "Prudence and consistency of application"
    ],
    "answer": 1,
    "explanation": "Relevance and faithful representation are fundamental. Comparability, verifiability, timeliness and understandability are enhancing characteristics; prudence supports neutrality."
@@ -224,10 +224,10 @@
    "type": "mcq",
    "prompt": "An entity discovers a material error in the prior year's financial statements. Under IAS 8, what is the general requirement?",
    "choices": [
-    "Correct it retrospectively by restating the comparative amounts (or opening balances) unless impracticable",
-    "Correct it in current-year profit or loss with no restatement",
-    "Correct it prospectively from the date of discovery",
-    "Disclose it in the notes only, without adjusting any amounts"
+    "Correct it retrospectively by restating comparatives, unless impracticable",
+    "Correct it in current-year profit or loss, with no restatement of comparatives",
+    "Correct it prospectively, from the date of discovery onwards, in future periods",
+    "Disclose it in the notes only, without adjusting any amounts in the statements"
    ],
    "answer": 0,
    "explanation": "Material prior period errors are corrected retrospectively. Comparatives for the prior period(s) are restated, or opening balances for the earliest period presented if the error happened earlier."
@@ -239,10 +239,10 @@
    "type": "mcq",
    "prompt": "Which of these events after the reporting period is an ADJUSTING event under IAS 10?",
    "choices": [
-    "A fire destroys a warehouse two weeks after year end",
-    "A major customer goes bankrupt after year end, owing a balance that existed at the reporting date",
-    "The entity issues new shares after year end",
-    "An equity dividend is declared after year end"
+    "A fire destroys a warehouse two weeks after year end, causing major losses",
+    "A major customer owing a balance at the reporting date goes bankrupt after year end",
+    "The entity issues a large block of new ordinary shares shortly after year end",
+    "An equity dividend for the year is declared by the directors after year end"
    ],
    "answer": 1,
    "explanation": "An adjusting event gives evidence of conditions that existed at the reporting date. The customer's bankruptcy usually confirms the receivable was already impaired. The other options are non-adjusting events."
@@ -317,10 +317,10 @@
    "type": "mcq",
    "prompt": "Under IFRS 15, when does an entity recognise revenue?",
    "choices": [
-    "When cash is received from the customer",
-    "When (or as) it satisfies a performance obligation by transferring control of a good or service to the customer",
-    "When the contract is signed",
-    "When an invoice is issued"
+    "When cash for the goods or services is received from the customer",
+    "When (or as) control of a promised good or service passes to the customer",
+    "When the contract is signed and approved by both of the parties",
+    "When an invoice for the goods or services is issued to the customer"
    ],
    "answer": 1,
    "explanation": "IFRS 15 is a control-based model. Cash receipt, signing and invoicing do not trigger revenue by themselves."
@@ -332,10 +332,10 @@
    "type": "mcq",
    "prompt": "An entity sells equipment with a standard warranty that only guarantees the product works as specified. It also sells an optional extended warranty separately. Under IFRS 15, how are they treated?",
    "choices": [
-    "Both are separate performance obligations with revenue deferred",
-    "Both are provided for under IAS 37",
-    "Standard warranty: assurance-type, provided for under IAS 37. Extended warranty: service-type, a separate performance obligation",
-    "Standard warranty is a separate performance obligation; extended warranty is an IAS 37 provision"
+    "Both are separate performance obligations, with part of the revenue deferred",
+    "Both are accounted for as warranty provisions under IAS 37, with no deferral",
+    "Standard: assurance-type, IAS 37 provision. Extended: separate performance obligation",
+    "Standard: separate performance obligation. Extended: IAS 37 warranty provision"
    ],
    "answer": 2,
    "explanation": "An assurance-type warranty only promises the product meets agreed specifications, so its cost is provided for under IAS 37. A warranty the customer can buy separately is a distinct service, and part of the price is allocated to it."
@@ -362,10 +362,10 @@
    "type": "mcq",
    "prompt": "Under IFRS 15, when may variable consideration be included in the transaction price?",
    "choices": [
-    "Only to the extent it is highly probable that a significant reversal of cumulative revenue recognised will not occur",
-    "Only when the amount is received in cash",
-    "Always in full at the most likely amount, with no constraint",
-    "Never; variable amounts are recognised only when the uncertainty is resolved"
+    "Only to the extent a significant reversal of revenue is highly probable not to occur",
+    "Only when the variable amount has actually been received from the customer in cash",
+    "Always in full, at the most likely amount, with no constraint on the estimate applied",
+    "Never; variable amounts are recognised only once the uncertainty is fully resolved"
    ],
    "answer": 0,
    "explanation": "Variable consideration is estimated using the expected value or most likely amount method. The estimate is then constrained to the amount that is highly probable not to reverse significantly."
@@ -518,10 +518,10 @@
    "type": "mcq",
    "prompt": "Under the IAS 16 revaluation model, where is a revaluation INCREASE normally recognised (no previous revaluation decrease on the asset)?",
    "choices": [
-    "In other comprehensive income, accumulated in equity as revaluation surplus",
-    "In profit or loss as a gain",
-    "Directly in retained earnings, bypassing OCI",
-    "It is not recognised until the asset is sold"
+    "In other comprehensive income, accumulated in a revaluation surplus",
+    "In profit or loss as a gain for the period in which it is revalued",
+    "Directly in retained earnings, bypassing other comprehensive income",
+    "It is not recognised at all until the asset is eventually sold"
    ],
    "answer": 0,
    "explanation": "A revaluation increase goes to OCI (revaluation surplus). It goes to profit or loss only to the extent it reverses a decrease on the same asset previously recognised in profit or loss."
@@ -596,10 +596,10 @@
    "type": "mcq",
    "prompt": "IFRS 16 allows lessees an optional exemption from recognising a right-of-use asset and lease liability for which leases?",
    "choices": [
-    "Short-term leases (12 months or less, with no purchase option) and leases of low-value assets",
-    "All operating leases",
-    "Leases of land and buildings",
-    "Leases where payments are variable"
+    "Short-term leases (12 months or less) and leases of low-value assets",
+    "All leases classified as operating leases under the previous standard",
+    "Leases of land and buildings, regardless of the length of the lease",
+    "Leases where all of the lease payments are variable, not fixed"
    ],
    "answer": 0,
    "explanation": "IFRS 16 removed the lessee operating/finance distinction. The only recognition exemptions are short-term leases and low-value asset leases, whose payments are expensed, usually straight-line."
@@ -650,10 +650,10 @@
    "type": "mcq",
    "prompt": "An entity makes the irrevocable IFRS 9 election to present an equity investment (not held for trading) at FVOCI. What happens to the cumulative fair value gains in OCI when the investment is sold?",
    "choices": [
-    "They are reclassified to profit or loss on disposal",
-    "They are reversed against the cost of the investment",
-    "They are recognised as dividend income",
-    "They are never reclassified (recycled) to profit or loss; they may be transferred within equity"
+    "They are reclassified (recycled) to profit or loss on disposal",
+    "They are reversed against the original cost of the investment",
+    "They are recognised in profit or loss as dividend income",
+    "They are never recycled to profit or loss; may move within equity"
    ],
    "answer": 3,
    "explanation": "For equity FVOCI there is no recycling and no impairment in profit or loss. Dividends are generally recognised in profit or loss."
@@ -665,10 +665,10 @@
    "type": "mcq",
    "prompt": "Under the IFRS 9 general expected credit loss model, the credit risk of a loan has increased SIGNIFICANTLY since initial recognition, but the loan is not credit-impaired. Which stage is it in and what loss allowance is required?",
    "choices": [
-    "Stage 2: lifetime expected credit losses, with interest revenue on the gross carrying amount",
-    "Stage 1: 12-month expected credit losses",
-    "Stage 3: lifetime expected credit losses, with interest on the net (amortised cost) amount",
-    "No allowance until a default actually occurs"
+    "Stage 2: lifetime expected credit losses, interest on the gross carrying amount",
+    "Stage 1: 12-month expected credit losses, interest on the gross carrying amount",
+    "Stage 3: lifetime expected credit losses, interest on the net (amortised cost) amount",
+    "No allowance at all until a default on the loan has actually occurred"
    ],
    "answer": 0,
    "explanation": "Stage 1 = 12-month ECL; Stage 2 (significant increase in credit risk) = lifetime ECL, with interest on the gross amount; Stage 3 (credit-impaired) = lifetime ECL, with interest on the net amount."

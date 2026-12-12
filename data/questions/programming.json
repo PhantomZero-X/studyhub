@@ -38,10 +38,10 @@
    "type": "mcq",
    "prompt": "In a recursive function, what is the main job of the base case?",
    "choices": [
-    "To stop the recursion by returning without making another recursive call",
-    "To make the function run faster by caching results",
-    "To declare the variables the recursive calls will share",
-    "To call the function again with a smaller input"
+    "To stop the recursion by returning without another recursive call",
+    "To make the function run faster by caching previously computed results",
+    "To declare the variables that all of the recursive calls will share",
+    "To call the function again with a smaller input on each step"
    ],
    "answer": 0,
    "explanation": "Without a base case the function keeps calling itself until the stack overflows (in Python: `RecursionError`). Shrinking the input is the recursive case's job."
@@ -83,10 +83,10 @@
    "type": "mcq",
    "prompt": "Why does `0.1 + 0.2 == 0.3` evaluate to `False` in Python (and most languages)?",
    "choices": [
-    "Python rounds floats to one decimal place before comparing",
-    "0.1 and 0.2 cannot be represented exactly in binary floating point, so the sum is 0.30000000000000004",
-    "`==` compares object identity for floats",
-    "Floating-point addition is not commutative"
+    "Python rounds floats to one decimal place before comparing them, losing precision",
+    "0.1 and 0.2 have no exact binary representation, so the sum is 0.30000000000000004",
+    "`==` compares object identity rather than value when both operands are floats",
+    "Floating-point addition is not commutative, so 0.1 + 0.2 differs from 0.2 + 0.1"
    ],
    "answer": 1,
    "explanation": "IEEE 754 doubles store binary fractions, and 0.1 has no finite binary form. Compare floats with a tolerance, e.g. `math.isclose(a, b)`, or use `decimal.Decimal` for money."
@@ -230,10 +230,10 @@
    "type": "mcq",
    "prompt": "In Python, why is `collections.deque` preferred over a list for a FIFO queue?",
    "choices": [
-    "Lists cannot hold more than 2^16 elements",
-    "`deque` is sorted automatically",
-    "`list.pop(0)` is O(n) because every remaining element shifts, while `deque.popleft()` is O(1)",
-    "Lists do not support appending at the end"
+    "Python lists cannot hold more than 2^16 elements, so large queues overflow",
+    "`deque` keeps its elements sorted automatically, so the oldest item is always first",
+    "`list.pop(0)` is O(n) as remaining items shift; `deque.popleft()` is O(1)",
+    "Lists do not support appending at the end, so you must insert at index 0 instead"
    ],
    "answer": 2,
    "explanation": "Python lists are dynamic arrays. Removing from the front shifts all other elements. A deque supports O(1) appends and pops at both ends."
@@ -377,10 +377,10 @@
    "type": "mcq",
    "prompt": "Greedy coin change (always take the largest coin that fits) with coins {1, 3, 4} and amount 6. How many coins does greedy use, and is it optimal?",
    "choices": [
-    "3 coins (4 + 1 + 1); not optimal, because 3 + 3 uses 2",
-    "2 coins (3 + 3); optimal",
-    "2 coins (4 + 2); optimal",
-    "3 coins (3 + 1 + 1 + 1); not optimal"
+    "3 coins (4 + 1 + 1); not optimal, since 3 + 3 uses 2",
+    "2 coins (3 + 3); optimal, since greedy finds it first",
+    "2 coins (4 + 2); optimal, since no 1-coin answer exists",
+    "4 coins (3 + 1 + 1 + 1); not optimal, since 3 + 3 uses 2"
    ],
    "answer": 0,
    "explanation": "Greedy takes 4 first, then is stuck with 1 + 1. Greedy only works for \"canonical\" coin systems; in general coin change needs dynamic programming."
@@ -408,9 +408,9 @@
    "prompt": "Using the Master Theorem, solve T(n) = 3T(n/2) + O(n).",
    "choices": [
     "O(n log n)",
-    "O(n^(log2 3)), about O(n^1.585)",
-    "O(n^2)",
-    "O(n)"
+    "O(n^(log2 3))",
+    "O(n^(log3 2))",
+    "O(n^2 log n)"
    ],
    "answer": 1,
    "explanation": "a = 3, b = 2, f(n) = n. Since n^(log_b a) = n^1.585 grows faster than f(n), case 1 applies: T(n) = Θ(n^(log2 3)). This is the recurrence for Karatsuba multiplication."
@@ -449,10 +449,10 @@
    "type": "mcq",
    "prompt": "What does encapsulation mean in object-oriented programming?",
    "choices": [
-    "Bundling data with the methods that operate on it and hiding internal state behind a public interface",
-    "A class inheriting fields and methods from a parent class",
+    "Bundling data with its methods and hiding internal state behind a public interface",
+    "A class inheriting fields and methods from a parent class and extending them",
     "Calling the same method name on different types and getting type-specific behaviour",
-    "Splitting a program into many small files"
+    "Splitting a program into many small files and modules so each one is easier to read"
    ],
    "answer": 0,
    "explanation": "Encapsulation lets an object protect its invariants: outside code goes through methods instead of touching internal fields directly. The other options describe inheritance, polymorphism and modularization."
@@ -509,10 +509,10 @@
    "type": "mcq",
    "prompt": "\"Favor composition over inheritance\" most directly means:",
    "choices": [
-    "Build behaviour by having objects hold other objects (has-a) instead of extending classes (is-a)",
-    "Never use inheritance under any circumstances",
-    "Put all of an application's code into one large class",
-    "Use multiple inheritance instead of single inheritance"
+    "Build behaviour by having objects hold other objects (has-a) instead of extending classes",
+    "Never use inheritance under any circumstances, since it is always worse than composition",
+    "Put all of an application's code into one large class so its behaviour is composed in one place",
+    "Use multiple inheritance instead of single inheritance to combine behaviour from several classes"
    ],
    "answer": 0,
    "explanation": "Composition gives looser coupling and lets you swap parts at runtime. Deep inheritance trees are rigid, and changes in a base class ripple through every subclass. Inheritance is still fine for true is-a relationships."
@@ -803,10 +803,10 @@
    "type": "mcq",
    "prompt": "Which statement about `git rebase` vs `git merge` is correct?",
    "choices": [
-    "Merge rewrites history, while rebase always preserves original commit hashes",
-    "Rebase rewrites commits onto a new base, producing linear history, so you should not rebase commits others have already pulled",
-    "Rebase creates a merge commit with two parents",
-    "Merge and rebase produce identical commit hashes"
+    "Merge rewrites history, while rebase always preserves the original commit hashes",
+    "Rebase replays commits onto a new base; don't rebase commits others have already pulled",
+    "Rebase creates a merge commit with two parents, keeping both branch histories intact",
+    "Merge and rebase produce identical commit hashes, so the choice is purely cosmetic"
    ],
    "answer": 1,
    "explanation": "Rebase replays your commits as new commits (new hashes) on top of the target branch. Merge keeps history as-is and adds a merge commit. Rebasing shared commits forces collaborators to reconcile rewritten history."
@@ -833,8 +833,8 @@
    "type": "mcq",
    "prompt": "What happens when you compile this Rust code?\n```rust\nfn main() {\n    let s1 = String::from(\"hi\");\n    let s2 = s1;\n    println!(\"{}\", s1);\n}\n```",
    "choices": [
-    "It prints `hi`",
-    "It prints an empty string",
+    "It compiles and prints `hi` to stdout",
+    "It compiles and prints an empty string",
     "It compiles but panics at runtime",
     "Compile error: borrow of moved value `s1`"
    ],
@@ -848,10 +848,10 @@
    "type": "mcq",
    "prompt": "Which statement about Rust's borrowing rules is correct?",
    "choices": [
-    "At any time you can have either one mutable reference or any number of immutable references to a value, but not both",
-    "You can have any number of mutable references as long as they are in the same function",
-    "Immutable references are only allowed after all mutable references are dropped by calling `drop()`",
-    "References may outlive the value they point to if marked `mut`"
+    "Either one mutable reference or any number of immutable ones may exist at a time, not both",
+    "Any number of mutable references may exist at once, as long as they are in the same function",
+    "Immutable references are allowed only after every mutable reference is dropped with `drop()`",
+    "References may outlive the value they point to, as long as the reference is marked `mut`"
    ],
    "answer": 0,
    "explanation": "This aliasing-XOR-mutation rule, plus the rule that references must never outlive their data, lets the compiler prevent data races and dangling pointers at compile time."

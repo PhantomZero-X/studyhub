@@ -23,10 +23,10 @@
    "type": "mcq",
    "prompt": "Can you install a DDR5 memory module in a motherboard slot designed for DDR4?",
    "choices": [
-    "No - the modules are keyed differently (notch in a different position) and are electrically incompatible",
-    "Yes, but it will run at DDR4 speeds",
-    "Yes, if you update the BIOS first",
-    "Only on laptops using SO-DIMMs"
+    "No - the notch is in a different position and the modules are electrically incompatible",
+    "Yes - it fits the slot but the module will be clocked down to run at DDR4 speeds",
+    "Yes - as long as you update the motherboard's BIOS or UEFI firmware to the latest version first",
+    "Only on laptops, because SO-DIMM slots accept both DDR4 and DDR5 small-outline modules"
    ],
    "explanation": "Each DDR generation moves the key notch so the wrong module physically won't fit. Voltages and signalling differ too (DDR5 also moves voltage regulation onto the module), so no BIOS update makes them interchangeable.",
    "answer": 0
@@ -68,10 +68,10 @@
    "type": "mcq",
    "prompt": "Eight 2 TB disks are configured as RAID 10. What is the usable capacity, and how many disk failures is the array GUARANTEED to survive?",
    "choices": [
-    "8 TB usable; guaranteed to survive any 4 failures",
-    "8 TB usable; guaranteed to survive 1 failure (up to 4 if each failure hits a different mirror pair)",
-    "14 TB usable; guaranteed to survive 1 failure",
-    "12 TB usable; guaranteed to survive 2 failures"
+    "8 TB usable; guaranteed to survive any 4 disk failures at the same time",
+    "8 TB usable; guaranteed to survive 1 failure (up to 4 if in different pairs)",
+    "14 TB usable; guaranteed to survive 1 disk failure, like RAID 5 with a hot spare",
+    "12 TB usable; guaranteed to survive any 2 disk failures, like a RAID 6 array"
    ],
    "explanation": "RAID 10 is a stripe across mirrored pairs, so usable = 8 x 2 TB / 2 = 8 TB. Losing both disks of the same pair kills the array, so only 1 failure is guaranteed; best case is one per pair (4).",
    "answer": 1
@@ -83,10 +83,10 @@
    "type": "mcq",
    "prompt": "Which statement about UEFI compared with legacy BIOS is correct?",
    "choices": [
-    "UEFI skips the POST hardware check entirely",
-    "Secure Boot encrypts the system drive",
-    "UEFI only works with HDDs, not SSDs",
-    "UEFI can boot from GPT-partitioned disks, so boot drives larger than 2 TiB are supported"
+    "UEFI skips the POST hardware check entirely, which is why it boots faster",
+    "Secure Boot encrypts the system drive so that it cannot be read in another PC",
+    "UEFI only works with traditional HDDs, so SSDs still need legacy BIOS mode",
+    "UEFI can boot from GPT disks, so boot drives larger than 2 TiB are supported"
    ],
    "explanation": "Legacy BIOS boots from MBR disks, whose 32-bit sector addressing limits partitions to 2 TiB (with 512-byte sectors). UEFI boots from GPT. UEFI firmware still performs POST; Secure Boot verifies bootloader signatures, it does not encrypt anything.",
    "answer": 3
@@ -98,10 +98,10 @@
    "type": "mcq",
    "prompt": "A desktop powers on, fans spin, there is no video output, and the motherboard emits a repeating beep pattern. The user just installed new RAM. What is the most likely cause and first step?",
    "choices": [
-    "POST failed on memory - reseat the RAM (or test one stick at a time) and look up the board's beep code",
-    "The operating system is corrupted - reinstall Windows",
-    "The monitor cable is faulty - replace the monitor",
-    "The CMOS battery is dead - replace it before anything else"
+    "POST failed on memory - reseat the RAM, test one stick at a time, check the beep code",
+    "The operating system is corrupted - boot from install media and reinstall Windows",
+    "The monitor cable or monitor is faulty - swap the cable, then replace the monitor",
+    "The CMOS battery is dead - replace it and reset the BIOS settings before anything else"
    ],
    "explanation": "Beep codes come from POST, which runs before the OS loads, so the OS can't be the cause. A beep pattern right after a RAM change almost always means a memory fault: unseated, incompatible or bad modules. Check the beep code in the motherboard manual.",
    "answer": 0
@@ -113,10 +113,10 @@
    "type": "mcq",
    "prompt": "A company says: \"We don't need backups, our file server uses RAID 1.\" What is the main flaw in this reasoning?",
    "choices": [
-    "RAID 1 has no redundancy at all",
-    "RAID 1 automatically keeps old file versions, so backups are duplicated work",
-    "RAID protects against disk failure, not against deletion, corruption, ransomware or site loss - changes are mirrored instantly",
-    "RAID 1 only works with SSDs"
+    "RAID 1 has no redundancy at all, so a single disk failure already loses all the data",
+    "RAID 1 automatically keeps old file versions, so separate backups are duplicated work",
+    "RAID mirrors every change instantly, so deletion, ransomware or corruption hit both disks",
+    "RAID 1 only works with SSDs, so the file server's spinning hard drives are not protected"
    ],
    "explanation": "RAID is about availability, not backup. If a user deletes a file or ransomware encrypts it, the mirror faithfully copies the damage to both disks. You still need separate, versioned (ideally offline/offsite) backups.",
    "answer": 2
@@ -155,10 +155,10 @@
    "type": "mcq",
    "prompt": "Which statement best describes the difference between a process and a thread?",
    "choices": [
-    "Each thread has its own separate address space, while processes share memory",
-    "A process can only ever contain one thread",
-    "Threads can only run on a single CPU core, processes can use many",
-    "Threads of the same process share its address space (code, heap, open files) but each thread has its own stack and registers"
+    "Each thread has its own separate address space, while processes of a program share memory",
+    "A process can only ever contain one thread; more threads require starting more processes",
+    "Threads can only run on a single CPU core, while separate processes can use many cores",
+    "Threads of a process share its address space and open files but each has its own stack"
    ],
    "explanation": "A process is an isolated program instance with its own virtual address space. Threads are execution paths inside it: they share memory (which makes communication cheap but needs synchronisation) and each keeps its own stack, program counter and registers.",
    "answer": 3
@@ -170,10 +170,10 @@
    "type": "mcq",
    "prompt": "How does Round Robin CPU scheduling work?",
    "choices": [
-    "The process with the shortest burst time always runs first",
-    "Each ready process runs for a fixed time quantum; if it hasn't finished it is preempted and moved to the back of the ready queue",
-    "Processes run to completion strictly in arrival order",
-    "The process with the highest priority runs until it blocks, and others wait indefinitely"
+    "The process with the shortest next CPU burst always runs first, until it completes",
+    "Each process runs for a fixed time quantum, then is preempted to the back of the queue",
+    "Processes run to completion strictly in the order they arrived, with no preemption",
+    "The highest-priority process runs until it blocks, and the others wait indefinitely"
    ],
    "explanation": "Round Robin is preemptive FCFS with a time slice. It gives good response time for interactive systems; a quantum that is too small adds context-switch overhead, too large and it behaves like FCFS. The other options describe SJF, FCFS and priority scheduling.",
    "answer": 1
@@ -185,10 +185,10 @@
    "type": "mcq",
    "prompt": "What is a page fault?",
    "choices": [
-    "A hardware defect in a RAM module",
-    "An error that occurs when a file system page becomes corrupted",
-    "An exception raised when a process accesses a virtual page that is not currently mapped to a physical frame, so the OS must handle it (e.g. load the page from disk)",
-    "A crash caused by a process running out of stack space"
+    "A hardware defect in a RAM module that causes the machine to crash or reboot",
+    "An error raised when a page of a file system on disk becomes corrupted or unreadable",
+    "An exception when a process touches a virtual page not currently mapped to a frame",
+    "A crash caused by a process running out of stack space after very deep recursion"
    ],
    "explanation": "Page faults are normal: the MMU traps, and the kernel maps the page (loading it from swap or a file if needed, or allocating a zeroed page). Only an access to an invalid address results in a segmentation fault / access violation.",
    "answer": 2
@@ -215,10 +215,10 @@
    "type": "mcq",
    "prompt": "A user can't copy a 6 GB video file to a USB stick that has 32 GB free. The stick is formatted FAT32. Why, and what is the fix?",
    "choices": [
-    "FAT32 limits single files to 4 GiB minus 1 byte; reformat the stick as exFAT (or NTFS)",
-    "FAT32 can't use more than 4 GB of total space; buy a bigger stick",
-    "The USB port is too slow for large files; use a USB 3.0 port",
-    "Video files must be compressed before copying to removable media"
+    "FAT32 limits single files to just under 4 GiB; reformat the stick as exFAT or NTFS",
+    "FAT32 can't use more than 4 GB of total space; buy a bigger stick with more capacity",
+    "The USB port is too slow for large files; plug the stick into a USB 3.0 port instead",
+    "Video files must be compressed into a ZIP archive before copying to removable media"
    ],
    "explanation": "FAT32 stores file size in a 32-bit field, so the maximum file size is 4 GiB - 1 byte. exFAT removes that limit and is readable on Windows, macOS and modern Linux; NTFS also works but has weaker macOS write support.",
    "answer": 0
@@ -230,10 +230,10 @@
    "type": "mcq",
    "prompt": "A server with too little RAM for its workload becomes extremely slow; the disk light is constantly on and CPU usage is low. What is this condition called?",
    "choices": [
-    "Deadlock - processes are waiting on each other's resources",
-    "Starvation - a low-priority process never gets the CPU",
-    "Thrashing - the system spends most of its time swapping pages in and out instead of doing useful work",
-    "A race condition between two threads"
+    "Deadlock - processes are stuck waiting on each other's resources and none can proceed",
+    "Starvation - a low-priority process never gets scheduled on the CPU by the scheduler",
+    "Thrashing - the system spends most of its time swapping pages instead of useful work",
+    "A race condition - two threads access shared data and the result depends on timing"
    ],
    "explanation": "When the combined working sets of running processes exceed physical memory, pages are evicted and immediately needed again. The fix is adding RAM, reducing the workload, or tuning memory limits - not a faster CPU.",
    "answer": 2
@@ -245,10 +245,10 @@
    "type": "mcq",
    "prompt": "Which of the following is NOT one of the four necessary (Coffman) conditions for deadlock?",
    "choices": [
-    "Mutual exclusion",
-    "Resources can be forcibly taken away (preempted) from the process holding them",
-    "Hold and wait",
-    "Circular wait"
+    "Mutual exclusion: a resource can be held by only one process at a time",
+    "Preemption: resources can be forcibly taken from the process holding them",
+    "Hold and wait: a process holds resources while waiting to acquire others",
+    "Circular wait: a closed chain of processes each waits for the next one's resource"
    ],
    "explanation": "The four conditions are mutual exclusion, hold and wait, NO preemption, and circular wait. If resources can be preempted, that condition is broken - which is one way of preventing deadlock.",
    "answer": 1
@@ -260,10 +260,10 @@
    "type": "mcq",
    "prompt": "What is the correct order of a typical Linux boot on a UEFI PC?",
    "choices": [
-    "Bootloader -> UEFI firmware -> init system -> kernel",
-    "Kernel -> UEFI firmware -> bootloader -> systemd",
-    "systemd -> kernel -> bootloader -> UEFI firmware",
-    "UEFI firmware (POST) -> bootloader (e.g. GRUB) -> kernel + initramfs -> init system (systemd, PID 1) -> services/login"
+    "Bootloader -> UEFI firmware -> init system (systemd) -> kernel + initramfs",
+    "Kernel + initramfs -> UEFI firmware -> bootloader (GRUB) -> init system (systemd)",
+    "Init system (systemd) -> kernel + initramfs -> bootloader (GRUB) -> UEFI firmware",
+    "UEFI firmware (POST) -> bootloader (GRUB) -> kernel + initramfs -> systemd (PID 1)"
    ],
    "explanation": "Firmware initialises hardware and loads the bootloader from the EFI System Partition. The bootloader loads the kernel and initramfs; the initramfs mounts the real root filesystem; then the kernel starts PID 1 (systemd), which starts services and the login manager.",
    "answer": 3
@@ -464,10 +464,10 @@
    "type": "mcq",
    "prompt": "Which login combination is genuine multi-factor authentication (MFA)?",
    "choices": [
-    "A password plus a security question",
+    "A password plus an answer to a security question you set up earlier",
     "A password plus a one-time code from an authenticator app on your phone",
-    "Two different passwords",
-    "A PIN plus a password"
+    "Two different passwords entered one after the other on separate screens",
+    "A PIN plus a password, both typed into the same login form on the site"
    ],
    "explanation": "MFA requires factors from different categories: something you know (password), something you have (phone/hardware key), something you are (biometrics). A password plus a security question, two passwords, or a PIN plus a password are all 'something you know'.",
    "answer": 1
@@ -479,10 +479,10 @@
    "type": "mcq",
    "prompt": "What is the best way for a web application to store user passwords?",
    "choices": [
-    "Encrypt them with AES and keep the key in the app's config file",
-    "Hash them with a single round of unsalted SHA-256",
+    "Encrypt them with AES-256 and keep the encryption key in the app's config file",
+    "Hash them with a single round of fast, unsalted SHA-256 before storing the digest",
     "Hash them with a slow, salted password-hashing algorithm such as Argon2id or bcrypt",
-    "Encode them with Base64"
+    "Encode them with Base64 so they are not stored as readable plain text in the database"
    ],
    "explanation": "Passwords should be verified, never decrypted, so use one-way hashing. Fast hashes like SHA-256 let attackers test billions of guesses per second, and no salt allows rainbow tables. Reversible encryption fails as soon as the key leaks. Base64 is just encoding.",
    "answer": 2
@@ -509,10 +509,10 @@
    "type": "mcq",
    "prompt": "A login form builds its query like this:\n```\nquery = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\n```\nAn attacker enters `' OR '1'='1`. What is the correct fix?",
    "choices": [
-    "Use parameterized queries (prepared statements) so input is always treated as data, never as SQL",
-    "Block the word OR in the input field",
-    "Hide database error messages from users",
-    "Limit the input field's maximum length in the HTML"
+    "Use parameterized queries (prepared statements) so input is always treated as data",
+    "Block the word OR and quote characters in the input field with a JavaScript check",
+    "Hide all database error messages from users so attackers can't see the query",
+    "Limit the input field's maximum length in the HTML so long payloads won't fit"
    ],
    "explanation": "The input closes the string and adds a condition that is always true, so the query returns every user. Prepared statements send the SQL and the values separately, so input can't change the query's structure. Blacklists, hidden errors and client-side limits are easily bypassed.",
    "answer": 0
@@ -524,10 +524,10 @@
    "type": "mcq",
    "prompt": "An attacker posts a comment containing `<script>` code on a forum. The forum saves it and every visitor who views the thread runs the script in their browser. What attack is this, and what is the main defense?",
    "choices": [
-    "SQL injection - use prepared statements",
-    "CSRF - add anti-CSRF tokens",
-    "Stored XSS - escape/encode output based on context (plus a Content Security Policy)",
-    "Clickjacking - send the X-Frame-Options header"
+    "SQL injection - use prepared statements for every database query the forum runs",
+    "CSRF - add anti-CSRF tokens to every form and check them on each POST request",
+    "Stored XSS - encode output for its context, plus a Content Security Policy",
+    "Clickjacking - send the X-Frame-Options or CSP frame-ancestors response header"
    ],
    "explanation": "Cross-site scripting runs attacker JavaScript in other users' browsers, where it can steal session data or perform actions as them. 'Stored' means it is saved on the server. HTML-escaping user content when rendering is the core fix, and CSP limits the damage.",
    "answer": 2
@@ -539,10 +539,10 @@
    "type": "mcq",
    "prompt": "What does the 3-2-1 backup rule recommend?",
    "choices": [
-    "3 backups per day, kept for 2 weeks, tested 1 time per year",
+    "3 backups per day, kept for 2 weeks, with a restore tested 1 time per year",
     "3 copies of your data, on 2 different types of media, with 1 copy offsite",
-    "3 disks in RAID, 2 spare drives, 1 cloud account",
-    "3 administrators, 2 passwords, 1 backup server"
+    "3 disks in a RAID array, 2 spare drives on the shelf, and 1 cloud account",
+    "3 administrators, 2 separate passwords each, and 1 dedicated backup server"
    ],
    "explanation": "Three copies (production + two backups), two kinds of storage so a single failure mode can't take them all, and one offsite so fire, theft or a flood doesn't. Modern variants add an offline/immutable copy (3-2-1-1-0) to resist ransomware.",
    "answer": 1
@@ -596,10 +596,10 @@
    "type": "mcq",
    "prompt": "Which statement about a primary key in a relational table is correct?",
    "choices": [
-    "It must always be an auto-incrementing integer",
-    "A table can have several primary keys",
+    "It must always be an auto-incrementing integer column generated by the database",
+    "A table can have several primary keys, one for each column that holds unique values",
     "It uniquely identifies each row and cannot contain NULL values",
-    "It is a column that references a row in another table"
+    "It is a column that references the primary key of a row in another table"
    ],
    "explanation": "A primary key is unique and NOT NULL, and a table has exactly one (though it may span several columns - a composite key). It doesn't have to be an auto-increment integer; UUIDs or natural keys also work. A column referencing another table is a foreign key.",
    "answer": 2
@@ -611,10 +611,10 @@
    "type": "mcq",
    "prompt": "What does a LEFT JOIN of table A to table B return?",
    "choices": [
-    "Every row from A, with matching B columns where a match exists and NULLs where it doesn't",
-    "Only rows that have a match in both tables",
-    "Every row from B, with NULLs for unmatched A columns",
-    "Every combination of rows from A and B"
+    "Every row from A, with B's columns filled where a match exists and NULL otherwise",
+    "Only the rows that have a matching row in both tables, like an INNER JOIN",
+    "Every row from B, with NULLs for the A columns where there is no matching row",
+    "Every possible combination of rows from A and B, like a CROSS JOIN"
    ],
    "explanation": "LEFT (OUTER) JOIN keeps all rows of the left table. Only matching rows is an INNER JOIN, all of B is a RIGHT JOIN, and every combination is a CROSS JOIN (Cartesian product).",
    "answer": 0
@@ -656,10 +656,10 @@
    "type": "mcq",
    "prompt": "Table `order_items(order_id, product_id, quantity, product_name)` has primary key (order_id, product_id). `product_name` depends only on `product_id`. Which normal form does this violate?",
    "choices": [
-    "First normal form (1NF) - it contains repeating groups",
-    "Second normal form (2NF) - a non-key column depends on only part of the composite key",
-    "Third normal form (3NF) only - it has a transitive dependency",
-    "None - the table is fully normalized"
+    "First normal form (1NF) - the table contains repeating groups of values",
+    "Second normal form (2NF) - a non-key column depends on only part of the key",
+    "Third normal form (3NF) only - a non-key column depends on another non-key column",
+    "None - the table is fully normalized because it already has a composite key"
    ],
    "explanation": "2NF requires every non-key attribute to depend on the whole primary key. product_name is a partial dependency on product_id, so it belongs in a separate products table, otherwise renaming a product means updating many rows.",
    "answer": 1
@@ -686,10 +686,10 @@
    "type": "mcq",
    "prompt": "What is the main trade-off of adding an index to a column?",
    "choices": [
-    "Faster lookups/joins/sorts on that column, but slower INSERT/UPDATE/DELETE and extra storage",
-    "Faster writes, but slower reads",
-    "It enforces that the column can never contain NULL",
-    "No downside - every column should be indexed"
+    "Faster lookups and sorts on that column, but slower writes and extra storage",
+    "Faster INSERT and UPDATE statements on the table, but slower SELECT queries",
+    "It enforces that the indexed column can never contain NULL or duplicate values",
+    "No real downside at all, so every column in every table should be indexed"
    ],
    "explanation": "An index (usually a B-tree) lets the database find rows without a full table scan, but it must be updated on every write and takes disk space. Index the columns you filter, join and sort on; a UNIQUE index enforces uniqueness, not NOT NULL.",
    "answer": 0
@@ -701,10 +701,10 @@
    "type": "mcq",
    "prompt": "MongoDB is an example of which type of database?",
    "choices": [
-    "Key-value store",
-    "Relational (SQL) database",
-    "Document store - it stores JSON-like documents with flexible schemas",
-    "Graph database"
+    "Key-value store, which maps opaque keys to values",
+    "Relational (SQL) database with fixed table schemas",
+    "Document store holding JSON-like flexible documents",
+    "Graph database built around nodes and their edges"
    ],
    "explanation": "MongoDB stores BSON documents grouped into collections. Redis is a classic key-value store, PostgreSQL and MySQL are relational, and Neo4j is a graph database.",
    "answer": 2
@@ -760,7 +760,7 @@
    "choices": [
     "VMware ESXi",
     "Oracle VirtualBox",
-    "Xen",
+    "Citrix XenServer",
     "Microsoft Hyper-V"
    ],
    "explanation": "Type 2 hypervisors run as an application on top of a normal OS (VirtualBox, VMware Workstation). Type 1 (bare-metal) hypervisors run directly on the hardware: ESXi, Xen, Hyper-V (Windows itself runs in a partition on top of it) and KVM, which turns the Linux kernel into one.",
@@ -773,10 +773,10 @@
    "type": "mcq",
    "prompt": "What is the key architectural difference between containers and virtual machines?",
    "choices": [
-    "Containers each include their own kernel, VMs share the host kernel",
-    "Containers require a Type 1 hypervisor",
-    "Containers share the host's kernel and isolate processes; each VM runs its own full guest OS kernel on a hypervisor",
-    "VMs start faster and use less memory than containers"
+    "Containers each include their own kernel, while VMs share the host machine's kernel",
+    "Containers require a Type 1 hypervisor, while VMs can run on any ordinary host OS",
+    "Containers share the host kernel; each VM runs its own guest OS kernel on a hypervisor",
+    "VMs start faster and use less memory than containers because they skip the host OS"
    ],
    "explanation": "Containers use kernel features (namespaces, cgroups) for isolation, so they are lightweight and start in milliseconds-seconds, but a Linux container needs a Linux kernel. VMs virtualize hardware, give stronger isolation, and can run any OS, at higher overhead.",
    "answer": 2
@@ -803,10 +803,10 @@
    "type": "mcq",
    "prompt": "What does `docker run -d -p 8080:80 nginx` do?",
    "choices": [
-    "Runs an nginx container in the background and maps host port 8080 to container port 80",
+    "Runs nginx in the background and maps host port 8080 to container port 80",
     "Runs nginx in the foreground and maps container port 8080 to host port 80",
-    "Downloads nginx but doesn't start it",
-    "Runs nginx with 8080 MB of RAM and 80% CPU"
+    "Downloads the nginx image in detached mode but doesn't start a container",
+    "Runs nginx with a limit of 8080 MB of RAM and 80% of one CPU core"
    ],
    "explanation": "`-d` = detached (background), `-p HOST:CONTAINER` publishes a port, so http://localhost:8080 reaches nginx listening on port 80 inside the container. Docker pulls the image automatically if it isn't present.",
    "answer": 0
@@ -819,9 +819,9 @@
    "prompt": "Your web app is overloaded. You add three more identical app servers behind a load balancer. What type of scaling is this?",
    "choices": [
     "Vertical scaling (scaling up)",
-    "Failover clustering",
+    "Failover clustering (active/passive)",
     "Horizontal scaling (scaling out)",
-    "Load shedding"
+    "Load shedding (dropping excess requests)"
    ],
    "explanation": "Horizontal scaling adds more machines; vertical scaling makes one machine bigger (more CPU/RAM). Failover clustering is about availability (a standby takes over), and load shedding means deliberately rejecting excess requests. Horizontal scaling has no single-machine ceiling and improves availability, but the app should be stateless (sessions stored elsewhere).",
    "answer": 2
@@ -833,10 +833,10 @@
    "type": "mcq",
    "prompt": "Why do Node.js Dockerfiles usually look like this instead of copying all files first?\n```\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\n```",
    "choices": [
-    "`npm ci` can't run if source files are present",
-    "Docker caches each layer; if only source code changes, the cached `npm ci` layer is reused, making rebuilds much faster",
-    "It makes the final image smaller by deleting node_modules",
-    "Docker requires package.json to be the first file copied"
+    "`npm ci` refuses to run if application source files are already present in the directory",
+    "Layers are cached, so if only source changes, the `npm ci` layer is reused and rebuilds are fast",
+    "It makes the final image much smaller because Docker deletes node_modules after the build",
+    "Docker requires package.json to be the first file copied into any Node.js image"
    ],
    "explanation": "A layer's cache is invalidated when its inputs change, and every later layer is rebuilt. Copying only the dependency manifests first means dependencies are reinstalled only when package*.json changes, not on every code edit.",
    "answer": 1
@@ -848,10 +848,10 @@
    "type": "mcq",
    "prompt": "You run PostgreSQL in Docker with no volume options. Later you run `docker rm -f db` and recreate the container. All your data is gone. Which approach would have kept it?",
    "choices": [
-    "Use `docker stop` instead of `docker rm` from now on, and never remove containers",
-    "Add `--restart always` to the run command",
-    "Increase the container's memory limit with `-m`",
-    "Store the data in a named volume mounted at the image's data directory with `-v pgdata:<data-dir>`"
+    "Use `docker stop` instead of `docker rm` from now on, and never remove the container",
+    "Add `--restart always` to the run command so the container's data is restored on restart",
+    "Increase the container's memory limit with `-m` so PostgreSQL keeps its data in RAM",
+    "Store the data in a named volume at the image's data directory (`-v pgdata:<data-dir>`)"
    ],
    "explanation": "A container's writable layer is deleted with the container. Named volumes (or bind mounts) live outside the container lifecycle, so a new container can reuse the data. Check the image docs for the path: the official postgres image uses `/var/lib/postgresql/data` up to PostgreSQL 17, while 18+ images expect the volume at `/var/lib/postgresql`. Stopping instead of removing only postpones the problem, and restart policies don't persist data.",
    "answer": 3
